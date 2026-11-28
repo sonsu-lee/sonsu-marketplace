@@ -1,9 +1,11 @@
 # Routing table
 
 Read this for prose work, or when no entry in the router's skill priority
-list fits the request. It is the single index of this marketplace's skills:
-a skill without a row here is treated as unused. The router's priority list
-decides order and authority; this table decides which skill.
+list fits the request. It is the single index of this marketplace's skills: a
+marketplace skill without a row here is treated as unused, and the `routing`
+check enforces that. Other skills, including a project's own and ones the user
+names, are chosen by their descriptions. The router's priority list decides
+order and authority; this table decides which skill.
 
 `auto` loads when the request matches. `request` loads only when the user asks
 for it by name or by a phrase in its description. `via` loads from the skill
@@ -18,7 +20,7 @@ not installed is unavailable: say so and continue only independent work.
 | `executing-work` | development | Authorized implementation | auto |
 | `debugging-code` | development | A bug, failure, or odd behavior | auto |
 | `improving-codebase-architecture` | development | Architecture rework | auto |
-| `domain-modeling` | development | Sharpening domain terms or an ADR | via |
+| `domain-modeling` | development | Sharpening domain terms or an ADR | auto |
 | `authoring-skills` | development | Creating or revising a skill | auto |
 | `reviewing-code` | review | Reviewing code, tests, a diff, or a PR | auto |
 | `writing-prd` | prd | An agreed discussion becomes a PRD draft | auto |
@@ -47,8 +49,10 @@ not installed is unavailable: say so and continue only independent work.
 
 Loaded from another skill:
 
-- `domain-modeling`: from `grill-with-docs`.
-- `grilling`: from `grill-me` or `grill-with-docs`.
+- `domain-modeling`: also from `grill-with-docs` and
+  `improving-codebase-architecture`.
+- `grilling`: from `improving-codebase-architecture`, `grill-me`, or
+  `grill-with-docs`.
 - `ponytail-audit`: from `reviewing-code`.
 - `ponytail-review`: from `reviewing-code`.
 
