@@ -22,7 +22,8 @@ For a new guide, include:
   knowledge only when it helps readers decide whether the guide fits them.
 - What to read initially and what to consult later, for example chapters 1–3
   first, then chapter 4 onward as needed. A contents list alone is not enough.
-- A glossary at the end, even for terms explained on first use.
+- A glossary at the end when the body uses terms the reader may not know,
+  including terms explained on first use.
 - A supplied contact or route for questions not answered by the guide.
 
 Do not invent missing procedures, contacts, or policies to fill this structure.
@@ -45,10 +46,12 @@ conclusion-style headings:
   with three or four essentials, then the reading route. Omit author-centered
   prefaces about who prepared the guide unless needed for the task.
 - Use short recognizable headings such as 「VPN につながらないとき」 or
-  「パスワードの再設定」 rather than full conclusion sentences. Give each
+  「パスワードの再設定」 rather than full conclusion sentences, except in a
+  reverse-lookup chapter where the heading states the answer. Give each
   discrete rule, operation, or exception a subheading. Use bullets and numbers
   within lookup items; place a needed reason briefly in parentheses at the end
-  of the item rather than in a separate introductory paragraph.
+  of the item, without commas, rather than in a separate introductory paragraph.
+  When the reason needs a comma, put it on the next line as a sentence.
 - Number procedural steps, one action per step. Briefly identify the procedure
   before its steps. Put long explanations elsewhere rather than interrupting
   an operation to teach the underlying mechanism.

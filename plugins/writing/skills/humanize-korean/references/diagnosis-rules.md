@@ -299,9 +299,11 @@ Preserve concrete meaning and modal force when removing rhetorical packaging.
   alternatives. Preserve established technical nominalizations and concept
   anchors; suffix counts alone cannot justify changing them.
 - **F-5 [S2] — Abstract `~적 N` chains.** Three-plus `전략적 함의/실천적 기반`
-  type phrases: use noun-plus-noun, an explicit relation, or an equivalent
-  verb phrase where the concept survives. Upstream density-reduction targets
-  do not override defined terminology.
+  type phrases: unpack the relation (`실천의 기반`) or use an equivalent verb
+  phrase where the concept survives. Dropping only `-적` is allowed for an
+  established two-word compound (`학술적 연구` → `학술 연구`); three or more
+  nouns in a row without a particle is a noun chain and is forbidden (A-13).
+  Upstream density-reduction targets do not override defined terminology.
 - **F-7 [S2] — Generic policy verbs.** Dense `확대/강화/개선/확보/마련/구축` and
   abstract `설계` can hide actual actions. Unpack only what the source supports.
   The related abstract `구조/기준` nouns also need context. Preserve literal

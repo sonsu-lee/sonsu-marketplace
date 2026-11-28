@@ -27,10 +27,10 @@ framing. If provisional, label it as the current view rather than hiding it
 until the end. Readers who stop early should still know the memo's purpose.
 
 Define concepts within prose rather than automatically creating a glossary.
-Avoid three consecutive paragraph openings of 「Xとは〜である」. Mix supported
-parenthetical definitions, such as 「起動率(アプリを開いてから災害情報を確認する
-まで進んだ利用者の割合)」, with naming a concept after explaining it:
-「この動線を、本メモでは平時導線と呼ぶ」.
+Avoid three consecutive paragraph openings of 「Xとは〜である」. Explain first,
+then name: 「この動線を、本メモでは平時導線と呼ぶ」. Do not put a long definition
+inside parentheses mid-sentence; the reader loses the thread. A name must
+convey its content on its own.
 
 Compare options on consistent axes, not unrelated pros and cons. Cost, adoption
 speed, or another source-supported axis lets readers apply their own priorities.

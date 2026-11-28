@@ -135,17 +135,21 @@ Instructions are in English; Korean and Japanese examples retain their original
 language. Source licenses are bundled with each skill.
 
 - **humanize-korean:** [epoko77-ai/im-not-ai][ko-source] at
-  `b37e0206d31fffd9149bf57168d4d62eb2086bee`. Adapted for standalone omp, Codex,
+  `745ee8c0892208153b7ce83ff678a25c7dd34fd2`. Adapted for standalone omp, Codex,
   and Claude Code use and all Korean prose genres, explicitly including
   technical documentation. Numbered procedure steps remain editable; actual
-  referenced footnotes stay protected.
+  referenced footnotes stay protected. The upstream lexicon layer is not
+  included, and the local E-5 prescription is kept as it was.
 - **ce-noslop:** [EveryInc/compound-engineering-plugin][en-source] at
-  `2e41b4490a37f53db0beb6d4904618da9af2f559`. Restricted to English in this
+  `ee46dde75a40e297bd8eac4055a410a771d3ac1d`. Restricted to English in this
   collection; unsupported client metadata and uninstalled sibling dependencies
   are removed.
 - **natural-japanese:** [coji/natural-japanese][ja-source] at
-  `03bc944a0c4a9f0b2a66eab065b30de5c529bf08`. Adapted to portable metadata,
-  English instructions, and self-contained skill resources.
+  `e30330541d94dd8c93b298d883d25c49826923f6`. Adapted to portable metadata,
+  English instructions, and self-contained skill resources. The wago
+  nominalization and calques detectors are included; calibration, the semantic
+  model, benchmark fixtures, and the upstream `critical-thinking` delegation are
+  not. Each skill's `references/provenance.md` records the per-commit decisions.
 
 ## Contributing
 
@@ -178,6 +182,6 @@ Upstream portions retain their respective MIT notices:
 [Every](skills/ce-noslop/LICENSE), and
 [coji](skills/natural-japanese/LICENSE).
 
-[ko-source]: https://github.com/epoko77-ai/im-not-ai/tree/b37e0206d31fffd9149bf57168d4d62eb2086bee
-[en-source]: https://github.com/EveryInc/compound-engineering-plugin/tree/2e41b4490a37f53db0beb6d4904618da9af2f559/skills/ce-noslop
-[ja-source]: https://github.com/coji/natural-japanese/tree/03bc944a0c4a9f0b2a66eab065b30de5c529bf08/skills/natural-japanese
+[ko-source]: https://github.com/epoko77-ai/im-not-ai/tree/745ee8c0892208153b7ce83ff678a25c7dd34fd2
+[en-source]: https://github.com/EveryInc/compound-engineering-plugin/tree/ee46dde75a40e297bd8eac4055a410a771d3ac1d/skills/ce-noslop
+[ja-source]: https://github.com/coji/natural-japanese/tree/e30330541d94dd8c93b298d883d25c49826923f6/skills/natural-japanese

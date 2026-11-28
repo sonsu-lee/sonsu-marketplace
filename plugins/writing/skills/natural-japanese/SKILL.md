@@ -15,7 +15,7 @@ compatibility: >-
   runtime-failure bypass.
 metadata:
   upstream: https://github.com/coji/natural-japanese
-  source-commit: 03bc944a0c4a9f0b2a66eab065b30de5c529bf08
+  source-commit: e30330541d94dd8c93b298d883d25c49826923f6
 ---
 
 # Natural Japanese
@@ -48,7 +48,8 @@ evaluation. For new writing, name missing material instead of guessing.
 ## Modes and runtime
 
 **Quick** is the default: work inline, read only the matching `references/doctypes/`
-file, run lint even for short text, and complete the section 3 paragraph review.
+file, run lint even for short text, complete the section 3 review, and run
+the finishing candidate scan after the last edit.
 Use **full** when requested, for high-impact external or executive documents, or
 above roughly 10,000 Japanese characters: also run the section 5 review. One
 editor owns the whole document. When uncertain, finish quick and mention full.
@@ -161,7 +162,7 @@ decisions, permission, or access. Existing gate failures still block acceptance.
 ## Sources
 
 Adapted from [coji/natural-japanese][source] at commit
-`03bc944a0c4a9f0b2a66eab065b30de5c529bf08`, under the upstream
+`e30330541d94dd8c93b298d883d25c49826923f6`, under the upstream
 [MIT license](LICENSE). See [provenance](references/provenance.md).
 
-[source]: https://github.com/coji/natural-japanese/tree/03bc944a0c4a9f0b2a66eab065b30de5c529bf08/skills/natural-japanese
+[source]: https://github.com/coji/natural-japanese/tree/e30330541d94dd8c93b298d883d25c49826923f6/skills/natural-japanese

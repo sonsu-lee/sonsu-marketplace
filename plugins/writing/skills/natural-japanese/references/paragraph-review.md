@@ -22,6 +22,8 @@ these sources of reader effort:
 - Vague headings: clarify using the body's language, not one uniform pattern.
 - Unexplained key terms: add only directly supported short explanations,
   such as 「SLA(サービスの品質を保証する取り決め)」.
+- Parentheses holding a sentence, a list, or a naming decision: move the
+  content into the surrounding sentence instead of leaving it bracketed.
 - Vague verbs and nouns whose actual referent the reader must guess.
 
 Preserve conditions when revising summaries or headings. 「年間契約で、月の
@@ -36,16 +38,24 @@ need not become 「簡単に試せます」 and 「お知らせします」.
 For every paragraph, examine verbs and nouns. If their concrete referents can
 be named from source facts or code, do so rather than leaving a broader,
 ambiguous paraphrase.
+Never reword merely to taste: keep wording the reader already understands. A
+phrase the reader cannot resolve is fixed even when lint does not flag it.
+
 Look for these patterns, especially in technical articles and PR descriptions:
 
 1. Opaque metaphors: 「チームの重心を移す」 does not say what changes.
 2. Renaming something already named: 「注文が宙に浮く」 could mean remaining
    unpaid or losing references. Keep the established name for a state or field.
 3. Personification: 「設定ファイルが育っていく」「データが語っている」.
-4. Literal English calques: 「低くぶら下がった果実」「既存の利用者を壊す」
-   「真実の源」. Prefer ordinary source wording when available.
+4. Deviation from the term readers in that field use: one-to-one English
+   substitutions such as 「低くぶら下がった果実」「既存の利用者を壊す」
+   「真実の源」, or a coined name where the field already has one. Prefer the
+   source's ordinary wording when available.
 5. Unnatural collocations: 「期限が終了する」 → 「期限が切れる」;
-   「リスクを踏む」 → 「リスクを負う」.
+   「リスクを踏む」 → 「リスクを負う」. The reverse direction counts too:
+   replacing an ordinary Sino-Japanese or loanword with a wago nominalization
+   (「事実の確認」 → 「事実の確かめ」, 「通知が来る」 → 「知らせが来る」). Do not
+   trade a common loanword for a Sino-Japanese synonym (「コピー」 → 「複写」).
 6. Spoken engineering slang obscuring actions: 「ログを吐く」「サーバーが死ぬ」
    「キューに投げる」 can become 「出力する」「止まる」「渡す」 when accurate.
 7. Nominalized actions hiding actors or behavior: 「重複登録が起きうる点の対処」

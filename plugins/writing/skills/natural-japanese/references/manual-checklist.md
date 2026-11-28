@@ -117,3 +117,11 @@ sentence or paragraph or retain it with a reason instead of cycling synonyms.
 Compare the final text with the original for added facts, numbers, evaluation,
 policies, shifted attribution, changed certainty, and lost conditions. Label
 this as manual review, not a successful script run.
+
+## Translation-like candidates when the script is unavailable
+
+If `scripts/calques.py` cannot run, look for the same candidates by hand: verbs
+that apply a person's or object's movement to a machine process (「拾う」「引く」
+「通る」「効く」「響く」「足す」), and nouns that name a mechanism as a place
+(「入口」「受け口」「〜先」). Read headings, tables, and diagram text as well, and
+apply the same two questions from [finishing](finishing.md).

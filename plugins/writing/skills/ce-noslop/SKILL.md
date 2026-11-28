@@ -8,7 +8,7 @@ description: >-
 license: MIT
 metadata:
   source: https://github.com/EveryInc/compound-engineering-plugin
-  source-commit: 2e41b4490a37f53db0beb6d4904618da9af2f559
+  source-commit: ee46dde75a40e297bd8eac4055a410a771d3ac1d
 ---
 
 # Write without slop
@@ -60,13 +60,15 @@ Pick by who reads the result:
 Apply these to every English sentence, in author mode as constraints and in
 edit or detect mode as checks.
 
-1. **Mechanism.** Does the sentence say what the thing does, or how it feels?
-   Replace the feeling with the fact it displaced, or cut the sentence.
+1. **Mechanism.** Does the sentence say what the thing does, or how it feels or
+   what it is like?
+   Replace the feeling or figure with the fact it displaced, or cut the sentence.
 2. **Portability.** Could the sentence move to another project unchanged?
    Then it carries no fact about this one.
 3. **Actor.** Who does the verb? Name them when the source says who. Keep the
    passive when the actor is unknown or naming it adds nothing.
-4. **One idea.** Would the reader have to reread to hold the sentence? Split
+4. **One idea.** Would the reader have to reread or decode the sentence? Split
+   it or spell it out.
    it. A sentence the reader gets on the first pass stays, however long.
 5. **Density.** One device proves nothing. Three or more distinct patterns in
    a passage, or one repeated across passages, is a finding.
@@ -103,7 +105,7 @@ if still unsuccessful. Wait for required decisions, permission or access.
 ## Sources
 
 Adapted from Every's [ce-noslop skill][upstream] and its pattern and terminology
-references at commit `2e41b4490a37f53db0beb6d4904618da9af2f559`, under the
+references at commit `ee46dde75a40e297bd8eac4055a410a771d3ac1d`, under the
 [MIT license](LICENSE).
 
 This adaptation removes the unsupported `argument-hint` field and the
@@ -112,4 +114,4 @@ clarifies technical-document coverage, and uses portable relative references
 and wrapped Markdown. The upstream author, edit, and detect workflows,
 registers, tests, and preservation rules remain the editorial authority.
 
-[upstream]: https://github.com/EveryInc/compound-engineering-plugin/tree/2e41b4490a37f53db0beb6d4904618da9af2f559/skills/ce-noslop
+[upstream]: https://github.com/EveryInc/compound-engineering-plugin/tree/ee46dde75a40e297bd8eac4055a410a771d3ac1d/skills/ce-noslop

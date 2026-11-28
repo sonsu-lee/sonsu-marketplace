@@ -33,6 +33,23 @@ count. If a finding recurs twice, reconsider the sentence or paragraph rather
 than cycling synonyms, or retain it with a reason. A low finding count is not
 proof of linguistic quality, factual fidelity, or human authorship.
 
+## Finishing candidate pass
+
+After the last edit, before reporting, surface translation-like candidates
+with:
+
+```sh
+uv run "$SKILL_DIR/scripts/calques.py" "$TARGET"
+```
+
+Each candidate is a place-metaphor noun (「入口」, 「受け口」, 「依存先」) or a verb
+applied to a machine process (「効く」, 「拾う」, 「足す」). A list produced before
+editing does not count. The script only lists them; judge each one with two
+questions: is this the name readers in that field use, and does the verb alone
+say what happens? Fix what fails either question,
+and keep what passes. Headings, lists, tables, and mermaid diagrams are scanned
+too, because short text drifts most easily; fenced code and inline code are not.
+
 ## Compare with the source
 
 Compare the revision with the exact pre-edit source. Preserve that source in
