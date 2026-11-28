@@ -21,8 +21,8 @@ observed on its real path, and is nothing left that the change does not need?
 - Blocking review findings are resolved, or declined with a reason the
   reviewer's evidence does not contradict.
 - Findings a gate deferred appear here with the reason they were deferred, so
-  the reviewer can triage them. A deferred list that reaches no one is a
-  silent discard.
+  the final reviewer or the user can triage them. A deferred list that reaches
+  no one is a silent discard.
 
 ## Findings about unneeded code
 

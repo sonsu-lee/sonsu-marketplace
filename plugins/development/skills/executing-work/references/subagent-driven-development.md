@@ -82,7 +82,8 @@ re-review judges the correction and new breakage in the changed portion.
 Keep deferred observations visible. Do not wave through a load-bearing gap,
 retry unchanged or broaden the contract without approval. When five rounds
 leave a finding open, stop dispatching; rule on it by the quality gates'
-standard and report the blocker and evidence.
+standard (`working-on-tasks/references/quality-gates.md`) and report the blocker
+and evidence.
 
 ### 5. Complete the task
 

@@ -1,8 +1,9 @@
 # Quality gates
 
-Read this at a handoff between development stages, or when a gate fails. A
-gate decides whether one stage's result may become the next stage's input.
-It is not the stage owner's self-assessment, and it never grants authority.
+Read this at a handoff between development stages, or when an evaluation
+fails. A gate decides whether one stage's result may become the next stage's
+input. It is not the stage owner's self-assessment, and it never grants
+authority.
 
 ## Gates
 
@@ -81,8 +82,8 @@ which it addressed; the next evaluation judges those findings and new breakage
 in the changed work, not the whole artifact again. Fresh full evaluations with
 new evaluators each round are the churn that never converges: they reopen
 resolved items and add unrelated ones. Observations outside the gate's scope go
-to a deferred list that the completion gate or the pull request reports; they
-do not extend the loop.
+to a deferred list that the completion gate, the pull request, or a plan-only
+stage's own report receives; they do not extend the loop.
 
 Five rounds on the same finding end the dispatching, not the obligation. The
 stage owner then rules on each finding that is still open, by the completion
@@ -90,21 +91,21 @@ gate's standard: fixed, or declined with a reason the evaluator's evidence does
 not contradict. These are the only two outcomes; "leave it for later" is not
 one.
 
-Nothing blocks the exception. A finding that touches a mandatory condition
-(verified requirements, authority, security, data safety, a confirmed contract,
-or stage evidence), the gate's own verdict, an unavailable evaluator, or a
-staged rule the current work would weaken is not the stage owner's to close:
-stop, report it with the evidence, and only the user's explicit waiver passes
-it, on the same terms as `unverified`. While such a finding is open, the
-gate is not `pass`. A deferral covers only an observation outside the gate's
-scope, and every ruling or deferral appears in the completion report or pull
-request; an unrecorded drop is a discard.
+A finding that touches a mandatory condition (verified requirements, authority,
+security, data safety, a confirmed contract, or stage evidence), how the gate
+records its verdict, an unavailable evaluator, or a check the current work
+would weaken is not the stage owner's to close: stop, report it with the
+evidence, and only the user's explicit waiver passes it, on the same terms as
+`unverified`. While such a finding is open, the gate is not `pass`. A deferral
+covers only an observation outside the gate's scope, and every ruling or
+deferral appears in the completion report or pull request; an unrecorded drop
+is a discard.
 
 Any small fix that follows a ruling re-enters the same gate's scoped
-re-evaluation before dependent work starts. If that evaluation leaves the
-finding open, only a declined ruling or the stop-and-report path above remains.
-These counts break a loop; they are not evidence about how many rounds good work
-needs.
+re-evaluation before dependent work starts; the round count does not restart.
+If that evaluation leaves the finding open, only a declined ruling or the
+stop-and-report path above remains. These counts break a loop; they are not
+evidence about how many rounds good work needs.
 
 ## Unverified results
 
