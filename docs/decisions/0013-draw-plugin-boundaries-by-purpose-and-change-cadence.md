@@ -1,7 +1,8 @@
 # Draw plugin boundaries by purpose and change cadence
 
 - Date: 2026-11-29
-- Status: proposed
+- Status: accepted
+- Decision-makers: sonsu-lee
 
 ## Context
 

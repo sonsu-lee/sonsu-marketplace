@@ -251,6 +251,8 @@ source edits take effect at the next session without a version change.
 - [design][design]: Design and review interfaces and graphics with scoped
   evidence and an optional omp verification harness.
 - [writing][writing]: Write and refine Korean, English, and Japanese prose.
+- [authoring][authoring]: Review a document's logic and structure without
+  editing it. `doc-review` reports findings with line references.
 - [git][git]: Manage worktrees, branches, commits, and pull requests.
 
 Install `development`, `ponytail`, and `review` for integrated code work;
@@ -293,4 +295,5 @@ or workflow.
 [tickets]: plugins/tickets/README.md
 [design]: plugins/design/README.md
 [writing]: plugins/writing/README.md
+[authoring]: plugins/authoring/README.md
 [git]: plugins/git/README.md
