@@ -35,6 +35,11 @@ SKILLS_REF = (
 # Codex CLI 0.163.0 truncates a plugin skill's SKILL.md after 8,000 UTF-8 bytes;
 # see plugins/development/skills/authoring-skills/references/codex.md.
 CODEX_SKILL_BYTES = 8000
+ROUTING_TABLE = "plugins/development/skills/working-on-tasks/references/routing.md"
+ROUTING_ROW = re.compile(
+    r"^\|[ \t]*`?([a-z0-9][a-z0-9-]*)`?[ \t]*\|[ \t]*([a-z0-9][a-z0-9.-]*)[ \t]*\|",
+    re.M,
+)
 CLIENTS = ("omp", "codex", "claude")
 COMMAND_TIMEOUT = 180
 REQUEST_TIMEOUT = 90
@@ -275,6 +280,27 @@ def check_codex_size(skills: list[Skill]) -> Result:
             for s in skills if s.path.stat().st_size > CODEX_SKILL_BYTES]
     return Result("codex", "size", not over,
                   "; ".join(over) + (f" (limit {CODEX_SKILL_BYTES})" if over else ""))
+
+
+def check_routing(root: Path, skills: list[Skill]) -> Result:
+    path = root / ROUTING_TABLE
+    if not path.is_file():
+        return Result("-", "routing", False, f"{ROUTING_TABLE} not found")
+    text = path.read_text(encoding="utf-8")
+    # shortcut: any line shaped like a row counts, scope to the table if the
+    # file gains example rows
+    rows = ROUTING_ROW.findall(text)
+    listed = [name for name, _ in rows]
+    wanted = [s.name for s in skills]
+    problems = [expect_once(listed, wanted)]
+    extra = sorted({name for name in listed if name not in wanted})
+    if extra:
+        problems.append(f"rows without a skill: {', '.join(extra)}")
+    owners = {s.name: s.plugin for s in skills}
+    problems += [f"{name}: plugin {plugin}, expected {owners[name]}"
+                 for name, plugin in rows if name in owners and plugin != owners[name]]
+    detail = "; ".join(p for p in problems if p)
+    return Result("-", "routing", not detail, detail)
 
 
 def expect_once(found: list[str], wanted: list[str]) -> str:
@@ -646,6 +672,7 @@ def main() -> int:
 
     market, plugins, skills, results = load_marketplace(root)
     results += check_format(skills)
+    results.append(check_routing(root, skills))
     if "codex" in clients:
         results.append(check_codex_size(skills))
 

@@ -65,8 +65,11 @@ if it needs a design. "Fix this bug" starts with debugging.
 - Interface work, design review, or graphics: `designing-interfaces`,
   `reviewing-designs`, or `designing-graphics`. A proposal or review does not
   authorize implementation.
-- Prose or Git: the relevant language or Git skill. General documentation:
-  the project's documentation procedure.
+- Prose: at once read this skill's `references/routing.md`, or in omp
+  `skill://working-on-tasks/references/routing.md`. It decides the language
+  skill, the order, and mixed documents. Git: the relevant Git skill.
+  General documentation: the project's procedure.
+- No entry fits: read the same file. An unlisted skill is unused.
 
 Compose workflows in task order for mixed requests without widening authority.
 A chat draft is read-only; permission to write a named draft applies only to
