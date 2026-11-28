@@ -53,7 +53,7 @@ if it needs a design. "Fix this bug" starts with debugging.
   For authorized skill changes, also use `executing-work` for implementation
   and independent review. A change, diff, or PR review uses `reviewing-code`
   even when it changes a skill; include skill criteria as that procedure requires.
-- For refining documents or ideas, load the applicable `grill` skill before
+- For refining ideas or a draft's purpose, load the `grill` skill before
   reading the draft: `grill-me` for an interview, `grilling` for decision
   dependencies, `grill-with-docs` for project terminology and constraints.
   Do not reopen settled PRD decisions.
