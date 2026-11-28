@@ -24,9 +24,10 @@ these sources of reader effort:
   such as 「SLA(サービスの品質を保証する取り決め)」.
 - Parentheses holding a sentence, a list, or a naming decision: move the
   content into the surrounding sentence instead of leaving it bracketed. Keep a
-  short comma-free parenthesis (「SLA(サービスの品質を保証する取り決め)」), one that
-  carries a supporting figure or source (「検索流入が減った(71,200件、前月比
-  -8%)」), and an essay's aside that is part of the narrator's voice.
+  short parenthesis with neither a comma nor a sentence period (。), such as
+  「SLA(サービスの品質を保証する取り決め)」; one that carries a supporting figure or
+  source, such as 「検索流入が減った(71,200件、前月比 -8%)」; and an essay's aside
+  that is part of the narrator's voice.
 - Vague verbs and nouns whose actual referent the reader must guess.
 
 Preserve conditions when revising summaries or headings. 「年間契約で、月の

@@ -42,7 +42,6 @@ from pathlib import Path
 from textcore import (
     Finding,
     SENTENCE_SPLIT_RE,
-    _CODE_FENCE_RE,
     _HEADING_RE,
     _blank_inline_code_spans,
     _LIST_ITEM_RE,
@@ -50,7 +49,6 @@ from textcore import (
     iter_lines_with_no,
     iter_paragraphs_with_lines,
     mask_fenced_code_and_comments,
-    mask_html_comments,
     mask_markdown_structure,
     read_source_file,
     split_sentences_with_lines,

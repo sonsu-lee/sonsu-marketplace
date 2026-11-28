@@ -106,7 +106,8 @@ if still unsuccessful. Wait for required decisions, permission or access.
 
 Adapted from Every's [ce-noslop skill][upstream] and its pattern and terminology
 references at commit `ee46dde75a40e297bd8eac4055a410a771d3ac1d`, under the
-[MIT license](LICENSE).
+[MIT license](LICENSE). Read [provenance](references/provenance.md) when
+auditing or updating this adaptation.
 
 This adaptation removes the unsupported `argument-hint` field and the
 uninstalled `ce-promote` sibling redirect, bounds the skill to English,

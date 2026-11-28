@@ -36,7 +36,7 @@ upstream change was adopted.
     `test_japanese_nominalization.py` case under the plugin-root `tests/`
 - `614cead` (2026-10-31) — Excluded: the `critical-thinking` delegation
     sentence. This marketplace ships no such skill, and
-    the layer-1 review skill planned in §3-2 will own that request
+    a planned layer-1 review skill will own that request
 - `94f8d16` (2026-10-28) — Adopted: `references/paragraph-review.md` (bracket
     content moves into the preceding sentence)
 - `5e3fe13` (2026-10-28) — Adopted: `references/paragraph-review.md` keeps an
