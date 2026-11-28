@@ -83,7 +83,7 @@ in the changed work, not the whole artifact again. Fresh full evaluations with
 new evaluators each round are the churn that never converges: they reopen
 resolved items and add unrelated ones. Observations outside the gate's scope go
 to a deferred list that the completion gate, the pull request, or a plan-only
-stage's own report receives; they do not extend the loop.
+request's own report receives; they do not extend the loop.
 
 Five rounds on the same finding end the dispatching, not the obligation. The
 stage owner then rules on each finding: fixed, or declined with a reason the
@@ -97,7 +97,7 @@ evidence; only the user's explicit waiver lets the work continue, and the gate
 is reported as `unverified`, never as `pass`, until then. The stage owner never
 rules on those. A deferral covers only an observation outside the gate's scope;
 every ruling or deferral appears in the completion report, the pull request, or
-a plan-only stage's own report, and an unrecorded drop is a discard.
+a plan-only request's own report, and an unrecorded drop is a discard.
 
 Any fix that follows a ruling re-enters the same gate's scoped re-evaluation
 before dependent work starts; the round count does not restart. If that
