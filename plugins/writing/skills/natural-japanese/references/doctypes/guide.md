@@ -46,8 +46,9 @@ conclusion-style headings:
   with three or four essentials, then the reading route. Omit author-centered
   prefaces about who prepared the guide unless needed for the task.
 - Use short recognizable headings such as 「VPN につながらないとき」 or
-  「パスワードの再設定」 rather than full conclusion sentences, except in a
-  reverse-lookup chapter where the heading states the answer. Give each
+  「パスワードの再設定」 rather than full conclusion sentences. A lookup chapter
+  built to answer a symptom may state the answer in its heading, but then keep
+  the symptom-and-fix rows the examples below use. Give each
   discrete rule, operation, or exception a subheading. Use bullets and numbers
   within lookup items; place a needed reason briefly in parentheses at the end
   of the item, without commas, rather than in a separate introductory paragraph.

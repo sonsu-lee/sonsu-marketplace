@@ -21,6 +21,15 @@ class CalquesTests(unittest.TestCase):
         candidates = [item for item in calques.find_candidates(text) if item["word"] == "入口"]
         self.assertEqual(candidates, [])
 
+    def test_nested_fence_example_is_not_a_candidate(self):
+        text = "# 見出し\n\n````\n```\n入口を使う。\n```\n````\n"
+        self.assertEqual(calques.find_candidates(text), [])
+
+    def test_mermaid_diagram_text_is_scanned(self):
+        text = "# 見出し\n\n```mermaid\ngraph TD\n  入口-->出口\n```\n"
+        words = [item["word"] for item in calques.find_candidates(text)]
+        self.assertEqual(words, ["入口", "出口"])
+
 
 if __name__ == "__main__":
     unittest.main()

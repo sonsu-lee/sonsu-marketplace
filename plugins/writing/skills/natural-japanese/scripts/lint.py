@@ -2176,13 +2176,10 @@ def detect_sentence_in_paren(raw_text: str) -> list[Finding]:
     箇条書きの項目は対象に含め、コードブロック・表・引用・インラインコードは除く。
     """
     findings: list[Finding] = []
-    in_fence = False
-    for no, line in iter_lines_with_no(mask_html_comments(raw_text)):
-        if _CODE_FENCE_RE.match(line):
-            in_fence = not in_fence
-            continue
+    blurred, _ = mask_fenced_code_and_comments(raw_text)
+    for no, line in iter_lines_with_no(blurred):
         stripped = line.lstrip()
-        if in_fence or stripped.startswith(("|", ">")) or line.startswith("    "):
+        if stripped.startswith(("|", ">")) or line.startswith("    "):
             continue
         for m in _PAREN_RE.finditer(_blank_inline_code_spans(line)):
             inner = _PAREN_QUOTE_RE.sub("", m.group(1))

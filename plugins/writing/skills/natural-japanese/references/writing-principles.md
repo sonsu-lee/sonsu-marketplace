@@ -54,7 +54,9 @@ favor of actual reader comprehension and the document-type guidance.
    parenthesis free of commas; when the explanation needs a comma, write it as
    a separate sentence. Name things as readers in that field name them instead
    of substituting a one-word metaphor of your own (not 「入口」 for an endpoint,
-   「要求」 for a request, or 「夜間の処理」 for a nightly batch).
+   「要求」 for a request, or 「夜間の処理」 for a nightly batch). Keep the working
+   names used in the source material, and names coined inside the draft, out of
+   the reader's view; a name must convey its content on its own.
 5. Support abstractions with supplied names, numbers, or examples. Identify
    missing evidence rather than guessing.
 6. Reserve bold for the few points that truly need emphasis. Do not decorate

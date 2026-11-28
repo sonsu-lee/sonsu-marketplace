@@ -57,20 +57,24 @@ _JA_RE = re.compile(r"[぀-ヿ一-鿿]")
 
 
 def iter_text_lines(text: str):
-    fence = None
+    # Fence detection matches textcore._mask_code_fence_line: the closing run
+    # needs the same character, at least the opening length, and no info text,
+    # so a shorter fence inside a longer example stays code.
+    open_fence = None
     diagram = False
     for no, line in enumerate(text.split("\n"), start=1):
         m = _FENCE_RE.match(line)
         if m:
-            mark = m.group(1)[0]
-            if fence is None:
-                fence = mark
+            run = m.group(1)
+            if open_fence is None:
+                open_fence = (run[0], len(run))
                 diagram = line.strip().lstrip("`~").strip().lower() == "mermaid"
-            elif fence == mark:
-                fence = None
-            continue
+                continue
+            if run[0] == open_fence[0] and len(run) >= open_fence[1] and not line[m.end():].strip():
+                open_fence = None
+                continue
         # 図(mermaid)の箱や矢印の文字は、短く書くので言葉がずれやすい。読む対象に入れる
-        if (fence is None or diagram) and _JA_RE.search(line):
+        if (open_fence is None or diagram) and _JA_RE.search(line):
             yield no, _INLINE_CODE_RE.sub(" ", line)
 
 

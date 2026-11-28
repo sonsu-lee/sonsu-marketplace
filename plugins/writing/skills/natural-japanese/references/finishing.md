@@ -50,6 +50,9 @@ say what happens? Fix what fails either question,
 and keep what passes. Headings, lists, tables, and mermaid diagrams are scanned
 too, because short text drifts most easily; fenced code and inline code are not.
 
+Apply the [concrete-meaning check](paragraph-review.md) to the report or reply
+you give the user as well, not only to the document.
+
 ## Compare with the source
 
 Compare the revision with the exact pre-edit source. Preserve that source in

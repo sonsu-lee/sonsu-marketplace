@@ -31,16 +31,16 @@ upstream change was adopted.
 - `e303305` (2026-11-04) — Merge of v1.6.5; the content arrives through the
     commits below
 - `81eb228` (2026-11-04) — Adopted: `scripts/lint.py` (wago nominalization),
-    `references/paragraph-review.md`,
-    `tests/test_japanese_nominalization.py`
+    `references/paragraph-review.md`, `references/finishing.md` (apply the
+    concrete-meaning check to the reply given to the user), and the
+    `test_japanese_nominalization.py` case under the plugin-root `tests/`
 - `614cead` (2026-10-31) — Excluded: the `critical-thinking` delegation
     sentence. This marketplace ships no such skill, and
-    the layer-1 review skill will own that request
+    the layer-1 review skill planned in §3-2 will own that request
 - `94f8d16` (2026-10-28) — Adopted: `references/paragraph-review.md` (bracket
     content moves into the preceding sentence)
-- `5e3fe13` (2026-10-28) — Covered: `references/revision-limits.md` already
-    preserves intentional authorial devices such as
-    essay asides
+- `5e3fe13` (2026-10-28) — Adopted: `references/paragraph-review.md` keeps an
+    essay's aside bracketed as part of the narrator's voice
 - `699ba6f` (2026-10-28) — Adopted: `scripts/lint.py` (sentence-in-parenthesis
     reading load), `references/readability.md`
     (90-character threshold),
@@ -48,8 +48,10 @@ upstream change was adopted.
 - `8d5a5be` (2026-10-28) — Covered: `references/writing-principles.md` forbids
     inventing a relation when unpacking
 - `56b8b53` (2026-10-28) — Adopted: `references/paragraph-review.md`
-    (parentheses holding a sentence, a list, or a
-    naming decision)
+    (parentheses holding a sentence, a list, or a naming decision),
+    `references/writing-principles.md` (comma-free parenthesis),
+    `references/doctypes/guide.md` (comma-free reason, glossary condition),
+    `references/doctypes/memo.md`
 - `86cca92` (2026-10-27) — Adopted: `references/paragraph-review.md` (keep
     common loanwords)
 - `8c1e88e` (2026-10-27) — Adopted: `references/paragraph-review.md` (wago over-
@@ -59,13 +61,19 @@ upstream change was adopted.
 - `9d3fd3b` (2026-10-24) — Adopted: `references/paragraph-review.md` (never
     reword for taste; fix unresolved wording outside
     lint)
-- `1796f15` (2026-10-24) — Excluded: a one-off cleanup of upstream repository
-    prose, not a workflow step
+- `1796f15` (2026-10-24) — Adopted: `references/diagnose.md`
+    (重大/警告/情報 severity labels), `references/doctypes/guide.md`
+    (lookup headings, glossary condition), `references/doctypes/memo.md`
+    (a name must convey its content), `references/manual-checklist.md`
+    (translation-like candidates when the script is unavailable). Its
+    repository-wide prose cleanup is not reflected
 - `ee007f5` (2026-10-22) — Adopted: `references/writing-principles.md` (name
-    things as the field names them)
-- `193b608` (2026-10-22) — Adopted: `scripts/*` descriptions, `assets/style-
-    profile-template.md`; `scripts/calques.py` arrives
-    with `b2d1d34`
+    things as the field names them; keep working names and coined names out of
+    the reader's view)
+- `193b608` (2026-10-22) — Adopted: `scripts/*` descriptions. The style
+    profile template already carried the conditional "only when the user asks"
+    wording in this English adaptation, so it is Covered, not changed.
+    `scripts/calques.py` arrives with `b2d1d34`
 - `717d8e0` (2026-10-22) — Adopted: `references/paragraph-review.md` (deviation
     from the field's term, not "literal English")
 - `10bea80` (2026-10-22) — Excluded: removes an upstream reader-check subagent
@@ -73,15 +81,23 @@ upstream change was adopted.
 - `70e6e6a` (2026-10-21) — Adopted: `references/writing-principles.md` (field
     names in principle 4)
 - `b2d1d34` (2026-10-21) — Adopted: `scripts/calques.py`,
-    `references/finishing.md`, `references/manual-
-    checklist.md`, `tests/test_japanese_calques.py`
+    `references/finishing.md`, `references/runtime.md`, and the
+    `test_japanese_calques.py` case under the plugin-root `tests/`
+
+Deviations from upstream code in this sync: `scripts/calques.py` keeps the
+upstream detector but tracks fences by character and run length, so an example
+inside a longer fence counts as code and mermaid diagrams are still scanned;
+`scripts/lint.py`'s `detect_sentence_in_paren` reads the fenced-and-comment
+masked text instead of toggling on any fence line, so nested fences and unclosed
+comments inside fences behave like the rest of this adaptation.
 
 Local adaptations kept during the sync: English instructions with Japanese
 examples, fenced examples excluded from structural statistics with stable
 baseline identity, installed-relative script paths, explicit runner failures,
 technical-prose eligibility, and the omitted components listed above.
-`scripts/textcore.py` is unchanged: the one upstream edit in this range is a
-Japanese docstring line that this adaptation already rewrote in English.
+`scripts/textcore.py` keeps this adaptation's added masked-character count and
+English docstrings; the only upstream edit in this range is one Japanese
+docstring line, which is applied here for parity.
 `scripts/lint.py` keeps two local behaviours the upstream file does not have:
 the structural detector masks fenced code and comments itself and divides by
 visible characters, and the extra baseline-identity categories.

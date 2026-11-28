@@ -68,8 +68,8 @@ edit or detect mode as checks.
 3. **Actor.** Who does the verb? Name them when the source says who. Keep the
    passive when the actor is unknown or naming it adds nothing.
 4. **One idea.** Would the reader have to reread or decode the sentence? Split
-   it or spell it out.
-   it. A sentence the reader gets on the first pass stays, however long.
+   it or spell it out. A sentence the reader gets on the first pass stays,
+   however long.
 5. **Density.** One device proves nothing. Three or more distinct patterns in
    a passage, or one repeated across passages, is a finding.
 6. **Decision first.** Does the first sentence carry the outcome the reader

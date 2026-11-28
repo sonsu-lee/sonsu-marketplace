@@ -34,17 +34,20 @@ shared rule documents. `codex/skills/humanize-korean/references` is a symlink to
   `tests/test_korean_hayeot.py`.
 - `745ee8c0` F-5 prescription: adopted in `references/quick-rules.md` and
   `references/diagnosis-rules.md`.
-- `289f9bb` E-5 prescription: excluded. The local E-5 still tells the editor to
-  compress a long segment into a shorter modifier, which upstream withdrew
-  because it creates A-18 long left modifiers (`references/diagnosis-rules.md`,
-  E-5).
-- `b84282a3` rewriting-playbook example: excluded; this adaptation ships no
+- `289f9bb` E-5 prescription: excluded **by the decision-maker's choice on
+  2026-11-29**, not by oversight. Upstream withdrew "compress into a shorter
+  modifier" because it creates A-18 long left modifiers; the local E-5 keeps
+  that sentence, so a long comma segment can still trigger an A-18 pattern.
+  Revisit when A-18 handling is decided.
+- `b84282a3` rewriting-playbook example: **outside this pin** (two commits
+  after `745ee8c0`); not reviewed here, and this adaptation ships no
   `rewriting-playbook.md`.
 - `f825a366` lexicon layer (`lexical_layer.py`, `prepare_monolith_input.py`):
   excluded; the lexicon layer is a new gate contract, deferred to a separate
   decision.
-- taxonomy and `humanize-scan` changes: excluded; neither document ships here
-  except the F-5 prescription itself.
+- other taxonomy edits and `humanize-scan`: excluded. The taxonomy content this
+  adaptation carries lives in `diagnosis-rules.md`; only its F-5 prescription
+  was taken, and `humanize-scan` is not shipped.
 
 The pin names the last reflected commit, not a claim that every upstream change
 was adopted; the exclusions above are part of this record.

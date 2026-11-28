@@ -14,14 +14,16 @@ a letter's greeting, heading, or sign-off, where the sign-off is the closing
 word and the name, not a stock line before them.
 
 **What an edit may change.** Decide for each sentence whether a test or rule
-fails on it before rewriting anything. A sentence nothing fails on comes back
+fails on it before you rewrite anything. A sentence nothing fails on comes back
 exactly as written, even when the sentence beside it is rewritten. In a failing
 sentence, change only the span that fails and keep the rest of its words. When
 a deleted span holds a fact, keep the fact in plain words. Before returning,
 compare each sentence with its source and restore every change no test or rule
 required. The usual failure is a passing sentence reworded while its neighbour
 was being fixed: a word swapped for a synonym ("sits on" to "is on", "Thank
-you" to "Thanks"), a tense or voice changed, or a qualifier trimmed.
+you" to "Thanks"), a tense or voice changed ("will stop" to "stops", "signed
+off by Shifza" to "Shifza signs off"), a qualifier trimmed ("has room for 45
+desks" to "has 45 desks"), or a sentence split or merged.
 
 ## Content
 
