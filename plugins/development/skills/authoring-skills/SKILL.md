@@ -117,9 +117,9 @@ Assess purpose and scope, fidelity, clarity, authority, and verification. Score
 each applicable item 0 failed, 1 partial, or 2 evidenced; record exclusions and
 reasons and normalize to 10. Require 8/10 and verified requirements, authority,
 safety, contracts, and stage evidence. Fix failures and reevaluate, never
-unchanged; judge the open findings and new breakage next. If still
-unsuccessful, report each score, conditions, evidence, and blockers. Wait for required
-decisions, permission, or access.
+unchanged; judge the open findings and new breakage next. Report a finding that
+survives two rounds instead of rerunning it: each score, conditions, evidence,
+and blockers. Wait for required decisions, permission, or access.
 Scores do not replace required independent review or observed behavior.
 
 ## Gotchas

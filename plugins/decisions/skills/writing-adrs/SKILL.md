@@ -44,8 +44,8 @@ consequences, and document boundary. Score each applicable item 0, 1, or 2,
 record exclusions and reasons, and normalize to 10. Require 8/10 and verified
 requirements, authorization, security, data safety, confirmed contracts, and
 stage evidence. Correct failures and reevaluate, never unchanged; judge the
-open findings and new breakage next. If unsuccessful, report each score,
-mandatory conditions, evidence, and blockers. Wait for user decisions,
-permission, or access instead of automatic retries. Required independent review
-must be completed or reported
-as unavailable; it does not establish decision acceptance.
+open findings and new breakage next. Report a finding that survives two rounds
+instead of rerunning it: each score, conditions, evidence, and blockers. Wait
+for user decisions, permission, or access instead of automatic retries.
+Required independent review must be completed or reported as unavailable; it
+does not establish decision acceptance.

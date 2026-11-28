@@ -34,6 +34,6 @@ questions, and verifiability. Score each applicable item 0, 1, or 2; exclude
 with reasons and normalize to 10. Require 8/10 and verified requirements,
 authority, security, data safety, confirmed contracts, and stage evidence.
 Fix failures and reevaluate, never unchanged; judge the open findings next.
-If still unsuccessful, report each score, mandatory conditions, evidence, and
-blockers.
-Wait for a required user decision, access, or permission instead of retrying.
+Report a finding that survives two rounds instead of rerunning it: each score,
+conditions, evidence, and blockers. Wait for a required user decision, access,
+or permission instead of retrying.

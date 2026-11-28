@@ -86,26 +86,24 @@ to a deferred list that the completion gate, the pull request, or a plan-only
 stage's own report receives; they do not extend the loop.
 
 Five rounds on the same finding end the dispatching, not the obligation. The
-stage owner then rules on each finding that is still open, by the completion
-gate's standard: fixed, or declined with a reason the evaluator's evidence does
-not contradict. These are the only two outcomes; "leave it for later" is not
-one.
+stage owner then rules on each finding: fixed, or declined with a reason the
+evaluator's evidence does not contradict. "Leave it for later" is not a ruling.
 
-A finding that touches a mandatory condition (verified requirements, authority,
-security, data safety, a confirmed contract, or stage evidence), how the gate
-records its verdict, an unavailable evaluator, or a check the current work
-would weaken is not the stage owner's to close: stop, report it with the
-evidence, and only the user's explicit waiver passes it, on the same terms as
-`unverified`. While such a finding is open, the gate is not `pass`. A deferral
-covers only an observation outside the gate's scope, and every ruling or
-deferral appears in the completion report or pull request; an unrecorded drop
-is a discard.
+A finding the evaluator's evidence supports is not declined. A broken
+commitment, a missing or changed requirement, an unverified behavior, an
+authority or data-safety gap, a weakened check, a finding that attacks the
+gate's own record, or one whose evaluator cannot run goes to the user with the
+evidence; only the user's explicit waiver lets the work continue, and the gate
+is reported as `unverified`, never as `pass`, until then. The stage owner never
+rules on those. A deferral covers only an observation outside the gate's scope;
+every ruling or deferral appears in the completion report, the pull request, or
+a plan-only stage's own report, and an unrecorded drop is a discard.
 
-Any small fix that follows a ruling re-enters the same gate's scoped
-re-evaluation before dependent work starts; the round count does not restart.
-If that evaluation leaves the finding open, only a declined ruling or the
-stop-and-report path above remains. These counts break a loop; they are not
-evidence about how many rounds good work needs.
+Any fix that follows a ruling re-enters the same gate's scoped re-evaluation
+before dependent work starts; the round count does not restart. If that
+evaluation leaves the finding open, only a declined ruling or the
+stop-and-report path above remains. This count breaks a loop; it is not evidence
+about how many rounds good work needs.
 
 ## Unverified results
 
