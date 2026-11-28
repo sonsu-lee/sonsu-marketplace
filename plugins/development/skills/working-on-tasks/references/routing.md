@@ -24,6 +24,7 @@ work.
 | `improving-codebase-architecture` | development | Architecture rework | auto |
 | `domain-modeling` | development | Sharpening domain terms or an ADR | auto |
 | `authoring-skills` | development | Creating or revising a skill | auto |
+| `doc-review` | authoring | Logic and structure of a doc, not a skill | auto |
 | `reviewing-code` | review | Reviewing code, tests, a diff, or a PR | auto |
 | `writing-prd` | prd | An agreed discussion becomes a PRD draft | auto |
 | `writing-adrs` | decisions | Assessing, drafting, or reviewing an ADR | auto |
@@ -74,3 +75,13 @@ work.
   prose, the delegating session does not apply the skill to it again.
 - **Missing package.** If `writing` is not installed, say that no language
   skill ran and do not edit the prose in its place.
+
+## Document review
+
+`doc-review` reviews a document last, after whatever produces or assesses it.
+For a decision record, plan, or PRD, `writing-adrs`, `writing-plans`, or
+`writing-prd` runs first and `doc-review` reviews the result; when only a review
+is requested, run that skill's assessment first as well. `doc-review` does not
+load a language skill: it reports logic and structure, and copy editing is a
+separate pass. If `authoring` is not installed, say that no logic review ran
+and leave the document unchanged.
