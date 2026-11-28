@@ -74,8 +74,24 @@ Return to the stage that made the defect, not to the start:
 Results that depended on the returned decision (tests, review, verification)
 are invalid until redone. Unrelated work stands. Keep the working files:
 never reset, restore, or delete files to roll back, and never repeat an
-unchanged evaluation to get a pass. After three failed corrections of the
-same gate, stop and report the findings and evidence.
+unchanged evaluation to get a pass.
+
+Re-evaluation is scoped. The returned stage fixes the open findings and says
+which it addressed; the next evaluation judges those findings and new breakage
+in the changed work, not the whole artifact again. Fresh full evaluations with
+different evaluators each round are the churn that never converges: they reopen
+resolved items and add unrelated ones. Observations outside the gate's scope go
+to a deferred list that the final check triages; they do not extend the loop.
+
+A count is an escalation trigger, not a quality target. After three rounds on
+one finding, a different evaluator takes the next round. When five rounds leave
+a finding open, stop dispatching and adjudicate: keep the work with a recorded
+ruling that says why it stands, defer it as real with the reason, or take the
+smallest change that unblocks dependent work. A finding that needs a product
+decision goes to the decision-maker, asked only that decision. An unrecorded
+drop is a discard; every closure appears in the report or pull request. These
+counts are design choices for breaking a loop, not evidence about how many
+rounds good work needs.
 
 ## Unverified results
 

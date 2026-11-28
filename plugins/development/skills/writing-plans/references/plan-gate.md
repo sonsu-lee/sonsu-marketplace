@@ -78,3 +78,11 @@ Requirement: "an archived note leaves the default list and stays searchable."
   at that boundary.
 - Cancellation closes at 18:00 and nothing says whether a request at 18:00
   sharp is allowed: `reopen_spec`.
+
+## Re-evaluation
+
+A revised plan is judged against the findings raised and the tasks or checks it
+changed. Do not run a fresh full evaluation with a new evaluator each round:
+reopening resolved items and adding unrelated ones is the churn that never
+converges. The round counts, escalation, and recorded adjudication are in the
+`working-on-tasks` skill's `references/quality-gates.md`.

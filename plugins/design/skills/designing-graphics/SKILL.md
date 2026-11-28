@@ -36,7 +36,9 @@ Assess goals and states, hierarchy and interaction, accessibility, actual screen
 evidence, and constraints and limits. Score applicable items 0, 1, or 2, record
 exclusions and reasons, and normalize to 10. Require 8/10 and verified
 requirements, authority, security, data safety, confirmed contracts, and stage
-evidence. Correct failures and reevaluate up to three times, not unchanged.
+evidence. Correct failures and reevaluate, not unchanged; judge the open
+findings and new breakage next, and adjudicate an open finding instead of
+dispatching again.
 If still unsuccessful, report each score, mandatory conditions, evidence, and
 blockers. Wait for required decisions, permission, or access; a score does not
 replace actual rendering or required independent review.
