@@ -63,6 +63,9 @@ last. The same order applies when only a review is requested.
   on a cited line. A finding you cannot cite is dropped, not softened.
 - Do not invent document content. If the document only implies a premise, say
   that it is unstated and cite the line that depends on it.
+- Cover the document: name the sections you examined and any section you
+  skipped, with the reason. A review that silently reads one part is not a
+  review.
 - No question to the user, no offer to fix, no follow-up task. Report and
   stop.
 
@@ -77,8 +80,9 @@ Sound, sound with fixes, or unsound, in one line, with the reason.
    What fails and what the reader loses.
 
 ## Checked
-Which checks ran, how many findings were confirmed against the document, and
-what was out of scope.
+Which checks ran, how many findings were confirmed against the document, the
+sections examined or skipped, and any premise you supplied that the document
+does not state. Say what was out of scope.
 ```
 
 Order findings by effect on the reader. A document with no finding gets the
