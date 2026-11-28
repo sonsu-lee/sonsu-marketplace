@@ -91,18 +91,20 @@ not contradict. These are the only two outcomes; "leave it for later" is not
 one.
 
 Nothing blocks the exception. A finding that touches a mandatory condition
-(security, data safety, authority, a confirmed contract), the gate's own
-verdict, an unavailable evaluator, or a staged rule the current work would
-weaken is not the stage owner's to close: stop, report it with the evidence,
-and only the user's explicit waiver passes it, on the same terms as
-`unverified`. While such a finding is open, the gate is not `pass`. A deferral
-covers only an observation outside the gate's scope, and every ruling or
-deferral appears in the completion report or pull request; an unrecorded drop
-is a discard.
+(verified requirements, authority, security, data safety, a confirmed contract,
+or stage evidence), the gate's own verdict, an unavailable evaluator, or a
+staged rule the current work would weaken is not the stage owner's to close:
+stop, report it with the evidence, and only the user's explicit waiver passes
+it, on the same terms as `unverified`. While such a finding is open, the
+gate is not `pass`. A deferral covers only an observation outside the gate's
+scope, and every ruling or deferral appears in the completion report or pull
+request; an unrecorded drop is a discard.
 
 Any small fix that follows a ruling re-enters the same gate's scoped
-re-evaluation before dependent work starts. These counts break a loop; they are
-not evidence about how many rounds good work needs.
+re-evaluation before dependent work starts. If that evaluation leaves the
+finding open, only a declined ruling or the stop-and-report path above remains.
+These counts break a loop; they are not evidence about how many rounds good work
+needs.
 
 ## Unverified results
 

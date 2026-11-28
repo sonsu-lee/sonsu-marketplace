@@ -69,8 +69,8 @@ guarantee, never "add a guard" or "add a test".
 A revised plan is judged against the findings raised and the tasks or checks it
 changed. Do not run a fresh full evaluation with a new evaluator each round:
 reopening resolved items and adding unrelated ones is the churn that never
-converges. The round counts, escalation, and recorded adjudication are in the
-`working-on-tasks` skill's `references/quality-gates.md`.
+converges. The round limit and how to rule on a finding that stays open are in
+the `working-on-tasks` skill's `references/quality-gates.md`.
 
 - A revised plan fixes the one finding and leaves an unrelated section alone:
   judge that finding and the changed tasks. Returning a fresh six-finding review
