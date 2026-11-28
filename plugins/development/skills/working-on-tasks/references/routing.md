@@ -51,8 +51,8 @@ Loaded from another skill:
 
 - `domain-modeling`: also from `grill-with-docs` and
   `improving-codebase-architecture`.
-- `grilling`: from `improving-codebase-architecture`, `grill-me`, or
-  `grill-with-docs`.
+- `grilling`: from `brainstorming`, `improving-codebase-architecture`,
+  `grill-me`, `grill-with-docs`, or `writing-prd`.
 - `ponytail-audit`: from `reviewing-code`.
 - `ponytail-review`: from `reviewing-code`.
 
