@@ -72,6 +72,12 @@ reopening resolved items and adding unrelated ones is the churn that never
 converges. The round counts, escalation, and recorded adjudication are in the
 `working-on-tasks` skill's `references/quality-gates.md`.
 
+- A revised plan fixes the one finding and leaves an unrelated section alone:
+  judge that finding and the changed tasks. Returning a fresh six-finding review
+  of the whole plan is the churn this section forbids.
+- The same finding returns five times: stop sending it to a new evaluator, rule
+  on it by the quality gates' standard, and report the ruling with the evidence.
+
 ## Paired examples
 
 Requirement: "an archived note leaves the default list and stays searchable."

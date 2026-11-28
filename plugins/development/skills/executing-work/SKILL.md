@@ -134,7 +134,7 @@ For a fix or implementation, assess contract and happy path, reachable
 boundaries, test design and expected values, execution evidence, and
 unnecessary code removal. Score applicable items 0, 1 or 2, explain exclusions
 and normalize to 10. Require 8/10 and verified requirements, authority,
-security, data safety, contracts and stage evidence. Correct and reevaluate
-never unchanged; judge the open findings next, and report remaining
-blockers, adjudications, and scores.
+security, data safety, contracts and stage evidence. Correct and reevaluate,
+never unchanged; judge the open findings next, and report remaining blockers
+and scores.
 Scores cannot replace actual verification or independent review.

@@ -144,7 +144,7 @@ artifacts and disclose their path.
 Score audience/purpose, factual fidelity, clarity, authority, and verification
 0 failed, 1 partial, 2 evidenced. Exclude with reasons; normalize to 10.
 Require 8/10 and verified requirements, authority, safety, contracts, and
-evidence. Fix and reevaluate up to three times, not unchanged; report each
+evidence. Fix and reevaluate, not unchanged; report each
 score, conditions, evidence, and blockers if unsuccessful. Wait for required
 decisions, permission, or access. Existing gate failures still block acceptance.
 

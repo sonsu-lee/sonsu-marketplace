@@ -63,7 +63,8 @@ ask only about the `needs_decision` items.
 
 Before any plan, report the verdict and each finding to the user, quoting the
 PRD passage and the agreed passage, including `revise_prd` items you fixed.
-Then have a fresh evaluator check the revised PRD. Never revise silently.
+Then have a fresh evaluator check the revised PRD against those findings.
+Never revise silently.
 
 A PRD that only restates settled answers needs no second approval. Confirm
 again when a decision, a scope change, or an explicit deferral was added

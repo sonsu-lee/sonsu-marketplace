@@ -43,6 +43,6 @@ Assess user problem, requirements accuracy, scope, open questions and evidence,
 and acceptance. Score applicable items 0, 1, or 2; record exclusions and reasons
 and normalize to 10. Require 8/10 and verified requirements, authorization,
 security, data safety, confirmed contracts, and stage evidence. Correct failures
-and reevaluate up to three times, never without changes. If still unsuccessful,
+and reevaluate, never without changes. If still unsuccessful,
 report each score, mandatory conditions, evidence, and blockers. Wait rather
 than retry when user decisions, permission, or access are required.

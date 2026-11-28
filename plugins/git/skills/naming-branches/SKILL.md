@@ -77,7 +77,7 @@ Report blockers rather than claim an unchecked name passed.
 Score audience/purpose, factual fidelity, clarity, scope/authority, and
 verification: 0 failed, 1 partial, 2 evidenced. Exclude inapplicable items with
 reasons and normalize to 10. Require 8/10 and verified requirements, authority,
-safety, contracts, and evidence. Fix failures and reevaluate up to three times,
+safety, contracts, and evidence. Fix failures and reevaluate,
 not unchanged. If still unsuccessful, report each score, conditions, evidence,
 and blockers. Wait for required decisions, permission, or access.
 

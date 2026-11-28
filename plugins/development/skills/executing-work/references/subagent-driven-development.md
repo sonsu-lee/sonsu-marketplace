@@ -80,9 +80,9 @@ failed, not how to disguise it. After authorized corrections, freeze the new
 target. The assigned verifier repeats affected checks; an independent scoped
 re-review judges the correction and new breakage in the changed portion.
 Keep deferred observations visible. Do not wave through a load-bearing gap,
-retry unchanged or broaden the contract without approval. When rounds stop
-converging, adjudicate the finding with a recorded ruling and report the
-blocker and evidence.
+retry unchanged or broaden the contract without approval. When five rounds
+leave a finding open, stop dispatching; rule on it by the quality gates'
+standard and report the blocker and evidence.
 
 ### 5. Complete the task
 

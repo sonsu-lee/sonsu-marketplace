@@ -82,8 +82,8 @@ Keep exact identifiers, paths, commands, and thresholds.
 Score audience and purpose, factual fidelity, clarity, scope and authority, and
 verification 0 (failed), 1 (partial), or 2 (evidenced). Exclude inapplicable
 items with reasons and normalize to 10. Require 8/10 and verified requirements,
-authority, safety, contracts, and stage evidence. Fix and reevaluate at most
-three times, not unchanged; report each score, conditions, evidence and blockers
+authority, safety, contracts, and stage evidence. Fix and reevaluate, not
+unchanged; report each score, conditions, evidence and blockers
 if still unsuccessful. Wait for required decisions, permission or access.
 
 ## Gotchas

@@ -35,6 +35,6 @@ Assess audience and purpose, factual fidelity, clarity, scope and authority,
 and verification results. Score applicable items 0, 1, or 2, record exclusions
 and reasons, and normalize to 10. Require 8/10 and verified requirements,
 authorization, security, data safety, confirmed contracts, and stage evidence.
-Fix supported failures and reevaluate at most three times, never without changes.
+Fix supported failures and reevaluate, never without changes.
 If still unsuccessful, report each score, mandatory conditions, evidence, and
 blockers. Wait for required user decisions, permission, or access.
