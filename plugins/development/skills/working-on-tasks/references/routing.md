@@ -47,7 +47,7 @@ not installed is unavailable: say so and continue only independent work.
 | `writing-commits` | git | Writing or amending a commit message | auto |
 | `writing-pull-requests` | git | PR title, body, or publishing | auto |
 
-Loaders of a `via` row at this revision. A `via` row still loads from any
+Loaders from other skills, at this revision. A `via` row still loads from any
 procedure that names it, so treat this list as a snapshot, not a gate:
 
 - `domain-modeling`: also from `grill-with-docs` and
