@@ -314,6 +314,10 @@ explains the choice.
      A skill without a row is treated as unused, and the `routing` check
      fails.
 
+     Skills in `authoring` open with a four-item first screen directly under
+     the title: purpose, scope, output, and layer. The `writing` skills adopt
+     it when they are next revised.
+
      When creating, revising, or reviewing a skill, follow the
      [skill-authoring procedure](plugins/development/skills/authoring-skills/SKILL.md),
      grounded in the [creator best practices][skill-practices]. Keep judgment

@@ -12,6 +12,7 @@
     {"name": "tdd", "source": {"source": "local", "path": "./plugins/tdd"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"},
     {"name": "design", "source": {"source": "local", "path": "./plugins/design"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"},
     {"name": "writing", "source": {"source": "local", "path": "./plugins/writing"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"},
+    {"name": "authoring", "source": {"source": "local", "path": "./plugins/authoring"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"},
     {"name": "git", "source": {"source": "local", "path": "./plugins/git"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"}
   ]
 }

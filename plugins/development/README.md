@@ -31,6 +31,13 @@ Prose routing uses the language skills in [writing](../writing/README.md)
 when it is installed. Without it, the router reports that no language skill
 ran and leaves the prose unchanged.
 
+Logic and structure review uses [authoring](../authoring/README.md) when it is
+installed; the routing table decides when it runs and what runs first. Without
+it, the router says that no logic review ran and does not substitute its own
+or read the skill from another path.
+When the same request also produces a document, that document type's workflow
+runs first.
+
 The hook scripts and declared-check runner require Python 3.9 or newer.
 
 ## Usage
