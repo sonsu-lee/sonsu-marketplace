@@ -10,18 +10,19 @@ test('the extension entrypoint loads without optional browser dependencies', asy
   try {
     await cp(join(import.meta.dir, '../src'), join(root, 'src'), { recursive: true });
     const entry = join(root, 'src', 'index.ts');
-    const run = spawnSync('bun', ['--no-install', '-e', `await import(${JSON.stringify(entry)})`], {
+    const run = spawnSync(process.execPath, ['--no-install', '-e', `await import(${JSON.stringify(entry)})`], {
       cwd: root,
       encoding: 'utf8',
       timeout: 60_000,
     });
+    if (run.error) throw run.error;
     if (run.status !== 0) throw new Error(`entrypoint failed: ${run.status}\n${run.stderr || run.stdout}`);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
 });
 
-// 依存が無いときに、キャプチャがインストール手順を案内することを確かめる。
+// 依存が無いときに、キャプチャの読み込みがインストール手順を案内することを確かめる。
 test('capture explains how to install missing browser dependencies', async () => {
   const root = await mkdtemp(join(tmpdir(), 'design-load-'));
   try {
@@ -29,22 +30,19 @@ test('capture explains how to install missing browser dependencies', async () =>
     const entry = join(root, 'src', 'index.ts');
     const script = `
       const mod = await import(${JSON.stringify(entry)});
-      const tools = {};
-      const z = { object: () => ({ parse: value => value }), string: () => ({}) };
-      const pi = { zod: z, on() {}, registerTool(tool) { tools[tool.name] = tool; }, registerCommand() {} };
-      mod.default(pi);
       try {
-        await tools.design_capture.execute('id', { id: 'page' }, undefined, undefined, {});
+        await mod.loadCapture();
         console.log('NO_ERROR');
       } catch (error) {
         console.log(error.message);
       }
     `;
-    const run = spawnSync('bun', ['--no-install', '-e', script], {
+    const run = spawnSync(process.execPath, ['--no-install', '-e', script], {
       cwd: root,
       encoding: 'utf8',
       timeout: 60_000,
     });
+    if (run.error) throw run.error;
     if (run.status !== 0) throw new Error(`capture probe failed: ${run.status}\n${run.stderr || run.stdout}`);
     if (!run.stdout.includes('bun install --production --frozen-lockfile')) {
       throw new Error(`missing install hint: ${run.stdout}${run.stderr}`);

@@ -25,7 +25,7 @@ function message(error: unknown): string {
 }
 
 // capture.ts は playwright-core を読み込むため、依存を入れていない環境では静的 import にできない。
-async function loadCapture() {
+export async function loadCapture() {
   try {
     return await import('./capture.ts');
   } catch (error) {
@@ -300,10 +300,11 @@ export default function designWorkflow(pi: ExtensionAPI, options: DesignWorkflow
     loadMode: 'essential',
     async execute(_id, params, signal, _update, ctx) {
       const input = idInput.parse(params);
-      const { captureEvidence } = await loadCapture();
       const captured = await execute(ctx, signal, async (run, cancel, epoch) => {
         run.beginEvidence('capture', input.id);
         persist(ctx, epoch);
+        // 再実行が失敗したときも以前の証拠を残さないよう、証拠の失効後に読み込む。
+        const { captureEvidence } = await loadCapture();
         const revision = await run.snapshot();
         cancel.throwIfAborted();
         const state = run.exportState();
