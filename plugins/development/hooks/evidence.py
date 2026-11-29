@@ -154,6 +154,89 @@ def strip_shell_comments(command: str) -> str:
     return "".join(result)
 
 
+def heredoc_delimiters(line: str) -> list[tuple[str, bool]]:
+    found: list[tuple[str, bool]] = []
+    quote = None
+    escaped = False
+    index = 0
+    while index < len(line):
+        char = line[index]
+        if escaped:
+            escaped = False
+        elif char == "\\" and quote != "'":
+            escaped = True
+        elif quote:
+            if char == quote:
+                quote = None
+        elif char in {"'", '"'}:
+            quote = char
+        elif (line.startswith("<<", index) and not line.startswith("<<<", index)
+              and (index == 0 or line[index - 1] != "<")):
+            start = index + 2
+            tab = False
+            if line.startswith("-", start):
+                tab = True
+                start += 1
+            while start < len(line) and line[start] in " \t":
+                start += 1
+            if start < len(line) and line[start] in {"'", '"'}:
+                closing = line.find(line[start], start + 1)
+                if closing < 0:
+                    break
+                word = line[start + 1:closing]
+                end = closing + 1
+            else:
+                end = start
+                while end < len(line) and line[end] not in " \t;&|<>()\n":
+                    end += 1
+                word = line[start:end].lstrip("\\")
+            tail = line[end:].lstrip(" \t")
+            # 算術シフト `1<<2` をヒアドキュメントと取り違えない。
+            if word and (not tail or tail[0] in ";&|<>\n\r"):
+                found.append((word, tab))
+            index = end
+        index += 1
+    return found
+
+
+def strip_heredocs(command: str) -> str:
+    # ヒアドキュメント本体はシェル命令ではなくデータなので、解析前に除く。
+    pending: list[tuple[str, bool]] = []
+    kept: list[str] = []
+    for line in command.splitlines(keepends=True):
+        if pending:
+            word, tab = pending[0]
+            body = line.lstrip("\t") if tab else line
+            if body.strip() == word:
+                pending.pop(0)
+            continue
+        kept.append(line)
+        pending.extend(heredoc_delimiters(line))
+    return "".join(kept)
+
+
+def has_ansi_c_quoting(command: str) -> bool:
+    # 引用符の外の $' だけが ANSI-C 引用であり、shlex では束縛できない。
+    quote = None
+    index = 0
+    while index < len(command):
+        char = command[index]
+        if quote:
+            if char == "\\" and quote == '"':
+                index += 2
+                continue
+            if char == quote:
+                quote = None
+        elif char in {"'", '"'}:
+            quote = char
+        elif char == "\\":
+            index += 1
+        elif char == "$" and index + 1 < len(command) and command[index + 1] == "'":
+            return True
+        index += 1
+    return False
+
+
 def command_repository(cwd: str, command: str) -> Path:
     words = shlex.split(strip_shell_comments(command))
     if not words or Path(words[0]).name != "git":
@@ -325,7 +408,8 @@ def gate_event(event: dict) -> dict:
     cwd = str(event.get("cwd") or os.getcwd())
     actions = []
     if name.lower() in {"bash", "shell", "exec_command"}:
-        if "$'" in command:
+        command = strip_heredocs(command)
+        if has_ansi_c_quoting(command):
             return {"state": "blocked", "reason": "Evidence gate cannot parse ANSI-C shell quoting."}
         try:
             lexer = shlex.shlex(strip_shell_comments(command), posix=True, punctuation_chars=";&|<>()\n")

@@ -82,6 +82,44 @@ class EvidenceGateTests(unittest.TestCase):
             with self.subTest(command=command):
                 self.assertEqual(self.gate(command)["state"], "blocked")
 
+    def drop_declaration(self):
+        self.git("rm", "-q", ".workflow-checks.json")
+        self.git("-c", "user.name=Scenario", "-c", "user.email=scenario@example.invalid",
+                 "commit", "-qm", "drop declaration")
+
+    def test_quoted_dollar_is_not_ansi_c_quoting(self):
+        self.drop_declaration()
+        self.assertEqual(self.gate("git commit -m 'fix: cost$'")["state"], "unverified")
+        self.assertEqual(self.gate("git commit -m $'fix: tab\\there'")["state"], "blocked")
+
+    def test_heredoc_body_is_not_parsed_as_shell(self):
+        self.drop_declaration()
+        apostrophe = ("cat > /tmp/message.txt <<'EOF'\n"
+                      "docs: Oxlint's rules\n"
+                      "EOF\n"
+                      "git commit -F /tmp/message.txt")
+        self.assertEqual(self.gate(apostrophe)["state"], "unverified")
+        tabbed = ("cat > /tmp/message.txt <<-EOF\n"
+                  "\tdocs: Oxlint's rules\n"
+                  "\tEOF\n"
+                  "git commit -F /tmp/message.txt")
+        self.assertEqual(self.gate(tabbed)["state"], "unverified")
+        loop = ("for branch in a b; do git push -u origin $branch 2>&1 | "
+                "rg -v '^remote: *$' | tail -2; done")
+        self.assertEqual(self.gate(loop)["state"], "unverified")
+
+    def test_heredoc_body_does_not_add_a_publication_action(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        script = ("cat > /tmp/publish.sh <<'EOF'\n"
+                  "git push\n"
+                  "EOF\n"
+                  "chmod +x /tmp/publish.sh")
+        self.assertEqual(self.gate(script)["state"], "not_applicable")
+
+    def test_here_string_does_not_hide_a_later_push(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        self.assertEqual(self.gate("cat <<< 'x'\ngit push")["state"], "blocked")
+
     def test_shell_comments_do_not_change_command_boundaries(self):
         self.assertEqual(self.runner("run", "check").returncode, 0)
         self.assertEqual(self.gate("git commit -m msg # don't amend")["state"], "pass")
