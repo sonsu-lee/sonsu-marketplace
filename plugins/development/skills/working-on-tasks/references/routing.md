@@ -98,4 +98,5 @@ reviews the result.
   revision, so its line references describe the document it read.
   `doc-review` does not load a language skill.
 - **Missing package.** If `authoring` is not installed, say that no logic
-  review ran; do not substitute an ad-hoc review.
+  review ran; do not substitute an ad-hoc review or read the skill from
+  another package, checkout, or path.
