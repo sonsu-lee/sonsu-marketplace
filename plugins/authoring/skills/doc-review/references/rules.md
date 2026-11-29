@@ -1,8 +1,9 @@
 # Logic and structure checks
 
 Read this before reporting findings. Each check names what to look for and what
-counts as a finding. A finding needs a line reference and an exact quotation
-from that line; anything you cannot cite is not a finding.
+counts as a finding. A finding needs a line reference and a quotation from a
+cited line. For an absence, cite the line where the reader would look for the
+missing part, quote that line, and name what is absent.
 
 ## Checks
 
@@ -25,6 +26,10 @@ from that line; anything you cannot cite is not a finding.
    copies disagree, or the repetition hides which one governs.
 7. **Reader fit.** The document names no reader, or sets requirements the named
    reader cannot meet with what the document provides.
+8. **Completeness.** A step, result, decision, or section that the document's
+   stated purpose or reader needs is missing. Cite the line where the reader
+   would look for it and name what is absent. Material outside the stated
+   scope is not a finding.
 
 ## Severity
 
@@ -36,9 +41,8 @@ from that line; anything you cannot cite is not a finding.
 
 ## Not findings
 
-- Wording, tone, register, and style. Route to a copy-editing pass.
-- Length, formatting, and template or field compliance. Route to the document's
+- Wording, tone, register, and style belong to a copy-editing pass.
+- Length, formatting, and template or field compliance belong to the document's
   own artifact skill.
 - Whether the decision is correct. This skill checks the argument, not the
   judgement.
-- Missing material that the document's stated scope excludes.

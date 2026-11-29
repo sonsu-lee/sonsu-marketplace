@@ -10,14 +10,9 @@ license: MIT
 
 # Document logic review
 
-Layer 1 of prose work: does the argument hold, and does the structure serve
-its reader? The document is evidence. Report findings; never change it.
-
-## First screen
-
 - **Purpose:** find where a document's reasoning or shape fails its reader.
 - **Scope:** claims and their support, contradictions, unstated premises,
-  order, redundancy, conclusion placement, and reader fit.
+  order, redundancy, conclusion placement, completeness, and reader fit.
 - **Output:** a verdict and line-referenced findings in the reply.
 - **Layer:** 1 (logic and structure). Layer 2 genre rules and layer 3 copy
   editing are other skills; this one does not perform them.
@@ -27,8 +22,8 @@ its reader? The document is evidence. Report findings; never change it.
 In scope: whether each claim has support in the document, whether claims
 contradict each other, whether a conclusion rests on a premise the document
 never states, whether a reader can follow the order, whether material repeats
-or arrives too late, and whether the stated reader can act on what the
-document says.
+or arrives too late, whether required material is missing, and whether the
+stated reader can act on what the document says.
 
 Out of scope: wording, tone, style, register, translation, length, formatting,
 template or field compliance, and whether the decision itself is right. Do not
@@ -47,11 +42,11 @@ restate a rejected finding as a style complaint.
 4. Report with the format below, in the language of the request. The document's
    language does not decide the report language.
 
-Do not load a language skill, a style skill, or a genre workflow. Content
-review is not copy editing, and a finding about wording belongs to another
-pass. When the document's type has its own artifact skill, that skill runs
-first: it produces or assesses the document, and this skill reviews the result
-last. The same order applies when only a review is requested.
+This skill does not load another skill and does not produce the document.
+Content review is not copy editing, and a finding about wording belongs to
+another pass. When the request also asks for a document type's workflow, that
+workflow runs first in its own package, and this skill reviews the result. For
+a review-only request, review the document as given.
 
 ## Invariants
 
@@ -59,8 +54,10 @@ last. The same order applies when only a review is requested.
   replacement text beyond the finding.
 - No files are created, and no state is written beside the document. The reply
   is the whole output.
-- Every finding cites at least one line, and the quotation is text that occurs
-  on a cited line. A finding you cannot cite is dropped, not softened.
+- Every finding cites at least one line and quotes text that occurs on a
+  cited line. For an absence, quote the line where the reader would look for
+  the missing part and name what is absent. A finding you cannot cite is
+  dropped, not softened.
 - Do not invent document content. If the document only implies a premise, say
   that it is unstated and cite the line that depends on it.
 - Cover the document: name the sections you examined and any section you

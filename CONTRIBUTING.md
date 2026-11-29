@@ -278,7 +278,8 @@ plugins even when they handle the same material. A skill is one unit that a
 user or another skill invokes. A genre, document type, or similar variant of
 one skill is a conditional file under that skill's `references/`. Language is
 not a plugin boundary: `writing` holds its three language skills in one
-package.
+package. This rule governs a new package or a new skill; it does not require
+re-splitting an existing package.
 [ADR-0013](docs/decisions/0013-draw-plugin-boundaries-by-purpose-and-change-cadence.md)
 explains the choice.
 
@@ -313,9 +314,9 @@ explains the choice.
      A skill without a row is treated as unused, and the `routing` check
      fails.
 
-     Skills in the prose packages (`authoring`, `writing`) open with a
-     four-line first screen under the title: purpose, scope, output, and layer.
-     Other skills adopt it when they are next revised.
+     Skills in `authoring` open with a four-item first screen directly under
+     the title: purpose, scope, output, and layer. The `writing` skills adopt
+     it when they are next revised.
 
      When creating, revising, or reviewing a skill, follow the
      [skill-authoring procedure](plugins/development/skills/authoring-skills/SKILL.md),
@@ -375,13 +376,17 @@ explains the choice.
    Do not copy omp agents into Codex host configuration or Claude Code agent
    definitions.
 
-   A skill or agent may use another package only as an optional dependency.
-   Name the package in the instruction (for example, "if `review` is
-   installed"), state what happens without it, and list it under the README's
-   `Install` / `Dependencies`. `plugin.json` has no dependency field; do not
-   add one. Verify the absent case with a
-   [manual scenario](#manual-scenario-checks) that loads only the depending
-   package.
+   A skill or agent may use another package only as an optional dependency:
+   the depending package installs and loads without it. When adding or
+   changing such a use, name the package and the skill it supplies (for
+   example, "if `review` is installed"), and state what happens without it.
+   The workflow may stop a stage, but it must say which stage and why. List
+   the package under the README's `Install` / `Dependencies` as a manually
+   installed prerequisite. `plugin.json` has no dependency field; do not add
+   one. Verify the absent case with a
+   [manual scenario](#manual-scenario-checks) that loads the depending package
+   and the dependencies needed to reach the affected branch, but not the
+   package under test.
 
    When adding another client, retain one source package per plugin and share
    common workflow requirements, scripts, and assets. Separate only necessary

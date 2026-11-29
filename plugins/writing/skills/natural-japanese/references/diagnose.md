@@ -38,6 +38,9 @@ penalty = (critical * 8 + warn * 4 + info * 0.5)
 mechanical_base = max(100 - penalty, 20)
 ```
 
+The lint text output labels these severities 重大, 警告, and 情報; they map to
+critical, warn, and info.
+
 Use the complete document's character length, including Markdown and newlines.
 If it is empty or effectively too short (under 100 characters), do not score
 it; say it is too short for diagnosis.
