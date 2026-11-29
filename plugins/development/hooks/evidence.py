@@ -154,7 +154,7 @@ def strip_shell_comments(command: str) -> str:
     return "".join(result)
 
 
-SHELL_CONSUMERS = {"bash", "sh", "zsh", "dash", "ksh", "ash", "fish", "source", "."}
+SHELL_CONSUMERS = {"bash", "sh", "zsh", "dash", "ksh", "ash", "fish", "source", ".", "ssh"}
 
 
 def heredoc_word(line: str, start: int) -> tuple[str, int, bool]:
@@ -198,7 +198,7 @@ def feeds_a_shell(line: str, heredoc_at: int) -> bool:
 
 
 def scan_heredoc_starts(line: str, quote: str | None, escaped: bool,
-                        pending: list[tuple[str, bool, bool]]) -> tuple[str | None, bool]:
+                        pending: list[dict]) -> tuple[str | None, bool]:
     # コメントと複数行にわたる引用を追いながら、実際に有効な << だけを取り出す。
     index = 0
     boundary = True
@@ -233,8 +233,13 @@ def scan_heredoc_starts(line: str, quote: str | None, escaped: bool,
             # 算術シフト `1<<2` をヒアドキュメントと取り違えない。
             if word and (not tail or tail[0] in ";&|<>\n\r"):
                 # 引用された区切り語で、シェルに渡さないときだけ本体をデータとして除く。
-                pending.append((word, tab, quoted and not feeds_a_shell(line, index)))
-            index = end
+                pending.append({
+                    "word": word,
+                    "tab": tab,
+                    "data": quoted and not feeds_a_shell(line, index),
+                    "body": [],
+                })
+            index = end - 1
         else:
             boundary = char in " \t;&|<("
         index += 1
@@ -243,23 +248,28 @@ def scan_heredoc_starts(line: str, quote: str | None, escaped: bool,
 
 def strip_heredocs(command: str) -> str:
     # 実行されないヒアドキュメント本体だけを除き、解析ではコマンドとして扱わない。
-    pending: list[tuple[str, bool, bool]] = []
+    pending: list[dict] = []
     kept: list[str] = []
     quote = None
     escaped = False
-    for line in command.splitlines(keepends=True):
+    lines = command.split("\n")
+    for number, line in enumerate(lines):
+        text = line + ("\n" if number < len(lines) - 1 else "")
         if pending:
-            word, tab, data_only = pending[0]
-            body = line.lstrip("\t") if tab else line
-            if body.strip() == word:
+            entry = pending[0]
+            body = line.lstrip("\t") if entry["tab"] else line
+            if body == entry["word"]:
                 pending.pop(0)
-            elif data_only:
-                continue
+                if not entry["data"]:
+                    kept.extend(entry["body"])
             else:
-                kept.append(line)
+                entry["body"].append(text)
             continue
-        kept.append(line)
-        quote, escaped = scan_heredoc_starts(line, quote, escaped, pending)
+        kept.append(text)
+        quote, escaped = scan_heredoc_starts(text, quote, escaped, pending)
+    # 終端を確認できない本体はデータと決めつけず、命令として残す。
+    for entry in pending:
+        kept.extend(entry["body"])
     return "".join(kept)
 
 
@@ -267,6 +277,7 @@ def has_ansi_c_quoting(command: str) -> bool:
     # 引用符の外の $' だけが ANSI-C 引用であり、shlex では束縛できない。
     quote = None
     index = 0
+    boundary = True
     while index < len(command):
         char = command[index]
         if quote:
@@ -275,12 +286,24 @@ def has_ansi_c_quoting(command: str) -> bool:
                 continue
             if char == quote:
                 quote = None
+            boundary = False
         elif char in {"'", '"'}:
             quote = char
+            boundary = False
         elif char == "\\":
             index += 1
+            boundary = False
+        elif char == "#" and boundary:
+            end = command.find("\n", index)
+            if end < 0:
+                break
+            index = end
+            boundary = True
+            continue
         elif char == "$" and index + 1 < len(command) and command[index + 1] == "'":
             return True
+        else:
+            boundary = char in " \t\n;&|(<"
         index += 1
     return False
 

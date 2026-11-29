@@ -111,6 +111,7 @@ class EvidenceGateTests(unittest.TestCase):
     def test_heredoc_fed_to_a_shell_is_not_hidden(self):
         self.assertEqual(self.runner("run", "check").returncode, 0)
         for command in ("bash <<'EOF'\ngit push\nEOF",
+                        "ssh host <<'EOF'\ngit push\nEOF",
                         "cat <<'EOF' | sh\ngit push\nEOF",
                         "cat > /tmp/payload.sh <<EOF\n$(git push)\nEOF"):
             with self.subTest(command=command):
@@ -125,6 +126,22 @@ class EvidenceGateTests(unittest.TestCase):
     def test_quoted_heredoc_delimiter_word_is_normalized(self):
         self.assertEqual(self.runner("run", "check").returncode, 0)
         self.assertEqual(self.gate('cat <<E"O"F\nx\nEOF\ngit push')["state"], "blocked")
+
+    def test_unterminated_heredoc_body_is_not_dropped(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        self.assertEqual(self.gate("cat <<'EOF'\ngit push")["state"], "blocked")
+
+    def test_adjacent_heredocs_are_both_removed(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        self.assertEqual(self.gate("cat <<'A'<<'B'\na\nA\ngit push\nB")["state"], "not_applicable")
+
+    def test_ansi_c_scan_ignores_comments(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        self.assertEqual(self.gate("# don't\ngit commit -m $'a' && git push # it's")["state"], "blocked")
+
+    def test_unicode_line_separator_does_not_hide_a_push(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        self.assertEqual(self.gate("true <<'EOF'\u2028; git push")["state"], "blocked")
 
     def test_heredoc_body_does_not_add_a_publication_action(self):
         self.assertEqual(self.runner("run", "check").returncode, 0)
