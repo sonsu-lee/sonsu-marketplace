@@ -228,6 +228,11 @@ claude plugin update git@sonsu-marketplace
 Claude Code loads plugins from a local-path marketplace in place, so their
 source edits take effect at the next session without a version change.
 
+omp and Claude Code reinstall an installed plugin only when a release raises its
+declared version, so a change merged between releases arrives at the next
+release. Codex has no catalog version and refreshes from the repository
+directly.
+
 ## Available plugins
 
 - [development][development]: Route tasks, agree on a design, plan, implement,

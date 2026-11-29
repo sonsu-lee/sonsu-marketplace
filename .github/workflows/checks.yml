@@ -32,7 +32,6 @@ jobs:
     outputs:
       base: ${{ steps.diff.outputs.base }}
       markdown: ${{ steps.diff.outputs.markdown }}
-      plugins: ${{ steps.diff.outputs.plugins }}
       writing: ${{ steps.diff.outputs.writing }}
       git: ${{ steps.diff.outputs.git }}
       scripts: ${{ steps.diff.outputs.scripts }}
@@ -53,7 +52,6 @@ jobs:
           files="$(git -c core.quotePath=false diff --no-renames --name-only "$base" HEAD)"
           { echo "base=$base"
             echo "markdown=$(grep -qE '\.md$' <<< "$files" && echo true)"
-            echo "plugins=$(grep -q '^plugins/' <<< "$files" && echo true)"
             echo "writing=$(grep -q '^plugins/writing/' <<< "$files" && echo true)"
             echo "git=$(grep -q '^plugins/git/' <<< "$files" && echo true)"
             echo "scripts=$(grep -qE '^(plugins|scripts)/' <<< "$files" && echo true)"
@@ -77,17 +75,28 @@ jobs:
           BASE: ${{ needs.changes.outputs.base }}
         run: git diff -z --name-only --diff-filter=ACMR "$BASE" HEAD -- '*.md' | xargs -0 -r npx --yes markdownlint-cli@0.49.1 --
 
+  # Releases are merged as pull requests from `release/*`; that mode checks the
+  # bump set instead of forbidding version movement.
   versions:
     needs: changes
-    if: needs.changes.outputs.plugins == 'true'
+    if: github.event_name == 'pull_request' && needs.changes.outputs.scripts == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - env:
-          BASE: ${{ needs.changes.outputs.base }}
-        run: python3 scripts/check_version_bumps.py "$BASE"
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [[ "$HEAD_REF" == release/* ]]; then
+            if ! base="$(git describe --tags --abbrev=0 --match 'release-*')"; then
+              echo "no release tag yet; run scripts/release.py --init on main first"
+              exit 1
+            fi
+            python3 scripts/check_no_version_changes.py --release "$base"
+          else
+            python3 scripts/check_no_version_changes.py "$(git merge-base origin/main HEAD)"
+          fi
 
   writing-tests:
     needs: changes

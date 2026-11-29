@@ -32,11 +32,11 @@ requests take precedence. Follow the applicable procedures in `CONTRIBUTING.md`.
   including its independent review step in omp. In omp, reviews of changes
   that touch skills also dispatch `skill-workflow-reviewer` as described in the
   [omp review execution reference](plugins/review/skills/reviewing-code/references/omp.md).
-* Raise the plugin's root `plugin.json` version and matching
-  `.omp-plugin/marketplace.json` version together with every plugin change,
-  along with its Claude Code catalog entry or `.claude-plugin/plugin.json`,
-  except a change limited to the plugin's own `README.md`.
-  Keep all client catalogs pointed at the same package directories.
+* Do not change a plugin's version in a normal pull request. A release is a
+  maintainer action: run the
+  [release procedure](CONTRIBUTING.md#release) when asked to release; it
+  prepares a `release/*` pull request that CI validates. Keep all client
+  catalogs pointed at the same package directories.
 * After changing a plugin, run the model-free checks in the
   [plugin test procedure](CONTRIBUTING.md#testing-a-plugin) for every client.
   Require every expected skill exactly once without loading errors; omp
