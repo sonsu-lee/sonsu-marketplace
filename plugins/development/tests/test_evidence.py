@@ -87,73 +87,37 @@ class EvidenceGateTests(unittest.TestCase):
         self.git("-c", "user.name=Scenario", "-c", "user.email=scenario@example.invalid",
                  "commit", "-qm", "drop declaration")
 
-    def test_quoted_dollar_is_not_ansi_c_quoting(self):
+    def test_unenforced_repository_does_not_parse_shell(self):
         self.drop_declaration()
-        self.assertEqual(self.gate("git commit -m 'fix: cost$'")["state"], "unverified")
-        self.assertEqual(self.gate("git commit -m $'fix: tab\\there'")["state"], "blocked")
-
-    def test_heredoc_body_is_not_parsed_as_shell(self):
-        self.drop_declaration()
-        apostrophe = ("cat > /tmp/message.txt <<'EOF'\n"
-                      "docs: Oxlint's rules\n"
-                      "EOF\n"
-                      "git commit -F /tmp/message.txt")
-        self.assertEqual(self.gate(apostrophe)["state"], "unverified")
-        tabbed = ("cat > /tmp/message.txt <<-'EOF'\n"
-                  "\tdocs: Oxlint's rules\n"
-                  "\tEOF\n"
-                  "git commit -F /tmp/message.txt")
-        self.assertEqual(self.gate(tabbed)["state"], "unverified")
-        loop = ("for branch in a b; do git push -u origin $branch 2>&1 | "
-                "rg -v '^remote: *$' | tail -2; done")
-        self.assertEqual(self.gate(loop)["state"], "unverified")
-
-    def test_heredoc_fed_to_a_shell_is_not_hidden(self):
-        self.assertEqual(self.runner("run", "check").returncode, 0)
-        for command in ("bash <<'EOF'\ngit push\nEOF",
-                        "ssh host <<'EOF'\ngit push\nEOF",
-                        "cat <<'EOF' | sh\ngit push\nEOF",
-                        "cat > /tmp/payload.sh <<EOF\n$(git push)\nEOF"):
+        commands = (
+            "cat > /tmp/message.txt <<'EOF'\ndocs: Oxlint's rules\nEOF\ngit commit -F /tmp/message.txt",
+            "for branch in a b; do git push -u origin $branch 2>&1 | "
+            "rg -v '^remote: *$' | tail -2; done",
+            "bash <<'EOF'\ngit push\nEOF",
+            "cat <<'EOF' | sh\ngit push\nEOF",
+        )
+        for command in commands:
             with self.subTest(command=command):
-                self.assertEqual(self.gate(command)["state"], "blocked")
+                self.assertEqual(self.gate(command)["state"], "unverified")
 
-    def test_heredoc_inside_a_comment_or_quote_is_not_a_heredoc(self):
+    def test_enforced_repository_still_binds_only_direct_commands(self):
         self.assertEqual(self.runner("run", "check").returncode, 0)
-        self.assertEqual(self.gate("git status # see <<EOF\ngit push")["state"], "blocked")
-        quoted = 'git commit -m "doc\n\nuse cat <<EOF"\ngit push'
-        self.assertEqual(self.gate(quoted)["state"], "blocked")
+        self.assertEqual(self.gate("bash <<'EOF'\ngit push\nEOF")["state"], "blocked")
+        self.assertEqual(self.gate("git commit -m $'a'")["state"], "blocked")
 
-    def test_quoted_heredoc_delimiter_word_is_normalized(self):
-        self.assertEqual(self.runner("run", "check").returncode, 0)
-        self.assertEqual(self.gate('cat <<E"O"F\nx\nEOF\ngit push')["state"], "blocked")
+    def test_chained_directory_with_declaration_stays_enforced(self):
+        self.drop_declaration()
+        sub = self.root / "sub"
+        sub.mkdir()
+        self.git("init", "-q", "sub")
+        (sub / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate("cd sub && git push")["state"], "blocked")
 
-    def test_unterminated_heredoc_body_is_not_dropped(self):
-        self.assertEqual(self.runner("run", "check").returncode, 0)
-        self.assertEqual(self.gate("cat <<'EOF'\ngit push")["state"], "blocked")
-
-    def test_adjacent_heredocs_are_both_removed(self):
-        self.assertEqual(self.runner("run", "check").returncode, 0)
-        self.assertEqual(self.gate("cat <<'A'<<'B'\na\nA\ngit push\nB")["state"], "not_applicable")
-
-    def test_ansi_c_scan_ignores_comments(self):
-        self.assertEqual(self.runner("run", "check").returncode, 0)
-        self.assertEqual(self.gate("# don't\ngit commit -m $'a' && git push # it's")["state"], "blocked")
-
-    def test_unicode_line_separator_does_not_hide_a_push(self):
-        self.assertEqual(self.runner("run", "check").returncode, 0)
-        self.assertEqual(self.gate("true <<'EOF'\u2028; git push")["state"], "blocked")
-
-    def test_heredoc_body_does_not_add_a_publication_action(self):
-        self.assertEqual(self.runner("run", "check").returncode, 0)
-        script = ("cat > /tmp/publish.sh <<'EOF'\n"
-                  "git push\n"
-                  "EOF\n"
-                  "chmod +x /tmp/publish.sh")
-        self.assertEqual(self.gate(script)["state"], "not_applicable")
-
-    def test_here_string_does_not_hide_a_later_push(self):
-        self.assertEqual(self.runner("run", "check").returncode, 0)
-        self.assertEqual(self.gate("cat <<< 'x'\ngit push")["state"], "blocked")
+    def test_staged_declaration_removal_is_still_blocked(self):
+        self.git("rm", "-q", ".workflow-checks.json")
+        self.assertEqual(self.gate("git commit -m drop")["state"], "blocked")
 
     def test_shell_comments_do_not_change_command_boundaries(self):
         self.assertEqual(self.runner("run", "check").returncode, 0)

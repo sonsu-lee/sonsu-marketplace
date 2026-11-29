@@ -154,160 +154,6 @@ def strip_shell_comments(command: str) -> str:
     return "".join(result)
 
 
-SHELL_CONSUMERS = {"bash", "sh", "zsh", "dash", "ksh", "ash", "fish", "source", ".", "ssh"}
-
-
-def heredoc_word(line: str, start: int) -> tuple[str, int, bool]:
-    # 区切り語の引用符とバックスラッシュを外し、引用の有無も返す。
-    word: list[str] = []
-    quoted = False
-    index = start
-    while index < len(line):
-        char = line[index]
-        if char in {"'", '"'}:
-            quoted = True
-            closing = line.find(char, index + 1)
-            if closing < 0:
-                word.append(line[index + 1:])
-                return "".join(word), len(line), quoted
-            word.append(line[index + 1:closing])
-            index = closing + 1
-            continue
-        if char == "\\" and index + 1 < len(line):
-            quoted = True
-            word.append(line[index + 1])
-            index += 2
-            continue
-        if char in " \t;&|<>()\n":
-            break
-        word.append(char)
-        index += 1
-    return "".join(word), index, quoted
-
-
-def feeds_a_shell(line: str, heredoc_at: int) -> bool:
-    # ヒアドキュメントを読む側がシェルなら、本体は実行されるコードである。
-    before = re.split(r"[;&|(]", line[:heredoc_at])[-1]
-    names = [Path(word.strip("'\"")).name for word in before.split()]
-    if any(name in SHELL_CONSUMERS for name in names):
-        return True
-    for pipe in re.finditer(r"\|([^|;]*)", line[heredoc_at:]):
-        if any(Path(word.strip("'\"")).name in SHELL_CONSUMERS for word in pipe.group(1).split()):
-            return True
-    return False
-
-
-def scan_heredoc_starts(line: str, quote: str | None, escaped: bool,
-                        pending: list[dict]) -> tuple[str | None, bool]:
-    # コメントと複数行にわたる引用を追いながら、実際に有効な << だけを取り出す。
-    index = 0
-    boundary = True
-    while index < len(line):
-        char = line[index]
-        if escaped:
-            escaped = False
-            boundary = False
-        elif char == "\\" and quote != "'":
-            escaped = True
-            boundary = False
-        elif quote:
-            if char == quote:
-                quote = None
-            boundary = False
-        elif char in {"'", '"', "`"}:
-            quote = char
-            boundary = False
-        elif char == "#" and boundary:
-            break
-        elif (line.startswith("<<", index) and not line.startswith("<<<", index)
-              and (index == 0 or line[index - 1] != "<")):
-            start = index + 2
-            tab = False
-            if line.startswith("-", start):
-                tab = True
-                start += 1
-            while start < len(line) and line[start] in " \t":
-                start += 1
-            word, end, quoted = heredoc_word(line, start)
-            tail = line[end:].lstrip(" \t")
-            # 算術シフト `1<<2` をヒアドキュメントと取り違えない。
-            if word and (not tail or tail[0] in ";&|<>\n\r"):
-                # 引用された区切り語で、シェルに渡さないときだけ本体をデータとして除く。
-                pending.append({
-                    "word": word,
-                    "tab": tab,
-                    "data": quoted and not feeds_a_shell(line, index),
-                    "body": [],
-                })
-            index = end - 1
-        else:
-            boundary = char in " \t;&|<("
-        index += 1
-    return quote, escaped
-
-
-def strip_heredocs(command: str) -> str:
-    # 実行されないヒアドキュメント本体だけを除き、解析ではコマンドとして扱わない。
-    pending: list[dict] = []
-    kept: list[str] = []
-    quote = None
-    escaped = False
-    lines = command.split("\n")
-    for number, line in enumerate(lines):
-        text = line + ("\n" if number < len(lines) - 1 else "")
-        if pending:
-            entry = pending[0]
-            body = line.lstrip("\t") if entry["tab"] else line
-            if body == entry["word"]:
-                pending.pop(0)
-                if not entry["data"]:
-                    kept.extend(entry["body"])
-            else:
-                entry["body"].append(text)
-            continue
-        kept.append(text)
-        quote, escaped = scan_heredoc_starts(text, quote, escaped, pending)
-    # 終端を確認できない本体はデータと決めつけず、命令として残す。
-    for entry in pending:
-        kept.extend(entry["body"])
-    return "".join(kept)
-
-
-def has_ansi_c_quoting(command: str) -> bool:
-    # 引用符の外の $' だけが ANSI-C 引用であり、shlex では束縛できない。
-    quote = None
-    index = 0
-    boundary = True
-    while index < len(command):
-        char = command[index]
-        if quote:
-            if char == "\\" and quote == '"':
-                index += 2
-                continue
-            if char == quote:
-                quote = None
-            boundary = False
-        elif char in {"'", '"'}:
-            quote = char
-            boundary = False
-        elif char == "\\":
-            index += 1
-            boundary = False
-        elif char == "#" and boundary:
-            end = command.find("\n", index)
-            if end < 0:
-                break
-            index = end
-            boundary = True
-            continue
-        elif char == "$" and index + 1 < len(command) and command[index + 1] == "'":
-            return True
-        else:
-            boundary = char in " \t\n;&|(<"
-        index += 1
-    return False
-
-
 def command_repository(cwd: str, command: str) -> Path:
     words = shlex.split(strip_shell_comments(command))
     if not words or Path(words[0]).name != "git":
@@ -471,6 +317,32 @@ def remote_publication(data: dict) -> bool:
     return False
 
 
+def declares_checks(root: Path) -> bool:
+    if declaration(root) is not None:
+        return True
+    prior = subprocess.run(["git", "-C", str(root), "show", f"HEAD:{DECLARATION}"], capture_output=True)
+    return prior.returncode == 0
+
+
+def enforcement_scope(cwd: str, command: str) -> dict | None:
+    # 宣言の無いリポジトリではシェルを解析せず、証拠も要求しない。
+    # cd 先や HEAD の宣言も調べ、宣言のあるリポジトリでは従来の経路を残す。
+    directories = [cwd]
+    for match in re.finditer(r"(?:^|[;&|\n])\s*cd\s+(?:(['\"])(.+?)\1|([^\s;&|]+))", command):
+        target = match.group(2) or match.group(3)
+        if target and not any(char in target for char in "$`~"):
+            path = Path(cwd) / target
+            if path.is_dir():
+                directories.append(str(path.resolve()))
+    try:
+        for directory in directories:
+            if declares_checks(repository(directory)):
+                return None
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return None
+    return {"state": "unverified", "reason": f"No {DECLARATION}; evidence gate is not enforced."}
+
+
 def gate_event(event: dict) -> dict:
     name = str(event.get("tool_name", ""))
     data = event.get("tool_input")
@@ -479,8 +351,10 @@ def gate_event(event: dict) -> dict:
     cwd = str(event.get("cwd") or os.getcwd())
     actions = []
     if name.lower() in {"bash", "shell", "exec_command"}:
-        command = strip_heredocs(command)
-        if has_ansi_c_quoting(command):
+        scope = enforcement_scope(cwd, command)
+        if scope is not None:
+            return scope
+        if "$'" in command:
             return {"state": "blocked", "reason": "Evidence gate cannot parse ANSI-C shell quoting."}
         try:
             lexer = shlex.shlex(strip_shell_comments(command), posix=True, punctuation_chars=";&|<>()\n")
