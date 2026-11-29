@@ -14,7 +14,8 @@ helps with a long document; editorial responsibility stays with you.
 
 Use the appropriate genre rather than always `tech`. `--reading-load` is a
 separate editorial lane: it does not enter the naturalness score or baseline
-comparison.
+comparison. Its long-sentence finding starts at 90 characters by default, so a
+sentence kept long to name the actor or the relation is not a defect.
 
 ```sh
 uv run "$SKILL_DIR/scripts/outline.py" "$TARGET"

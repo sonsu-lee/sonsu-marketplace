@@ -12,7 +12,7 @@ license: MIT
 compatibility: Python 3.10 or newer; standard library only.
 metadata:
   source: https://github.com/epoko77-ai/im-not-ai
-  source-commit: b37e0206d31fffd9149bf57168d4d62eb2086bee
+  source-commit: 745ee8c0892208153b7ce83ff678a25c7dd34fd2
 ---
 
 # Humanize Korean
@@ -151,8 +151,8 @@ decisions, permission, or access. Existing gate failures still block acceptance.
 ## Sources
 
 Adapted from [im-not-ai][upstream] at commit
-`b37e0206d31fffd9149bf57168d4d62eb2086bee`, under the bundled
+`745ee8c0892208153b7ce83ff678a25c7dd34fd2`, under the bundled
 [MIT license](LICENSE). Read [provenance](references/provenance.md) when
 auditing or updating the adaptation.
 
-[upstream]: https://github.com/epoko77-ai/im-not-ai/tree/b37e0206d31fffd9149bf57168d4d62eb2086bee
+[upstream]: https://github.com/epoko77-ai/im-not-ai/tree/745ee8c0892208153b7ce83ff678a25c7dd34fd2

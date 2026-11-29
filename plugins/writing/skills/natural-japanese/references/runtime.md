@@ -13,7 +13,8 @@ uncertain. Use the project's configured runtime when one exists; otherwise uv
 uses the scripts' inline dependency declarations. Python imports resolve beside
 the script, so no source checkout, development files, or corpus is needed.
 Do not change project configuration, global installations, user settings, or
-hooks to use this skill.
+hooks to use this skill. The finishing candidate scan follows the same rule:
+`uv run "$SKILL_DIR/scripts/calques.py" "$TARGET"`.
 
 ## Failures and manual review
 

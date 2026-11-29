@@ -171,8 +171,11 @@ These are removal targets, never vocabulary to insert elsewhere.
   literal `-tion/-ment/-ness/-ity` constructions: inspect for verbal/adjectival
   alternatives. Established nominalized technical concepts remain unchanged.
 - **F-5 [S2]:** At least three abstract `~적 N` chains, such as `전략적 함의`
-  or `실천적 기반`: use an equivalent noun phrase or unpack the relation,
-  preserving the actual concept and any project terminology.
+  or `실천적 기반`: unpack the relation (`실천적 기반` → `실천의 기반`), keeping
+  the actual concept and any project terminology. Dropping only `-적` is allowed
+  for an established two-word compound (`학술적 연구` → `학술 연구`); if three or
+  more nouns then run without a particle, the result is a noun chain and is
+  forbidden (`AI 전략 함의 분석`, see A-13).
 - **F-7 [S2]:** Dense generic `확대/강화/개선/확보/마련/구축` or abstract `설계`:
   use the concrete action already supported by the source. Preserve literal
   technical design and actual `구조/기준`. Do not amplify obligation markers.
