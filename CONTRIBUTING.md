@@ -271,6 +271,18 @@ Document responsibilities, including what ADRs own, are in
 
 ## Adding a plugin
 
+Decide the package boundary first. A plugin groups skills that serve one
+purpose and change for the same reason on the same cadence. A locally authored
+workflow and an adaptation that follows an upstream revision are separate
+plugins even when they handle the same material. A skill is one unit that a
+user or another skill invokes. A genre, document type, or similar variant of
+one skill is a conditional file under that skill's `references/`. Language is
+not a plugin boundary: `writing` holds its three language skills in one
+package. This rule governs a new package or a new skill; it does not require
+re-splitting an existing package.
+[ADR-0013](docs/decisions/0013-draw-plugin-boundaries-by-purpose-and-change-cadence.md)
+explains the choice.
+
 1. Create `plugins/<name>/plugin.json`:
 
    ```json
@@ -339,6 +351,15 @@ Document responsibilities, including what ADRs own, are in
      metadata, as `review` does. omp still loads `agents/`, but reads
      that manifest's `version` before the root `plugin.json`.
 
+     Add an agent only when all three hold: the work needs a context separate
+     from its caller's, the agent runs with fewer tools than its caller, and a
+     named skill or reference dispatches it repeatedly. Otherwise extend an
+     existing agent or keep the work in a skill. Every agent has an owning
+     plugin, a dispatch point named in a skill or reference, a `model` role
+     alias such as `"@slow"` instead of a concrete model, the smallest `tools`
+     list that completes its work, and a stated behavior in Codex and Claude
+     Code, which do not load it.
+
    - **Rules**: `rules/<rule>.md` with a `description`. Use a rule for guidance
      tied to file patterns (`globs`) or that always applies (`alwaysApply`),
      since a standard skill cannot set these fields.
@@ -350,6 +371,18 @@ Document responsibilities, including what ADRs own, are in
    Keep client execution differences in conditional skill references.
    Do not copy omp agents into Codex host configuration or Claude Code agent
    definitions.
+
+   A skill or agent may use another package only as an optional dependency:
+   the depending package installs and loads without it. When adding or
+   changing such a use, name the package and the skill it supplies (for
+   example, "if `review` is installed"), and state what happens without it.
+   The workflow may stop a stage, but it must say which stage and why. List
+   the package under the README's `Install` / `Dependencies` as a manually
+   installed prerequisite. `plugin.json` has no dependency field; do not add
+   one. Verify the absent case with a
+   [manual scenario](#manual-scenario-checks) that loads the depending package
+   and the dependencies needed to reach the affected branch, but not the
+   package under test.
 
    When adding another client, retain one source package per plugin and share
    common workflow requirements, scripts, and assets. Separate only necessary
