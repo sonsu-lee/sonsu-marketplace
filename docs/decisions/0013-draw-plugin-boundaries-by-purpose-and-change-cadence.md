@@ -1,7 +1,8 @@
 # Draw plugin boundaries by purpose and change cadence
 
 - Date: 2026-11-29
-- Status: proposed
+- Status: accepted
+- Decision-makers: sonsu-lee
 
 ## Context
 
@@ -23,8 +24,8 @@ own review results.
 
 ## Decision
 
-Propose drawing a plugin boundary where purpose or change cadence differs. A
-plugin groups skills that serve one purpose and change for the same reason; a
+Draw a plugin boundary where purpose or change cadence differs. A plugin
+groups skills that serve one purpose and change for the same reason; a
 locally authored workflow and an upstream adaptation are separate plugins even
 when they handle the same material. A skill is one unit that a user or another
 skill invokes. A genre, document type, or similar variant of one skill is a
