@@ -99,7 +99,7 @@ class EvidenceGateTests(unittest.TestCase):
                       "EOF\n"
                       "git commit -F /tmp/message.txt")
         self.assertEqual(self.gate(apostrophe)["state"], "unverified")
-        tabbed = ("cat > /tmp/message.txt <<-EOF\n"
+        tabbed = ("cat > /tmp/message.txt <<-'EOF'\n"
                   "\tdocs: Oxlint's rules\n"
                   "\tEOF\n"
                   "git commit -F /tmp/message.txt")
@@ -107,6 +107,24 @@ class EvidenceGateTests(unittest.TestCase):
         loop = ("for branch in a b; do git push -u origin $branch 2>&1 | "
                 "rg -v '^remote: *$' | tail -2; done")
         self.assertEqual(self.gate(loop)["state"], "unverified")
+
+    def test_heredoc_fed_to_a_shell_is_not_hidden(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        for command in ("bash <<'EOF'\ngit push\nEOF",
+                        "cat <<'EOF' | sh\ngit push\nEOF",
+                        "cat > /tmp/payload.sh <<EOF\n$(git push)\nEOF"):
+            with self.subTest(command=command):
+                self.assertEqual(self.gate(command)["state"], "blocked")
+
+    def test_heredoc_inside_a_comment_or_quote_is_not_a_heredoc(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        self.assertEqual(self.gate("git status # see <<EOF\ngit push")["state"], "blocked")
+        quoted = 'git commit -m "doc\n\nuse cat <<EOF"\ngit push'
+        self.assertEqual(self.gate(quoted)["state"], "blocked")
+
+    def test_quoted_heredoc_delimiter_word_is_normalized(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        self.assertEqual(self.gate('cat <<E"O"F\nx\nEOF\ngit push')["state"], "blocked")
 
     def test_heredoc_body_does_not_add_a_publication_action(self):
         self.assertEqual(self.runner("run", "check").returncode, 0)
