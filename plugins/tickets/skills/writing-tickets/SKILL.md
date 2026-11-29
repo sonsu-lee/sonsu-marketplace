@@ -104,7 +104,7 @@ Assess user problem, requirements accuracy, scope, open questions and evidence,
 and acceptance. Score each applicable item 0, 1, or 2, record exclusions and
 reasons, and normalize to 10. Require 8/10 and verified requirements, authority,
 security, data safety, confirmed contracts, and stage evidence. Fix supported
-failures and reevaluate up to three times, never without changes. If still
+failures and reevaluate, never without changes. If still
 unsuccessful, report each score, mandatory conditions, evidence, and blockers.
 Wait for required user decisions, permission, or access instead of retrying.
 Required independent review cannot be replaced by a self-score.

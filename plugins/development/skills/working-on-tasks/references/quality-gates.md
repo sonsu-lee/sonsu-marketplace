@@ -1,8 +1,9 @@
 # Quality gates
 
-Read this at a handoff between development stages, or when a gate fails. A
-gate decides whether one stage's result may become the next stage's input.
-It is not the stage owner's self-assessment, and it never grants authority.
+Read this at a handoff between development stages, or when an evaluation
+fails. A gate decides whether one stage's result may become the next stage's
+input. It is not the stage owner's self-assessment, and it never grants
+authority.
 
 ## Gates
 
@@ -74,8 +75,35 @@ Return to the stage that made the defect, not to the start:
 Results that depended on the returned decision (tests, review, verification)
 are invalid until redone. Unrelated work stands. Keep the working files:
 never reset, restore, or delete files to roll back, and never repeat an
-unchanged evaluation to get a pass. After three failed corrections of the
-same gate, stop and report the findings and evidence.
+unchanged evaluation to get a pass.
+
+Re-evaluation is scoped. The returned stage fixes the open findings and says
+which it addressed; the next evaluation judges those findings and new breakage
+in the changed work, not the whole artifact again. Fresh full evaluations with
+new evaluators each round are the churn that never converges: they reopen
+resolved items and add unrelated ones. Observations outside the gate's scope go
+to a deferred list that the completion gate, the pull request, or a plan-only
+request's own report receives; they do not extend the loop.
+
+Five rounds on the same finding end the dispatching, not the obligation. The
+stage owner then rules on each finding: fixed, or declined with a reason the
+evaluator's evidence does not contradict. "Leave it for later" is not a ruling.
+
+A finding the evaluator's evidence supports is not declined. A broken
+commitment, a missing or changed requirement, an unverified behavior, an
+authority or data-safety gap, a weakened check, a finding that attacks the
+gate's own record, or one whose evaluator cannot run goes to the user with the
+evidence; only the user's explicit waiver lets the work continue, and the gate
+is reported as `unverified`, never as `pass`, until then. The stage owner never
+rules on those. A deferral covers only an observation outside the gate's scope;
+every ruling or deferral appears in the completion report, the pull request, or
+a plan-only request's own report, and an unrecorded drop is a discard.
+
+Any fix that follows a ruling re-enters the same gate's scoped re-evaluation
+before dependent work starts; the round count does not restart. If that
+evaluation leaves the finding open, only a declined ruling or the
+stop-and-report path above remains. This count breaks a loop; it is not evidence
+about how many rounds good work needs.
 
 ## Unverified results
 

@@ -32,7 +32,8 @@ than claiming an invocation. Respect the project's terms and decision lifecycle.
 Assess purpose and scope, evidence, genuine alternatives, decided versus open
 questions, and verifiability. Score applicable items 0, 1, or 2, record exclusions
 and reasons, and normalize to 10. Require 8/10 and verified requirements,
-authority, security, data safety, confirmed contracts, and stage evidence. Fix
-failures and reevaluate up to three times, never without changes. If still
-unsuccessful, report each score, mandatory conditions, evidence, and blockers.
-Wait for required user decisions, permission, or access instead of retrying.
+authority, security, data safety, confirmed contracts, and stage evidence.
+Fix failures and reevaluate, never unchanged; judge the open findings next.
+Report a finding that survives two rounds instead of rerunning it: each score,
+conditions, evidence, and blockers. Wait for required user decisions,
+permission, or access instead of retrying.

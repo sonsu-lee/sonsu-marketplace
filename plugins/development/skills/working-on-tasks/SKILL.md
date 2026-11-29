@@ -101,7 +101,7 @@ authorized work. Never claim that a missing skill or reviewer ran.
 
 A stage's result becomes the next stage's input only through its gate. Read
 the `working-on-tasks` skill's
-[quality gates](references/quality-gates.md) at a handoff or when a gate
+[quality gates](references/quality-gates.md) at a handoff or when an evaluation
 fails. A failed gate returns the work to the stage that owns the defect;
 files are never reset to roll back. `unverified` is not a pass.
 
@@ -131,7 +131,7 @@ unavailable execution is blocked or unverified, not a success score.
   scope and authority; verification results.
 
 After the initial evaluation, correct failures using real evidence and
-reevaluate at most three times. Do not repeat an unchanged evaluation or weaken
+reevaluate the open findings. Do not repeat an unchanged evaluation or weaken
 expected results to match an implementation. Stop and report each score,
 mandatory conditions, evidence, and remaining blockers if the stage still fails.
 Wait rather than automatically retry when a user decision, permission, or

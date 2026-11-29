@@ -42,9 +42,10 @@ accessibility, actual screen evidence, and constraints and limits. Score
 applicable items 0, 1, or 2, record exclusions and reasons, and normalize to 10.
 Require 8/10 and verified requirements, authority, security, data safety,
 confirmed contracts, and stage evidence. Refine the review report, not the
-artifact, and reevaluate up to three times, not unchanged. If still unsuccessful,
-report each score, mandatory conditions, evidence, and
-blockers. Wait for required decisions, permission, or access; a score does not
+artifact, and reevaluate, not unchanged; judge the open findings next. Report a
+finding that survives two rounds instead of rerunning it: each score,
+conditions, evidence, and blockers. Wait for required decisions, permission, or
+access; a score does not
 replace an actual screen check or required independent review.
 
 ## Gotchas

@@ -117,7 +117,7 @@ The controller's concise local report includes:
 Score scope, paths, impact, evidence/deduplication, and unverified areas:
 0 failed, 1 partial, 2 evidenced. Exclude with reasons and normalize to 10.
 Require 8/10 and verified requirements, authority, safety, contracts, and stage
-evidence. Refine the report up to three times without rescanning or editing.
+evidence. Refine the report without rescanning or editing.
 Report remaining scores, conditions and blockers; wait for decisions, permission,
 or access. Scores do not replace independent workers.
 
