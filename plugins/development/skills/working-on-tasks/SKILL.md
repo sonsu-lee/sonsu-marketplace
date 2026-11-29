@@ -53,10 +53,10 @@ if it needs a design. "Fix this bug" starts with debugging.
   For authorized skill changes, also use `executing-work` for implementation
   and independent review. A change, diff, or PR review uses `reviewing-code`
   even when it changes a skill; include skill criteria as that procedure requires.
-- For refining documents or ideas, load the applicable `grill` skill before
+- For refining ideas or a draft's purpose, load a `grill` skill before
   reading the draft: `grill-me` for an interview, `grilling` for decision
   dependencies, `grill-with-docs` for project terminology and constraints.
-  Use the language skill for copy editing. Do not reopen settled PRD decisions.
+  Do not reopen settled PRD decisions.
 - Product requirements, decisions, or tickets: `prd:writing-prd`,
   `decisions:writing-adrs`, or `tickets:writing-tickets`. Drafting a document
   does not authorize publishing it.
@@ -65,8 +65,12 @@ if it needs a design. "Fix this bug" starts with debugging.
 - Interface work, design review, or graphics: `designing-interfaces`,
   `reviewing-designs`, or `designing-graphics`. A proposal or review does not
   authorize implementation.
-- Prose or Git: the relevant language or Git skill. General documentation:
-  the project's documentation procedure.
+- Prose, including drafts, PRs, tickets, and review comments: at once read
+  this skill's `references/routing.md`, or in omp
+  `skill://working-on-tasks/references/routing.md`, even when one skill looks
+  obvious. It decides the skill, order, and mixed documents. Git: the relevant
+  Git skill. Docs: the project's procedure.
+- No entry fits and a skill is needed: read that table too.
 
 Compose workflows in task order for mixed requests without widening authority.
 A chat draft is read-only; permission to write a named draft applies only to

@@ -27,6 +27,10 @@ For integrated code work install [Ponytail](../ponytail/README.md) and
 independent [review](../review/README.md). Install [TDD](../tdd/README.md)
 for features, behavior fixes, or test changes. Report missing required stages.
 
+Prose routing uses the language skills in [writing](../writing/README.md)
+when it is installed. Without it, the router reports that no language skill
+ran and leaves the prose unchanged.
+
 The hook scripts and declared-check runner require Python 3.9 or newer.
 
 ## Usage

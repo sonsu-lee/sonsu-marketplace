@@ -297,6 +297,11 @@ Document responsibilities, including what ADRs own, are in
      the directory name. omp skips a skill with any other field, such as omp's
      `hide` or Claude Code's `argument-hint`.
 
+     Add one row for each new skill to the
+     [routing table](plugins/development/skills/working-on-tasks/references/routing.md).
+     A skill without a row is treated as unused, and the `routing` check
+     fails.
+
      When creating, revising, or reviewing a skill, follow the
      [skill-authoring procedure](plugins/development/skills/authoring-skills/SKILL.md),
      grounded in the [creator best practices][skill-practices]. Keep judgment
@@ -445,6 +450,9 @@ prints one line per check:
 - `format`: each skill passes the pinned [reference validator][skills-ref],
   which checks frontmatter and naming, not task quality.
 - `size`: each `SKILL.md` fits Codex's 8,000-byte plugin-skill limit.
+- `routing`: every skill has exactly one row in the
+  [routing table](plugins/development/skills/working-on-tasks/references/routing.md)
+  under its own plugin, and no row names a skill that does not exist.
 - `validate`: `claude plugin validate --strict` accepts the catalog, any
   Claude Code manifest, and each package's skills.
 - `install`: every package installs, and Codex lists each one as enabled.
@@ -465,8 +473,9 @@ prints one line per check:
   is discovered, not trusted or run.
 
 Skills come from `skills/*/SKILL.md` in each catalog package, so a new skill
-needs no script change. Any `FAIL` line names the client and check and makes
-the exit status nonzero. A missing CLI is a failure, not a skip;
+needs no script change, only its row in the routing table. Any `FAIL` line
+names the client and check and makes the exit status nonzero. A missing CLI
+is a failure, not a skip;
 `--clients omp,codex` limits a run while iterating, but report the full run.
 `--root` checks another marketplace copy. The Claude Code check installs from
 a local path, which loads packages in place; to inspect the cached copies a
