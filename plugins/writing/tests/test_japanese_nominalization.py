@@ -11,7 +11,7 @@ import lint  # noqa: E402
 
 
 def wago_findings(text):
-    findings, _ = lint.run_lint(text, genre="tech", experimental=True)
+    findings, _ = lint.run_lint(text, genre="tech")
     return [finding for finding in findings if finding.category == "wago_nominalization"]
 
 

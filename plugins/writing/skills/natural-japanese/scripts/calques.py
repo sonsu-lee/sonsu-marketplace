@@ -20,7 +20,7 @@
 分野の決まった呼び名からずれた漢語(事実・要求・承認 など)は、語の形では見分けられないので対象外。
 
 見出し・箇条書き・表・図(mermaid)の文字も対象にする(短く書く場所ほど言葉がずれやすいため)。
-それ以外のコードブロックとインラインコードは対象にしない。
+それ以外のコードブロック・インラインコード・HTML コメントは対象にしない。
 
 使い方:
     uv run scripts/calques.py <file.md> [--json]
@@ -36,7 +36,12 @@ import re
 import sys
 from pathlib import Path
 
-from textcore import get_tokenizer, read_source_file
+from textcore import (
+    _blank_inline_code_spans,
+    _mask_html_comments_in_line,
+    get_tokenizer,
+    read_source_file,
+)
 
 # 人や物の動きを表す和語の動詞(原形)。文書から逆算した除外リストではなく、型の定義から挙げる。
 MOTION_VERBS = {
@@ -52,7 +57,6 @@ _PARTICLES = {"が", "を", "に", "も", "は"}
 # 「先」は単独の形態素(依存|先、つないでいる|先)だけ。「優先」「宛先」のような1語は候補にしない
 _PLACE_RE = re.compile(r"先|[一-鿿々ぁ-ん]*口")
 _FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
-_INLINE_CODE_RE = re.compile(r"`[^`]*`")
 _JA_RE = re.compile(r"[぀-ヿ一-鿿]")
 
 
@@ -62,20 +66,25 @@ def iter_text_lines(text: str):
     # so a shorter fence inside a longer example stays code.
     open_fence = None
     diagram = False
+    in_comment = False
     for no, line in enumerate(text.split("\n"), start=1):
-        m = _FENCE_RE.match(line)
-        if m:
-            run = m.group(1)
-            if open_fence is None:
-                open_fence = (run[0], len(run))
-                diagram = line.strip().lstrip("`~").strip().lower() == "mermaid"
-                continue
-            if run[0] == open_fence[0] and len(run) >= open_fence[1] and not line[m.end():].strip():
-                open_fence = None
-                continue
+        if not in_comment:
+            m = _FENCE_RE.match(line)
+            if m:
+                run = m.group(1)
+                if open_fence is None:
+                    open_fence = (run[0], len(run))
+                    diagram = line.strip().lstrip("`~").strip().lower() == "mermaid"
+                    continue
+                if run[0] == open_fence[0] and len(run) >= open_fence[1] and not line[m.end():].strip():
+                    open_fence = None
+                    continue
+        # コメント内のフェンス行は文字として扱う(textcore と同じ)。コメントの本文は読む対象にしない
+        if open_fence is None:
+            line, in_comment, _ = _mask_html_comments_in_line(line, in_comment)
         # 図(mermaid)の箱や矢印の文字は、短く書くので言葉がずれやすい。読む対象に入れる
         if (open_fence is None or diagram) and _JA_RE.search(line):
-            yield no, _INLINE_CODE_RE.sub(" ", line)
+            yield no, _blank_inline_code_spans(line)
 
 
 def find_candidates(text: str) -> list[dict]:
@@ -112,7 +121,8 @@ def main() -> int:
     print("| 行 | 型 | 語 | 文 | 読み手の分野の呼び名か / 何が起きるか分かるか | 直す・残す |")
     print("|---|---|---|---|---|---|")
     for c in cands:
-        print(f"| {c['line']} | {c['kind']} | {c['word']} | {c['text'][:60]} |  |  |")
+        cell = c["text"][:60].replace("|", "\\|")
+        print(f"| {c['line']} | {c['kind']} | {c['word']} | {cell} |  |  |")
     return 0
 
 

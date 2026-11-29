@@ -49,6 +49,8 @@ questions: is this the name readers in that field use, and does the verb alone
 say what happens? Fix what fails either question,
 and keep what passes. Headings, lists, tables, and mermaid diagrams are scanned
 too, because short text drifts most easily; fenced code and inline code are not.
+In a mermaid diagram, fix only the visible label; keep node ids, keywords, and
+arrows, and mark an id candidate `[Kept/identifier]`.
 
 Apply the [concrete-meaning check](paragraph-review.md) to the report or reply
 you give the user as well, not only to the document.

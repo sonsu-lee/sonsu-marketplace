@@ -21,6 +21,19 @@ class CalquesTests(unittest.TestCase):
         candidates = [item for item in calques.find_candidates(text) if item["word"] == "入口"]
         self.assertEqual(candidates, [])
 
+    def test_double_backtick_inline_code_is_not_scanned(self):
+        text = "``入口``はコード上の名前だ。\n"
+        self.assertEqual(calques.find_candidates(text), [])
+
+    def test_html_comment_is_not_scanned(self):
+        text = "# 見出し\n\n<!-- 入口の説明は後で足す -->\n"
+        self.assertEqual(calques.find_candidates(text), [])
+
+    def test_fence_line_inside_comment_does_not_hide_body(self):
+        text = "<!--\n```\n-->\n\n本文の入口を使う。\n"
+        words = [item["word"] for item in calques.find_candidates(text)]
+        self.assertEqual(words, ["入口"])
+
     def test_nested_fence_example_is_not_a_candidate(self):
         text = "# 見出し\n\n````\n```\n入口を使う。\n```\n````\n"
         self.assertEqual(calques.find_candidates(text), [])

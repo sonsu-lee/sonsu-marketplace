@@ -109,13 +109,14 @@ argument, repeated forms, emphasis, the position of the conclusion, and
 supported next actions where appropriate. Use the matching document-type
 reference; sparse surface problems do not establish sound structure.
 
-## Translation-like candidates when the script is unavailable
+## Translation-like candidates
 
-If `scripts/calques.py` cannot run, look for the same candidates by hand: verbs
+In place of `scripts/calques.py`, look for the same candidates by hand: verbs
 that apply a person's or object's movement to a machine process (「拾う」「引く」
 「通る」「効く」「響く」「足す」), and nouns that name a mechanism as a place
-(「入口」「受け口」「〜先」). Read headings, tables, and diagram text as well, and
-apply the same two questions from [finishing](finishing.md).
+(「入口」「受け口」「〜先」). Read headings, tables, and diagram labels as well, and
+apply the same two questions and the diagram rule from
+[finishing](finishing.md).
 
 ## Convergence and final comparison
 

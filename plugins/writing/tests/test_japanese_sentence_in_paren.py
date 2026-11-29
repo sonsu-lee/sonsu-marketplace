@@ -17,6 +17,11 @@ class SentenceInParenTests(unittest.TestCase):
         self.assertEqual([finding.category for finding in findings], ["sentence_in_paren"])
         self.assertEqual(findings[0].line, 3)
 
+    def test_nested_list_item_is_reported(self):
+        text = "# 見出し\n\n- 手順\n    - 補足(担当は木村さん。費用は無料)。\n"
+        findings = lint.detect_sentence_in_paren(text)
+        self.assertEqual([finding.category for finding in findings], ["sentence_in_paren"])
+
     def test_fenced_example_is_not_reported(self):
         text = "# 見出し\n\n```\n会議は10時から始まる(木村さんが手配。利用料は無料)。\n```\n"
         self.assertEqual(lint.detect_sentence_in_paren(text), [])

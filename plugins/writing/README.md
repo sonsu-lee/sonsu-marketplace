@@ -147,9 +147,10 @@ language. Source licenses are bundled with each skill.
 - **natural-japanese:** [coji/natural-japanese][ja-source] at
   `e30330541d94dd8c93b298d883d25c49826923f6`. Adapted to portable metadata,
   English instructions, and self-contained skill resources. The wago
-  nominalization and calques detectors are included; calibration, the semantic
-  model, benchmark fixtures, and the upstream `critical-thinking` delegation are
-  not. Each skill's `references/provenance.md` records the per-commit decisions.
+  nominalization, calques, and sentence-in-parentheses detectors are included;
+  calibration, the semantic model, benchmark fixtures, and the upstream
+  `critical-thinking` delegation are not. Each skill's `references/provenance.md`
+  records the per-commit decisions.
 
 ## Contributing
 

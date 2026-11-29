@@ -2177,7 +2177,7 @@ def detect_sentence_in_paren(raw_text: str) -> list[Finding]:
     blurred, _ = mask_fenced_code_and_comments(raw_text)
     for no, line in iter_lines_with_no(blurred):
         stripped = line.lstrip()
-        if stripped.startswith(("|", ">")) or line.startswith("    "):
+        if stripped.startswith(("|", ">")) or (line.startswith("    ") and not _LIST_ITEM_RE.match(line)):
             continue
         for m in _PAREN_RE.finditer(_blank_inline_code_spans(line)):
             inner = _PAREN_QUOTE_RE.sub("", m.group(1))
@@ -2532,7 +2532,7 @@ def main() -> int:
         "--reading-load",
         action="store_true",
         help=(
-            "読みにくそうな箇所（一文長・埋もれた列挙・連続漢字・二重否定・「の」連鎖）も"
+            "読みにくそうな箇所（一文長・埋もれた列挙・連続漢字・二重否定・「の」連鎖・括弧内の文）も"
             "出力する。AI臭さの検出とは別の検査で、推敲で見る箇所を示すだけ。"
             "自然度スコアにも --baseline 比較にも含まれない"
         ),
