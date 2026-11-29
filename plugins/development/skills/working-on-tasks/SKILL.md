@@ -70,7 +70,7 @@ if it needs a design. "Fix this bug" starts with debugging.
   `skill://working-on-tasks/references/routing.md`, even when one skill looks
   obvious. It decides the skill, order, and mixed documents. Git: the relevant
   Git skill. Docs: the project's procedure.
-- No entry fits and a skill is needed: read it too.
+- No entry fits and a skill is needed: read that table too.
 
 Compose workflows in task order for mixed requests without widening authority.
 A chat draft is read-only; permission to write a named draft applies only to

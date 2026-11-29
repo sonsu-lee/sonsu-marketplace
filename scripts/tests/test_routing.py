@@ -65,6 +65,22 @@ class RoutingTests(unittest.TestCase):
         self.assertFalse(result.ok)
         self.assertIn("alpha: plugin q, expected p", result.detail)
 
+    def test_unparsed_table_row_fails(self):
+        self.write_table("| `alpha` | p | when | auto |",
+                         "| `beta` | p | when | auto |",
+                         "| `ghost` | — | when | request |")
+        result = check_routing(self.root, self.skills)
+        self.assertFalse(result.ok)
+        self.assertIn("line 5", result.detail)
+
+    def test_duplicate_row_fails(self):
+        self.write_table("| `alpha` | p | when | auto |",
+                         "| `beta` | p | when | auto |",
+                         "| `beta` | p | when | auto |")
+        result = check_routing(self.root, self.skills)
+        self.assertFalse(result.ok)
+        self.assertIn("beta found 2x", result.detail)
+
 
 if __name__ == "__main__":
     unittest.main()

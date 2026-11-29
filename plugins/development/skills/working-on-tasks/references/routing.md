@@ -8,9 +8,11 @@ names, are chosen by their descriptions. The router's priority list decides
 order and authority; this table decides which skill.
 
 `auto` loads when the request matches. `request` loads only when the user asks
-for it by name or by a phrase in its description. `via` loads from the skill
-whose procedure names it, and also on request. A skill from a package that is
-not installed is unavailable: say so and continue only independent work.
+for it by name or by a phrase in its description. `via` loads where a skill's
+procedure names it, under that procedure's conditions, including this router's
+priority list, or when the user asks for it by name. A skill from a package
+that is not installed is unavailable: say so and continue only independent
+work.
 
 | Skill | Plugin | Use when | Loads |
 | --- | --- | --- | --- |
@@ -26,7 +28,7 @@ not installed is unavailable: say so and continue only independent work.
 | `writing-prd` | prd | An agreed discussion becomes a PRD draft | auto |
 | `writing-adrs` | decisions | Assessing, drafting, or reviewing an ADR | auto |
 | `writing-tickets` | tickets | Drafting or updating an issue or ticket | auto |
-| `ponytail` | ponytail | Before inspecting code for a fix or review | auto |
+| `ponytail` | ponytail | Before code changes and investigations | auto |
 | `ponytail-review` | ponytail | Change-review criteria in a review | via |
 | `ponytail-audit` | ponytail | A whole-repository quality audit | via |
 | `ponytail-debt` | ponytail | Listing `shortcut:` comments as debt | request |
@@ -47,16 +49,6 @@ not installed is unavailable: say so and continue only independent work.
 | `writing-commits` | git | Writing or amending a commit message | auto |
 | `writing-pull-requests` | git | PR title, body, or publishing | auto |
 
-Loaders from other skills, at this revision. A `via` row still loads from any
-procedure that names it, so treat this list as a snapshot, not a gate:
-
-- `domain-modeling`: also from `grill-with-docs` and
-  `improving-codebase-architecture`.
-- `grilling`: from `brainstorming`, `improving-codebase-architecture`,
-  `grill-me`, `grill-with-docs`, or `writing-prd`.
-- `ponytail-audit`: from `reviewing-code`.
-- `ponytail-review`: from `reviewing-code`.
-
 ## Prose
 
 - **Select by output language.** Use the language of the passage being
@@ -67,11 +59,13 @@ procedure that names it, so treat this list as a snapshot, not a gate:
   artifact whose skill tells you to read the matching language skill: pull
   requests, tickets, and review comments. Not for chat replies, commit
   messages, code, or merely answering in that language.
-- **Order.** The document or artifact workflow first decides content,
-  structure, required sections, and validated fields, and produces the
-  complete draft. The language skill then edits that draft once, last, even
-  when it was read earlier. It never changes template markers, validated
-  titles, code, identifiers, commands, quotations, or numbers.
+- **Order.** For a writing or editing request, the document or artifact
+  workflow first decides content, structure, required sections, and validated
+  fields, and produces the complete draft. The language skill then edits that
+  draft once, last, even when it was read earlier. It never changes template
+  markers, validated titles, code, identifiers, commands, quotations, or
+  numbers. A diagnosis-only request reports findings only: it does not rewrite
+  or produce a revised draft.
 - **Mixed-language documents.** Apply each language skill only to passages in
   its language and leave the others unchanged unless asked. One language
   skill and one pass per passage; never stack two language skills on a

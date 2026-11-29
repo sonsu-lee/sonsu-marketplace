@@ -67,6 +67,15 @@ class SessionStartTests(unittest.TestCase):
         )
         self.assertEqual(child.stdout, "")
 
+    def test_bootstrap_names_the_skill_directory(self):
+        hook = HOOK.parent / "session_start.py"
+        result = subprocess.run(
+            ["python3", str(hook)], input=json.dumps({"source": "startup"}),
+            text=True, capture_output=True, check=True,
+        )
+        context = json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
+        self.assertIn(str(HOOK.parent.parent / "skills/working-on-tasks"), context)
+
 
 if __name__ == "__main__":
     unittest.main()

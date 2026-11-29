@@ -36,6 +36,7 @@ SKILLS_REF = (
 # see plugins/development/skills/authoring-skills/references/codex.md.
 CODEX_SKILL_BYTES = 8000
 ROUTING_TABLE = "plugins/development/skills/working-on-tasks/references/routing.md"
+ROUTING_HEADER = re.compile(r"^\|[ \t]*Skill[ \t]*\|")
 ROUTING_ROW = re.compile(
     r"^\|[ \t]*`?([a-z0-9][a-z0-9-]*)`?[ \t]*\|[ \t]*([a-z0-9][a-z0-9.-]*)[ \t]*\|",
     re.M,
@@ -282,17 +283,36 @@ def check_codex_size(skills: list[Skill]) -> Result:
                   "; ".join(over) + (f" (limit {CODEX_SKILL_BYTES})" if over else ""))
 
 
+def routing_rows(text: str) -> tuple[list[tuple[str, str]], list[str]]:
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if ROUTING_HEADER.match(line)), None)
+    if start is None:
+        return [], ["table header not found"]
+    rows, problems = [], []
+    first = True
+    for number, line in enumerate(lines[start + 1:], start + 2):
+        if not line.startswith("|"):
+            break
+        if first and set(line) <= set("|-: \t"):  # separator row
+            first = False
+            continue
+        first = False
+        match = ROUTING_ROW.match(line)
+        if match:
+            rows.append(match.groups())
+        else:
+            problems.append(f"line {number}: unparsed row")
+    return rows, problems
+
+
 def check_routing(root: Path, skills: list[Skill]) -> Result:
     path = root / ROUTING_TABLE
     if not path.is_file():
         return Result("-", "routing", False, f"{ROUTING_TABLE} not found")
-    text = path.read_text(encoding="utf-8")
-    # shortcut: any line shaped like a row counts, scope to the table if the
-    # file gains example rows
-    rows = ROUTING_ROW.findall(text)
+    rows, problems = routing_rows(path.read_text(encoding="utf-8"))
     listed = [name for name, _ in rows]
     wanted = [s.name for s in skills]
-    problems = [expect_once(listed, wanted)]
+    problems.append(expect_once(listed, wanted))
     extra = sorted({name for name in listed if name not in wanted})
     if extra:
         problems.append(f"rows without a skill: {', '.join(extra)}")

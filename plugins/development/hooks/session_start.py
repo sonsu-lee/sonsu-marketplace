@@ -13,7 +13,10 @@ def main() -> None:
     if event.get("source") not in {"startup", "clear", "compact"}:
         return
     skill = Path(__file__).resolve().parent.parent / "skills/working-on-tasks/SKILL.md"
-    context = skill.read_text(encoding="utf-8")
+    context = (f"Working-on-tasks skill directory: {skill.parent}\n"
+               "Resolve its relative paths, such as references/routing.md, "
+               "against that directory.\n\n"
+               + skill.read_text(encoding="utf-8"))
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "SessionStart",
         "additionalContext": context,
