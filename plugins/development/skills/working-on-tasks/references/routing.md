@@ -1,11 +1,12 @@
 # Routing table
 
-Read this for prose work, or when no entry in the router's skill priority
-list fits the request. It is the single index of this marketplace's skills: a
-marketplace skill without a row here is treated as unused, and the `routing`
-check enforces that. Other skills, including a project's own and ones the user
-names, are chosen by their descriptions. The router's priority list decides
-order and authority; this table decides which skill.
+Read this for prose work, document review, or when no entry in the router's
+skill priority list fits the request. It is the single index of this
+marketplace's skills: a marketplace skill without a row here is treated as
+unused, and the `routing` check enforces that. Other skills, including a
+project's own and ones the user names, are chosen by their descriptions. The
+router's priority list decides order and authority; this table decides which
+skill.
 
 `auto` loads when the request matches. `request` loads only when the user asks
 for it by name or by a phrase in its description. `via` loads where a skill's
@@ -78,10 +79,23 @@ work.
 
 ## Document review
 
-`doc-review` reviews a document last, after whatever produces or assesses it.
-For a decision record, plan, or PRD, `writing-adrs`, `writing-plans`, or
-`writing-prd` runs first and `doc-review` reviews the result; when only a review
-is requested, run that skill's assessment first as well. `doc-review` does not
-load a language skill: it reports logic and structure, and copy editing is a
-separate pass. If `authoring` is not installed, say that no logic review ran
-and leave the document unchanged.
+`doc-review` reviews a document that exists; it does not produce one. Run it
+when the request asks for a logic or structure review. When the same request
+also produces or edits the document, that work runs first and `doc-review`
+reviews the result.
+
+- **Decision record.** When `decisions` is installed, `writing-adrs`
+  assessment runs first and reports; it does not edit the record for a
+  review-only request. `doc-review` then reviews the record as given, and the
+  assessment score does not block that review. Without `decisions`, say the
+  assessment did not run.
+- **Plan or PRD.** `writing-plans` and `writing-prd` have no review-only
+  assessment mode, so review the document as given. When the request also
+  produces or revises the plan or PRD, that workflow runs first and
+  `doc-review` reviews the result.
+- **Language editing.** The language skill remains the last editing pass. When
+  a request asks for both, edit the prose first and run `doc-review` on that
+  revision, so its line references describe the document it read.
+  `doc-review` does not load a language skill.
+- **Missing package.** If `authoring` is not installed, say that no logic
+  review ran; do not substitute an ad-hoc review.

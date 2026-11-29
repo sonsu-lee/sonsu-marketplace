@@ -25,11 +25,12 @@ No other package is required. When [development](../development/README.md) is
 installed, its
 [routing table](../development/skills/working-on-tasks/references/routing.md)
 lists this package's skill and decides when it loads. Without it, invoke the
-skill directly. Document types that have their own workflow keep it: a decision
-record, plan, or PRD is produced or assessed by that workflow first, and this
-review runs last over the result.
+skill directly. Document types that have their own workflow keep it: when a
+request also produces a decision record, plan, or PRD, that workflow runs first
+and this review runs over the result. A review-only request reviews the
+document as given.
 
-Version 0.1.0 ships no agents. Package boundaries and the criteria for adding
+Version 0.1.1 ships no agents. Package boundaries and the criteria for adding
 an agent are in
 [ADR-0013](../../docs/decisions/0013-draw-plugin-boundaries-by-purpose-and-change-cadence.md).
 

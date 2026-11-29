@@ -314,9 +314,9 @@ explains the choice.
      A skill without a row is treated as unused, and the `routing` check
      fails.
 
-     Skills in the prose packages (`authoring`, `writing`) open with a
-     four-line first screen under the title: purpose, scope, output, and layer.
-     Other skills adopt it when they are next revised.
+     Skills in `authoring` open with a four-item first screen directly under
+     the title: purpose, scope, output, and layer. The `writing` skills adopt
+     it when they are next revised.
 
      When creating, revising, or reviewing a skill, follow the
      [skill-authoring procedure](plugins/development/skills/authoring-skills/SKILL.md),
