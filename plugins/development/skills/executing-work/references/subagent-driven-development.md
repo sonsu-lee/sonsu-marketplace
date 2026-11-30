@@ -42,8 +42,9 @@ A dispatch prompt describes one task, not the session's history. Provide:
    it owns. Include the authorized working baseline and global constraints.
 2. Interfaces and decisions from earlier tasks that the brief cannot know.
 3. The required skills to load before task artifacts, including Ponytail for
-   code and TDD for test work; the approved test specification and who owns
-   RED, GREEN and final verification. Workers do not grant test approval.
+   code and verification for test work; the decided behaviors, their
+   classes, and who owns the checks and final verification. Workers do not
+   grant the escalation decisions.
 4. Expected observable output, required evidence and limits. One controller
    dispatches reviewers. The implementer does not spawn helpers or reviewers.
 

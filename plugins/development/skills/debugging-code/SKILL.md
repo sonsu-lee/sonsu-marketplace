@@ -18,7 +18,7 @@ fixes are failure.
 
 For code investigation, including diagnosis without a fix, load
 `ponytail:ponytail` **before** reading code,
-tests, reports or other task material. Load `tdd:test-driven-development`
+tests, reports or other task material. Load `verification:verifying-changes`
 before inspecting the target if a behavior fix or test change is requested. Use
 the host's installed
 skill mechanism. Explicit native-only instructions take precedence: follow
@@ -109,12 +109,12 @@ uncertainty without writing files. Investigation does not authorize a fix.
 For an authorized fix, load `development:executing-work` before modifying
 code. **Fix the root cause, not the symptom:**
 
-1. **Create Failing Test Case.** Reuse a check that already demonstrates
-   the failure. Before writing or changing a test, obtain explicit approval
-   of the test specification under `tdd:test-driven-development`. An approved
-   plan containing it counts. If the interface or expected behavior changes,
-   reconfirm the affected specification first. Follow RED → GREEN → REFACTOR
-   for one approved behavior at a time; coordinate checks with their owner.
+1. **Reproduce With a Check.** Reuse a check that already demonstrates the
+   failure. Classify the fix under `verification:verifying-changes`: the
+   reproduction is a T1 row whose evidence is the pre-fix failure. Approved
+   material, such as a specification, an existing contract, or the reported
+   result, supplies the expectation. Prove the check against the unfixed code
+   before the fix, and coordinate checks with their owner.
 2. **Implement Single Fix.** Address the root cause identified. ONE change
    at a time. No "while I'm here" improvements. No bundled refactoring.
 3. **Verify Fix.** Does the test pass now? Issue actually resolved? Have

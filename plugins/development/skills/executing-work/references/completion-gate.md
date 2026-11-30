@@ -18,6 +18,12 @@ observed on its real path, and is nothing left that the change does not need?
   the failure is pre-existing, report it without fixing unrelated code. For
   warnings that do not fail the check, address only those caused by this
   change: fix them or explain why they stay.
+- The change carries the record its kind requires: `change-kind`; for
+  `behavior` and `tests`, the decision table with each class and its evidence
+  plus the red-proof result for its new or changed tests; for `refactor`, the
+  before-and-after green
+  evidence; for `non-code`, the reason. A missing or empty record is not a
+  pass, and an exemption without evidence is not a decision.
 - Blocking review findings are resolved, or declined with a reason the
   reviewer's evidence does not contradict.
 - Findings a gate deferred appear here with the reason they were deferred, so

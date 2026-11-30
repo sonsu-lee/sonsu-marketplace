@@ -20,7 +20,7 @@ they know the exact interface and the exact test, and that they will make a
 reasonable choice wherever the plan leaves one open. What they cannot know
 is what you decided: which files, which names and signatures, which values
 from the spec, which tests prove each task. Document those. Give them the
-whole plan as bite-sized tasks. DRY. YAGNI. TDD.
+whole plan as bite-sized tasks. DRY. YAGNI.
 
 **Context:** start from the approved design, PRD, or settled requirements,
 including decisions made in chat. If a material design choice remains open,
@@ -42,8 +42,8 @@ produce working, testable software on its own.
 ## File Structure
 
 Before inspecting source, load `ponytail:ponytail`; if missing, stop before
-reading code. Load `tdd:test-driven-development` before inspecting a target
-for a feature, behavior fix, or test change.
+reading code. Load `verification:verifying-changes` before inspecting a target
+for a feature, behavior fix, refactor, or test change.
 
 Before defining tasks, map out which files will be created or modified and
 what each one is responsible for. This is where decomposition decisions get
@@ -63,22 +63,24 @@ self-contained changes that make sense independently.
 
 ## Task Right-Sizing
 
-A task is the smallest unit that carries its own test cycle and is worth a
-fresh reviewer's gate. When drawing task boundaries: fold setup,
+A task is the smallest unit that carries its own behavior and check, and is
+worth a fresh reviewer's gate. When drawing task boundaries: fold setup,
 configuration, scaffolding, and documentation steps into the task whose
 deliverable needs them; split only where a reviewer could meaningfully
 reject one task while approving its neighbor. Each task ends with an
-independently testable deliverable.
+independently checkable deliverable.
 
 ## Step Granularity
 
-Each step is one action with a checkable result. For one approved behavior:
+Each step is one action with a checkable result. For one changed behavior:
 
-- "Write the failing test" (or use the existing one that catches this failure).
-- "Run it to make sure it fails" for the missing behavior.
-- "Implement the minimal code to make the test pass."
-- "Run the test and make sure it passes."
-- "Refactor while green; rerun the affected checks."
+- "Classify it with the decision catalog; cite the clause or the evidence."
+- "Add or extend the check" when the class is T1.
+- "Implement," in any order the design calls for; a plan may put the code
+  step first.
+- "Run the check." Require it to pass.
+- "Note the check" for the change-level red proof before the review, or
+  record the failure observed before implementing.
 
 ## Plan Document Header
 
@@ -89,13 +91,13 @@ focus. Include the spec or design from chat so the executor has both.
 ## Task Structure
 
 Use the template's Files and Interfaces blocks. Order tasks by their real
-dependencies. Include the **test specification** for each
-changed behavior: observable interface, initial state and action, expected
-result and its basis, failure the test must catch, test type, and whether an
+dependencies. For each changed behavior, include the **test decision**: the
+observable interface, initial state and action, expected result and its
+basis, the failure the test must catch, the test type, and whether an
 existing check already covers it. Derive expectations from the contract,
 not the proposed implementation. Reuse the existing check if it catches the
-same failure. If no automated test applies, state why and what evidence to
-collect instead.
+same failure. An exemption names its catalog class and evidence instead of a
+test.
 
 ## What a Step Contains
 
@@ -148,18 +150,17 @@ task, add the task.
 
 ## Execution Handoff
 
-Present the plan with its test specification for explicit user approval
-**before writing tests**. For a plan-only request, stop with the plan.
-Approval of a design does not approve test cases the user has not seen.
-Approval of a plan containing the concrete specification covers those cases:
-do not ask again for each test. If a plan was already approved without the
-specification, ask only for the missing specification. If the interface or
+Present the plan for approval before implementation. Rows the decision
+catalog classifies need no separate approval: their expected values come from
+the approved material. For a plan-only request, stop with the plan. Approval
+of a design does not approve a behavior the user has not seen, and an
+unclassified row is escalated before implementation. If the interface or
 expected behavior changes, reconfirm only the affected cases.
 
 For authorized implementation, preserve the execution method they supplied.
 If inline and delegated execution are both permitted and the choice matters,
 recommend one based on task dependencies and the cost of a mistake. Include
 the choice in the plan discussion rather than adding another approval.
-After approval, load `development:executing-work` to execute the plan;
-use `tdd:test-driven-development` for one approved behavior at a time.
+After approval, load `development:executing-work` to execute the plan; apply
+`verification:verifying-changes` to the approved behaviors.
 Report an unavailable required skill; don't silently skip the stage.

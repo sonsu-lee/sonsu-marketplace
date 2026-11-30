@@ -140,8 +140,8 @@ options, and throwaway prototypes they can click.
 fast. A quick throwaway build is often the cheapest way to learn what
 they want or whether something works. Offer one when it would help.
 When they just want to spike, get out of the way. Spikes need no tests by
-default. Tests still need an approved
-specification. Spikes aren't bulletproof, and skip the production plan, implementation,
+default. A test that outlives the spike is classified like any other change.
+Spikes aren't bulletproof, and skip the production plan, implementation,
 and review process where project rules allow. Bring what the spike taught you
 back into the conversation.
 

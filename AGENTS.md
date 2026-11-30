@@ -19,10 +19,10 @@ requests take precedence. Follow the applicable procedures in `CONTRIBUTING.md`.
   [execution procedure](plugins/development/skills/executing-work/SKILL.md)
   to coordinate review, cleanup, and validation of the final revision. Load
   [Ponytail](plugins/ponytail/skills/ponytail/SKILL.md) before reading code;
-  for features, behavior fixes, or test changes, load
-  [TDD](plugins/tdd/skills/test-driven-development/SKILL.md)
-  and obtain approval of the test specification before writing tests. Approval
-  in the plan suffices until the contract changes.
+  for features, behavior fixes, test changes, or refactors, load
+  [verification](plugins/verification/skills/verifying-changes/SKILL.md) and
+  classify each changed behavior. Escalate only an unclassified behavior, a
+  weakened test, a missing expected value, or a contract change.
 
 * Add or change plugins, including support for another client, using the
   [plugin-authoring procedure](CONTRIBUTING.md#adding-a-plugin). Keep shared sources

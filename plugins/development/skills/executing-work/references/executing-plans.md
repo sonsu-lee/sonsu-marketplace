@@ -8,8 +8,8 @@ whole change at the end.
 and a fresh reviewer on every task, each re-reading the codebase from zero.
 Inline execution pays for one context (yours) plus one final review round.
 What it gives up is a fresh context per task and a second pair of eyes per
-task. The brief is the specification, the approved test behavior is the
-per-task gate, and the final review is the second pair of eyes.
+task. The brief is the specification, the class and evidence for each changed
+behavior is the per-task gate, and the final review is the second pair of eyes.
 
 ## When to Use
 
@@ -30,14 +30,15 @@ changes and observed results, not from memory alone.
 
 ### 1. Take the task
 
-Read the task's full brief, including exact values, signatures and approved
-test cases. Identify its expected output and inputs from earlier tasks.
+Read the task's full brief, including exact values, signatures, and the
+decided test cases or exemptions. Identify its expected output and inputs from
+earlier tasks.
 
 ### 2. Work the steps
 
-Follow the approved RED-GREEN order for new behavior. Watching the right
-test fail is a step, not a formality: a test that passes before the
-implementation exists is a finding about the test.
+Work the steps in the order the plan gives; the verification skill sets no
+order. A check that cannot fail against the pre-change code is a finding about
+the check, and red proof records it.
 
 Every verification step has an expected result. The assigned verifier
 runs the authorized command, reads its output, and compares. Three outcomes:

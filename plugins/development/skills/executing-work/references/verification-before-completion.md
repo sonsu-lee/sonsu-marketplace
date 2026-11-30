@@ -38,8 +38,9 @@ Before claiming work is complete, fixed or passing:
   Not sufficient: linter passing.
 - **Bug fixed.** Requires observed original consumer path after the fix.
   Not sufficient: code changed.
-- **Regression test works.** Requires expected RED, then GREEN.
-  Not sufficient: test passes once.
+- **Regression test works.** Requires the verification skill's verdict:
+  proven, interface red, or an assertion failure recorded before the
+  implementation. Not sufficient: the test passes once.
 - **Requirements met.** Requires observable results for each requirement.
   Not sufficient: green suite.
 - **Delegated work verified.** Requires actual changes and matching evidence.

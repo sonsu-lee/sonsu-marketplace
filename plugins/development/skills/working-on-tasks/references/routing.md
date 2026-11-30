@@ -39,7 +39,8 @@ work.
 | `grill-me` | grill | A plan or draft needs its purpose clarified | auto |
 | `grilling` | grill | A stress test over dependent decisions | via |
 | `grill-with-docs` | grill | An interview where repository docs matter | auto |
-| `test-driven-development` | tdd | A feature, fix, or new test | auto |
+| `verifying-changes` | verification | Feature, fix, refactor, or test | auto |
+| `test-driven-development` | tdd | Deprecated; see verification | request |
 | `designing-interfaces` | design | Designing or improving an interface | auto |
 | `reviewing-designs` | design | Evaluating an existing design | auto |
 | `designing-graphics` | design | Icons, illustration, visual identity | auto |

@@ -7,8 +7,9 @@ with it.
 ## Inputs
 
 Give the evaluator the approved requirements (spec, PRD, or design), the
-agreed exclusions and delegated choices, and the whole plan version being
-judged. Who evaluates, and what a missing evaluator means, is in the
+agreed exclusions and delegated choices, the decision catalog and its classes
+when `verification` is installed, and the whole plan version being judged. Who
+evaluates, and what a missing evaluator means, is in the
 `working-on-tasks` skill's `references/quality-gates.md`.
 
 **Question:** if every task is done and every proposed check passes, can the
@@ -30,11 +31,13 @@ finding.
 3. **Checks that discriminate.** A proposed check that a realistic wrong
    result also passes, or an expected value copied from the implementation
    instead of the requirement.
-4. **Test specification.** Each new or changed test is stated so the user can
-   approve it: in this situation, this action gives this result. When `tdd`
-   is installed, the `tdd:test-driven-development` skill's
-   `references/test-selection.md` decides which cases and levels are worth a
-   test.
+4. **Test decision.** Each changed behavior is stated as a catalog class: in
+   this situation, this action gives this result, or an exemption with its
+   evidence. Expected values trace to approved material; an unclassified row
+   is an escalation, not a plan. When `verification` is installed, the
+   `verification:verifying-changes` skill's `references/test-selection.md`
+   decides which cases and levels are worth a test, and its decision catalog
+   supplies the classes.
 5. **Decisions on the surface.** A choice that changes product behavior,
    scope, or a material risk is visible in the approval section, not buried
    in a step. A constraint found while planning that changes what users get,
@@ -44,9 +47,9 @@ finding.
 
 ## Verdict
 
-- `pass`: hand the plan on. This is not approval: wait for the user's
-  approval of the test specification, and for implementation authority, when
-  either is outstanding.
+- `pass`: hand the plan on. This is not approval: wait for implementation
+  authority, and for the user's decision on any open escalation, before
+  editing.
 - `revise_plan`: the PRD or design has the answer. Fix tasks, order, or
   checks without asking the user.
 - `reopen_spec`: fixing the plan needs a product or design decision. Return
