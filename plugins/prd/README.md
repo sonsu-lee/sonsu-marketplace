@@ -12,6 +12,12 @@ codex plugin add prd@sonsu-marketplace
 claude plugin install prd@sonsu-marketplace
 ```
 
+### Dependencies
+
+[grill](../grill/README.md) supplies the optional interview for a
+`needs_decision` finding at the plan readiness gate. Without it, ask the
+decision-maker directly.
+
 ## Usage
 
 ### CLI

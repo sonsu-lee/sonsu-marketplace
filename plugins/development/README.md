@@ -71,6 +71,11 @@ routing depends on the model. [Debugging](skills/debugging-code/SKILL.md) and
 The [grill package](../grill/README.md) owns the three interview skills.
 Development retains `domain-modeling` and `improving-codebase-architecture`.
 
+Other packages read two artifacts here as public contracts:
+[`references/completion-gate.md`](skills/executing-work/references/completion-gate.md)
+from `executing-work`, and the `skill-workflow-reviewer` agent. Renaming or
+removing either breaks their documented behavior.
+
 Installed omp packages load the extension, which adds the router to main-session
 prompts. On the checked omp CLI, `--plugin-dir` alone discovers skills but does
 not load package extensions; for local testing also pass

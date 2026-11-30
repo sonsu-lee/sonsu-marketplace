@@ -13,6 +13,12 @@ codex plugin add grill@sonsu-marketplace
 claude plugin install grill@sonsu-marketplace
 ```
 
+### Dependencies
+
+[development](../development/README.md) supplies the optional
+[domain-modeling](../development/skills/domain-modeling/SKILL.md) companion.
+Without it, `grill-with-docs` still reads project vocabulary and decisions.
+
 ## Usage
 
 ### CLI
@@ -26,10 +32,9 @@ claude plugin details grill
 - [grill-me](skills/grill-me/SKILL.md): a file-free interview about a plan,
   idea, or draft. No repository is needed.
 - [grill-with-docs](skills/grill-with-docs/SKILL.md): check proposed terms and
-  decisions against the repository. With [development](../development/README.md)
-  installed, it also loads [domain-modeling](../development/skills/domain-modeling/SKILL.md).
-  Without it, the skill still reads project vocabulary and decisions. It only
-  writes a glossary entry or ADR when you authorize that file.
+  decisions against the repository, using the companion listed under
+  [Dependencies](#dependencies). It only writes a glossary entry or ADR when
+  you authorize that file.
 - [grilling](skills/grilling/SKILL.md): the interview used by both skills.
 
 Ask “Stress-test my plan” in omp, use `$grill:grill-me` in Codex, or type
