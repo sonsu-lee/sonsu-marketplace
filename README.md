@@ -233,6 +233,13 @@ declared version, so a change merged between releases arrives at the next
 release. Codex has no catalog version and refreshes from the repository
 directly.
 
+If an update leaves a plugin's hook or extension unable to load, that component
+stops contributing its own guidance or checks; it does not turn the load failure
+into a block for unrelated work. A check that loads but cannot evaluate a
+specific action still asks or denies for that action. Check `omp plugin doctor`,
+`codex plugin list`, or `claude plugin list` after an update that behaves
+unexpectedly.
+
 ## Available plugins
 
 - [development][development]: Route tasks, agree on a design, plan, implement,

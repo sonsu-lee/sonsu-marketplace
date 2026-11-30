@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -47,6 +48,84 @@ class PreToolUseTests(unittest.TestCase):
         patch = "*** Begin Patch\n*** Update File: inside.txt\n*** Move to: ../outside.txt\n*** End Patch"
         self.assertEqual(self.invoke("apply_patch", {"command": patch}, False), "deny")
         self.assertIsNone(self.invoke("Write", {"file_path": "inside.txt"}, True))
+
+
+class GuardFailureTests(unittest.TestCase):
+    def setUp(self):
+        self.workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(self.workspace.cleanup)
+
+    def copy_hooks(self, *names):
+        root = Path(self.workspace.name) / "hooks"
+        root.mkdir()
+        for name in names:
+            shutil.copy2(HOOK.parent / name, root / name)
+        return root
+
+    def run_hook(self, hook, text, client="claude"):
+        return subprocess.run(
+            ["python3", str(hook), "--client", client],
+            input=text, text=True, capture_output=True, timeout=30,
+        )
+
+    def event(self, command="git commit -m example"):
+        return json.dumps({"cwd": self.workspace.name, "tool_name": "Bash",
+                           "tool_input": {"command": command}})
+
+    def test_malformed_input_is_not_a_decision(self):
+        result = self.run_hook(HOOK, "not json")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("development guard", result.stderr)
+
+    def test_missing_policy_does_not_block(self):
+        hook = self.copy_hooks("pre_tool_use.py", "evidence.py") / "pre_tool_use.py"
+        result = self.run_hook(hook, self.event())
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("development guard", result.stderr)
+
+    def test_recognized_action_asks_when_evidence_check_is_unavailable(self):
+        hook = self.copy_hooks("pre_tool_use.py", "policy.json") / "pre_tool_use.py"
+        result = self.run_hook(hook, self.event())
+        self.assertEqual(result.returncode, 0)
+        decision = json.loads(result.stdout)["hookSpecificOutput"]
+        self.assertEqual(decision["permissionDecision"], "ask")
+        self.assertIn("could not run", decision["permissionDecisionReason"])
+
+        result = self.run_hook(hook, self.event(), "codex")
+        self.assertEqual(result.returncode, 0)
+        decision = json.loads(result.stdout)["hookSpecificOutput"]
+        self.assertEqual(decision["permissionDecision"], "deny")
+
+    def test_unevaluable_patch_asks_or_denies_instead_of_allowing(self):
+        event = json.dumps({
+            "cwd": self.workspace.name, "tool_name": "apply_patch", "tool_input": {
+                "command": "*** Begin Patch\n*** Add File: ~nosuchuser/x\n"
+                           "*** Add File: ../outside.txt\n*** End Patch",
+            },
+        })
+        result = self.run_hook(HOOK, event)
+        self.assertEqual(result.returncode, 0)
+        decision = json.loads(result.stdout)["hookSpecificOutput"]
+        self.assertEqual(decision["permissionDecision"], "ask")
+        self.assertIn("could not evaluate", decision["permissionDecisionReason"])
+
+        result = self.run_hook(HOOK, event, "codex")
+        self.assertEqual(result.returncode, 0)
+        decision = json.loads(result.stdout)["hookSpecificOutput"]
+        self.assertEqual(decision["permissionDecision"], "deny")
+
+    def test_session_start_without_router_is_silent(self):
+        hook = Path(self.workspace.name) / "session_start.py"
+        shutil.copy2(HOOK.parent / "session_start.py", hook)
+        result = subprocess.run(
+            ["python3", str(hook)], input=json.dumps({"source": "startup"}),
+            text=True, capture_output=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("bootstrap", result.stderr)
 
 
 class SessionStartTests(unittest.TestCase):
