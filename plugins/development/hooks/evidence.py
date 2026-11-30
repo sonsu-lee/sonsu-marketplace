@@ -317,9 +317,6 @@ def remote_publication(data: dict) -> bool:
     return False
 
 
-EVIDENCE_TOOLS = re.compile(r"\b(?:git|gh|curl|kubectl|helm|terraform)\b")
-
-
 def declares_checks(root: Path) -> bool:
     if declaration(root) is not None:
         return True
@@ -351,19 +348,26 @@ def git_option_directories(cwd: str, command: str) -> list[str] | None:
 def enforcement_scope(cwd: str, command: str) -> dict | None:
     # 宣言の無いリポジトリではシェルを解析せず、証拠も要求しない。
     # cd 先・git のディレクトリ指定・HEAD の宣言も調べ、宣言のあるリポジトリでは従来の経路を残す。
-    directories = [cwd]
-    options = git_option_directories(cwd, command)
-    if options is None:
-        return None
-    directories.extend(options)
-    for match in re.finditer(r"(?:^|[;&|\n])\s*cd\s+(?:(['\"])(.+?)\1|([^\s;&|]+))", command):
-        target = match.group(2) or match.group(3)
-        if target and not any(char in target for char in "$`~"):
-            path = Path(cwd) / target
-            if path.is_dir():
-                directories.append(str(path.resolve()))
     try:
-        for directory in directories:
+        options = git_option_directories(cwd, command)
+        if options is None:
+            return None
+        cd_directories = []
+        for match in re.finditer(r"(?:^|[;&|\n])\s*cd\s+(?:(['\"])(.+?)\1|([^\s;&|]+))", command):
+            target = match.group(2) or match.group(3)
+            # シェルと同じに解けない cd は、解決先を推測せず厳しい経路に回す。
+            tail = command[match.end():match.end() + 1]
+            if (not target or any(char in target for char in "$`~\\")
+                    or tail not in {"", " ", "\t", ";", "&", "|", "\n"}):
+                return None
+            path = Path(cwd) / target
+            if not path.is_dir():
+                return None
+            cd_directories.append(str(path.resolve()))
+        # 連結した -C や cd と -C の組み合わせは、実際の解決先を安全に決められない。
+        if len(options) > 1 or (options and cd_directories):
+            return None
+        for directory in [cwd, *options, *cd_directories]:
             if declares_checks(repository(directory)):
                 return None
     except (OSError, subprocess.CalledProcessError, ValueError):
@@ -379,8 +383,6 @@ def gate_event(event: dict) -> dict:
     cwd = str(event.get("cwd") or os.getcwd())
     actions = []
     if name.lower() in {"bash", "shell", "exec_command"}:
-        if not EVIDENCE_TOOLS.search(command):
-            return {"state": "not_applicable"}
         scope = enforcement_scope(cwd, command)
         if scope is not None:
             return scope

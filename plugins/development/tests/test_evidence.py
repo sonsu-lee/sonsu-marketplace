@@ -125,9 +125,29 @@ class EvidenceGateTests(unittest.TestCase):
         ]}), encoding="utf-8")
         self.assertEqual(self.gate("git -C sub push")["state"], "blocked")
 
-    def test_command_without_evidence_tool_is_not_applicable(self):
+    def test_escaped_directory_cannot_hide_a_declaration(self):
         self.drop_declaration()
-        self.assertEqual(self.gate("rm -rf build")["state"], "not_applicable")
+        spaced = self.root / "sub dir"
+        spaced.mkdir()
+        self.git("init", "-q", "sub dir")
+        (spaced / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate("cd sub\\ dir && git push")["state"], "blocked")
+
+    def test_stacked_directory_options_take_the_strict_path(self):
+        self.drop_declaration()
+        plain = self.root / "b"
+        plain.mkdir()
+        self.git("init", "-q", "b")
+        nested = self.root / "a" / "b"
+        nested.mkdir(parents=True)
+        self.git("init", "-q", "a/b")
+        (nested / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate("git -C a -C b push")["state"], "blocked")
+        self.assertEqual(self.gate("cd a && git -C b push")["state"], "blocked")
 
     def test_staged_declaration_removal_is_still_blocked(self):
         self.git("rm", "-q", ".workflow-checks.json")
