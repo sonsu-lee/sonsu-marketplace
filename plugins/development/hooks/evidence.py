@@ -361,7 +361,7 @@ def enforcement_scope(cwd: str, command: str) -> dict | None:
             return None
         # 引用された cd は命令位置にあるときだけディレクトリ移動として扱う。
         if decoded == "cd":
-            before = command[:start].rstrip()
+            before = command[:start].rstrip(" \t")
             if not before or before[-1] in ";&|(\n":
                 return None
     try:

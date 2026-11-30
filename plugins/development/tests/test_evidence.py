@@ -148,7 +148,8 @@ class EvidenceGateTests(unittest.TestCase):
             {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
         ]}), encoding="utf-8")
         for command in ('"cd" sub && git push', "c'd' sub && git push",
-                        "\\cd sub && git push", 'git "-C" sub push'):
+                        "\\cd sub && git push", 'git "-C" sub push',
+                        '# note\n"cd" sub && git push'):
             with self.subTest(command=command):
                 self.assertEqual(self.gate(command)["state"], "blocked")
 
