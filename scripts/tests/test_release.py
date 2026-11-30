@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -117,6 +118,14 @@ class ReleaseTest(unittest.TestCase):
 
     def tag(self, name=BASE_TAG):
         self.git("tag", "-a", name, "-m", name)
+
+    def add_origin(self):
+        origin = tempfile.TemporaryDirectory()
+        self.addCleanup(origin.cleanup)
+        bare = Path(origin.name) / "origin.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+        self.git("remote", "add", "origin", str(bare))
+        self.git("push", "-q", "origin", "main")
 
     def release_commit(self, name="alpha", old="0.1.0", new="0.2.0"):
         """Commit a release-shaped bump, as a squash merge would."""
@@ -266,6 +275,21 @@ class ReleaseTest(unittest.TestCase):
         self.assertIn(f"git push origin {BRANCH}", result.stdout + result.stderr)
         self.assertIn(BRANCH, self.branches())
         self.assertEqual(self.git("rev-parse", "HEAD").stdout.strip(), start)
+
+    def test_prepare_push_prints_draft_pull_request(self):
+        self.tag()
+        self.write("plugins/alpha/skills/a/SKILL.md", "changed\n")
+        self.commit("change alpha")
+        self.add_origin()
+
+        result = self.run_release("--bump", "alpha=minor", "--push")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        next_line = next(line for line in result.stdout.splitlines()
+                         if line.startswith("next: "))
+        command = shlex.split(next_line.removeprefix("next: "))
+        self.assertEqual(command[:3], ["gh", "pr", "create"])
+        self.assertIn("--draft", command)
+        self.assertEqual(command[command.index("--head") + 1], BRANCH)
 
     def test_prepare_with_only_new_plugin(self):
         self.tag()

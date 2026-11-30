@@ -474,8 +474,11 @@ and merged as a pull request, because `main` requires one:
    versions of the plugins changed since the last release tag, and commits
    `chore(release): YYYY.MM.DD`. `--bump <name>=<level>` supplies `patch`,
    `minor`, or `major` without prompting (default `minor`); `--dry-run` prints
-   the plan; `--push` pushes the branch and prints the `gh pr create` command.
-3. Open the pull request with the title the script prints and merge it. The
+   the plan; `--push` pushes the branch and prints the `gh pr create --draft`
+   command.
+3. Open a draft pull request with the title the script prints; with `--push`,
+   run the command it prints. Mark the pull request ready for review and
+   merge it. The
    [`release` workflow](.github/workflows/release.yml) verifies the merged
    commit and pushes the annotated `release-YYYY.MM.DD` tag; a merge that
    moved no version does nothing. If the workflow fails, run
