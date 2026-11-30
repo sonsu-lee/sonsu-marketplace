@@ -135,6 +135,19 @@ class EvidenceGateTests(unittest.TestCase):
         ]}), encoding="utf-8")
         self.assertEqual(self.gate("cd sub\\ dir && git push")["state"], "blocked")
 
+    def test_quoted_directory_operand_takes_the_strict_path(self):
+        self.drop_declaration()
+        plain = self.root / "app"
+        plain.mkdir()
+        self.git("init", "-q", "app")
+        spaced = self.root / "app v2"
+        spaced.mkdir()
+        self.git("init", "-q", "app v2")
+        (spaced / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate('git -C "app v2" push')["state"], "blocked")
+
     def test_stacked_directory_options_take_the_strict_path(self):
         self.drop_declaration()
         plain = self.root / "b"

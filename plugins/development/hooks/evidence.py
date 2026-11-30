@@ -330,13 +330,15 @@ def git_option_directories(cwd: str, command: str) -> list[str] | None:
     directories = []
     for match in pattern.finditer(command):
         if match.group(1):
-            option, target = "-C", match.group(1)
+            option, raw = "-C", match.group(1)
         else:
-            option, target = match.group(2), match.group(3)
-        target = target.strip("'\"")
-        if not target or any(char in target for char in "$`~"):
+            option, raw = match.group(2), match.group(3)
+        tail = command[match.end():match.end() + 1]
+        # 引用・エスケープ・展開を含む対象は、シェルと同じに解けないので厳しい経路に回す。
+        if (not raw or any(char in raw for char in "$`~\\'\"")
+                or tail not in {"", " ", "\t", ";", "&", "|", "\n"}):
             return None
-        path = Path(cwd) / target
+        path = Path(cwd) / raw
         if option == "--git-dir":
             path = path.parent
         if not path.exists():
