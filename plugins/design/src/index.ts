@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { DesignRunEngine, MAX_REPORT } from './engine.ts';
 import type { DesignPlan, RunState } from './engine.ts';
-import { captureEvidence } from './capture.ts';
 import { runCheck } from './check.ts';
 import { authorPrompt, ompReviewer, parseVerdict, renderReport, reviewPrompt } from './report.ts';
 import type { Author, Reviewer } from './report.ts';
@@ -23,6 +22,19 @@ type SavedRun = { sessionId: string; state: RunState | null };
 
 function message(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+// capture.ts は playwright-core を読み込むため、依存を入れていない環境では静的 import にできない。
+export async function loadCapture() {
+  try {
+    return await import('./capture.ts');
+  } catch (error) {
+    throw new Error(
+      'design capture needs its browser dependencies. From the design entry\'s installPath (`omp plugin list --json`), '
+      + 'run `bun install --production --frozen-lockfile`, then restart omp. '
+      + `Cause: ${message(error)}`,
+    );
+  }
 }
 
 function inside(root: string, path: string): boolean {
@@ -291,6 +303,8 @@ export default function designWorkflow(pi: ExtensionAPI, options: DesignWorkflow
       const captured = await execute(ctx, signal, async (run, cancel, epoch) => {
         run.beginEvidence('capture', input.id);
         persist(ctx, epoch);
+        // 再実行が失敗したときも以前の証拠を残さないよう、証拠の失効後に読み込む。
+        const { captureEvidence } = await loadCapture();
         const revision = await run.snapshot();
         cancel.throwIfAborted();
         const state = run.exportState();
