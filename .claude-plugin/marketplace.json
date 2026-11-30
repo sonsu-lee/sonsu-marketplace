@@ -14,6 +14,6 @@
     {"name": "design", "source": "./plugins/design", "description": "Interface and graphic design with scoped verification.", "version": "0.1.6"},
     {"name": "writing", "source": "./plugins/writing", "description": "Natural Korean, English, and Japanese prose.", "version": "0.2.1"},
     {"name": "authoring", "source": "./plugins/authoring", "description": "Read-only logic and structure review for documents.", "version": "0.1.1"},
-    {"name": "git", "source": "./plugins/git", "description": "Git branches, worktrees, commits, and pull requests.", "version": "0.1.5"}
+    {"name": "git", "source": "./plugins/git", "description": "Git branches, worktrees, commits, and pull requests.", "version": "0.1.6"}
   ]
 }
