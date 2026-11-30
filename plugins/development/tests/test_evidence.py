@@ -147,7 +147,18 @@ class EvidenceGateTests(unittest.TestCase):
         (sub / ".workflow-checks.json").write_text(json.dumps({"checks": [
             {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
         ]}), encoding="utf-8")
-        self.assertEqual(self.gate('"cd" sub && git push')["state"], "blocked")
+        for command in ('"cd" sub && git push', "c'd' sub && git push",
+                        "\\cd sub && git push", 'git "-C" sub push'):
+            with self.subTest(command=command):
+                self.assertEqual(self.gate(command)["state"], "blocked")
+
+    def test_quoted_cd_in_a_message_does_not_force_strict(self):
+        self.drop_declaration()
+        message = ("cat > /tmp/message.txt <<'EOF'\n"
+                   "fix: don't treat \"cd\" as a directory change\n"
+                   "EOF\n"
+                   "git commit -F /tmp/message.txt")
+        self.assertEqual(self.gate(message)["state"], "unverified")
 
     def test_quoted_directory_operand_takes_the_strict_path(self):
         self.drop_declaration()
