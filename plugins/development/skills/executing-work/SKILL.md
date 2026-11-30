@@ -21,11 +21,11 @@ A design or plan alone does not authorize implementation.
 
 1. **Load the skills before the material.** For code work, load
    `ponytail:ponytail` before reading code, tests, the plan or other task
-   artifacts. For a feature, behavior fix, or new or changed test, load
-   `tdd:test-driven-development` before reading its materials or asking for
-   their specification. Use the host's installed skill mechanism. An explicit
-   native-only request takes precedence: follow its native procedure and
-   output without plugin orchestration. Otherwise, if a required skill is
+   artifacts. For a feature, behavior fix, refactor, or new or changed test,
+   load `verification:verifying-changes` before reading its materials or
+   classifying its behaviors. Use the host's installed skill mechanism. An
+   explicit native-only request takes precedence: follow its native procedure
+   and output without plugin orchestration. Otherwise, if a required skill is
    unavailable, block both the missing stage and any code change depending
    on it. Do not offer native-only as a workaround. Continue only independent
    authorized work.
@@ -63,21 +63,19 @@ A design or plan alone does not authorize implementation.
 - **Small same-shape work:** When an authorized change repeats one rule across
   files, read [mechanical changes](references/mechanical-changes.md).
 
-### Create the failing test case
+### Decide and prove the tests
 
-Before writing or changing a test, get the user's explicit approval of its
-**test specification**: situation, action, and expected result with its
-independent basis. Test type and reuse of an existing check are your choice
-unless they change that decision. An explicitly approved plan
-containing that specification counts. Do not ask again for each test.
-Reconfirm only the affected specification if the interface or expected
-behavior changes. Do not infer approval from a general request to implement.
+Before writing or changing a test, apply `verification:verifying-changes`:
+classify each changed observable behavior against its decision catalog, and
+escalate only an unclassified behavior, a weakened test, an expected value
+absent from approved material, or a contract change. The approved material
+supplies the expected values, so a classified row needs no separate approval.
+Do not infer implementation authority from a general request.
 
-For approved new behavior, use `tdd:test-driven-development` one behavior at
-a time: RED → GREEN → REFACTOR. Reuse an existing check that catches the same
-failure. If the host reserves checks for another role, arrange the approved
-RED and GREEN observations with that verifier; do not silently skip RED,
-claim an unobserved cycle, or implement past a required RED gate.
+Before the Final Review, prove each new or changed test against the production
+code from before the change, as that skill's red proof requires. If the host
+reserves checks for another role, arrange that observation with its owner. Do
+not claim an unobserved proof or implement past a required gate.
 
 ### Verification Before Completion
 
@@ -99,11 +97,15 @@ for the current host. Use the requested native review alone for native-only
 work. Do not replace a missing independent reviewer with self-review.
 
 Freeze the integrated target. Give the reviewer the approved spec, plan,
-actual changes (including uncommitted work), evidence, and review focus.
+actual changes (including uncommitted work), evidence, the record the change
+kind requires (`change-kind`, then the table and red proof for `behavior` or
+`tests`, green evidence for `refactor`, or the reason for `non-code`), the
+decision catalog when `verification` is installed, and the review focus.
 The review is read-only. After it ends, verify each finding against the
-source and contract. Correct in-scope defects; explain declined or deferred
-findings. Freeze any changed source or tests and obtain independent re-review
-of the changed portion. Repeat only checks whose evidence was invalidated.
+source and contract. Correct in-scope defects; explain declined
+or deferred findings. Freeze any changed source or tests and obtain
+independent re-review of the changed portion. Repeat only checks whose
+evidence was invalidated.
 Do not present review or evidence for an older revision as final.
 
 ## Finish
@@ -123,8 +125,9 @@ Lead with "Work incomplete" unless the user explicitly waives the missing
 review; then lead with "Unverified items", not completion.
 
 Report changes, decisions, commands, observed outcomes and missing coverage.
-Distinguish failed, blocked and unrun checks from passes. Leave the workspace
-as-is. If the user requests a branch disposition, read
+Include the record listed at the Final Review handoff. Distinguish failed,
+blocked and unrun checks from passes. Leave the workspace as-is. If the user
+requests a branch disposition, read
 [Finishing a Development Branch](references/finishing-a-development-branch.md)
 and load the applicable Git skill before reading Git artifacts or acting.
 Integration and cleanup are the user's decisions, not side effects of

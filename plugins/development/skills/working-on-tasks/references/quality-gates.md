@@ -18,8 +18,8 @@ authority.
   evidence before a fix, as `debugging-code` requires.
 - **Plan to execution.** The `writing-plans` skill's
   [plan gate](../../writing-plans/references/plan-gate.md)
-  (`references/plan-gate.md`) passes, the user approved the test
-  specification, and implementation is authorized.
+  (`references/plan-gate.md`) passes, no escalation is open, and
+  implementation is authorized.
 - **Implementation to completion.** The `executing-work` skill's
   [completion gate](../../executing-work/references/completion-gate.md)
   (`references/completion-gate.md`) passes on the revision being delivered.

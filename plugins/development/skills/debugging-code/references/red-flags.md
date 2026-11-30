@@ -36,7 +36,7 @@ question the architecture before trying another.
    Success: Identify differences.
 3. **Hypothesis:** Form theory, test minimally.
    Success: Confirmed or new hypothesis.
-4. **Implementation:** Approved test, fix, verify.
+4. **Implementation:** Classified fix, reproduce, verify with red proof.
    Success: Bug resolved, tests pass.
 
 ## When Process Reveals “No Root Cause”

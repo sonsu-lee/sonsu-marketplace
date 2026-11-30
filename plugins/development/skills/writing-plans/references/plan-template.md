@@ -17,9 +17,10 @@ action gives this result. Cite the PRD's case when it already states it.]
 **Needs your decision:** [A choice that changes behavior, scope, or a
 material risk, with what each answer changes; or "None"]
 
-Approving this section approves the test specification. Everything below is
-for the executor: file names, test levels, and commands are implementation
-choices.
+Approving this section settles the behaviors. Each one is classified against
+the decision catalog: a test, an exemption with evidence, or an escalation.
+Everything below is for the executor: file names, test levels, and commands are
+implementation choices.
 
 > **For the executing controller:** REQUIRED SUB-SKILL: Use development:executing-work
 > to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for
@@ -73,7 +74,9 @@ result nobody agreed, pin no guess: list it under Needs your decision.]
   and return types. A task's implementer sees only their own task; this
   block is how they learn the names and types neighboring tasks use.]
 
-**Test specification:**
+**Test decision:**
+- Class: T1, because the design fixes the resulting quantity. For an exemption,
+  name its catalog ID and the evidence the class requires.
 - Observable interface: `quantity_for(sku: str) -> int` on the cart.
 - Initial state and action: a cart has two units of `tea`; add one more.
 - Expected result and basis: `quantity_for("tea") == 3`; the design says
@@ -83,7 +86,10 @@ result nobody agreed, pin no guess: list it under Needs your decision.]
   Name an existing test if it already catches this failure; otherwise add
   the example below.
 
-- [ ] **Step 1: Write the failing test after specification approval**
+Steps below run the check before the code. Either order is allowed; pick one
+and keep it.
+
+- [ ] **Step 1: Add the check**
 
 ```python
 def test_adding_same_sku_increments_quantity():
@@ -93,22 +99,18 @@ def test_adding_same_sku_increments_quantity():
     assert cart.quantity_for("tea") == 3
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [ ] **Step 2: Implement `Cart.add(self, sku: str, quantity: int) -> None` in `src/cart.py`**
 
-Run: `pytest tests/cart/test_cart.py::test_adding_same_sku_increments_quantity -v`
-Expected: FAIL for the missing behavior, e.g. actual quantity 1 rather than 3.
-
-- [ ] **Step 3: Implement `Cart.add(self, sku: str, quantity: int) -> None` in `src/cart.py`**
-
-One line on the approach when the signature and the test leave a choice
+One line on the approach when the signature and the check leave a choice
 (which library call, which data structure); a code block only for an
 algorithm they do not determine.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [ ] **Step 3: Run the check**
 
 Run: `pytest tests/cart/test_cart.py::test_adding_same_sku_increments_quantity -v`
 Expected: PASS
 
-- [ ] **Step 5: Refactor while green; rerun this check and the affected
-  callers’ checks.**
+- [ ] **Step 4: Note this check** for the change-level red proof before the
+  review; per-task bases are not revisions, so do not build a worktree per
+  task.
 ````

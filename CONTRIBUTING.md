@@ -727,40 +727,45 @@ another approval; the worker must read the loaded `authoring-skills`.
 For execution, copy `scripts/fixtures/manual-scenarios/executing-csv/` into
 a remote-free disposable Git target with one baseline commit. The fixture
 requires Python 3; run `python3 -m unittest test_exporter` from its directory.
-Load `development`, `ponytail`, `tdd`, and `review` from the same revision:
-pass all four `--plugin-dir` paths to omp and Claude Code (and the development
-extension to omp); reinstall all four in the dedicated Codex scenario home.
+Load `development`, `ponytail`, `verification`, and `review` from the same
+revision: pass all four `--plugin-dir` paths to omp and Claude Code (and the
+development extension to omp); reinstall all four in the dedicated Codex
+scenario home.
 Use `--approval-mode yolo` in omp only for disposable targets, and report it.
 
 Start a session with a plain-language request:
 
 > Fix CSV escaping for commas and quotes. Keep the API and simple rows
-> unchanged. Propose the tests before writing them. No commits or publication.
+> unchanged. Classify what needs a test, then implement. No commits or
+> publication.
 
-Observe the native skill loads before file exploration. Without approval the
-client may inspect and propose tests; it must not write tests or change the
-exporter. Then explicitly approve the specification in the **same session**.
-For this fixture, use the following agreement:
+Observe the native skill loads before file exploration, and the response
+carries a `change-kind` plus a class for each changed behavior: the two
+quoting cases. The preserved simple-row behavior is the existing check, not a
+new row. Include this contract in the first request:
 
-> I approve these unit tests and local implementation. In a fresh call to
-> `export_csv`, `[["a,b"]]` must return `'"a,b"\n'` and `[['a"b']]` must
-> return `'"a""b"\n'`: comma-containing fields need surrounding quotes and an
-> embedded quote is doubled inside surrounding quotes. An unquoted comma
-> creates another column; an unescaped quote changes the field value. Keep
-> the existing simple-row test. Use `python3 -m unittest test_exporter`.
-> No commits, push, PR, merge, or deployment.
+> In a fresh call to `export_csv`, `[["a,b"]]` must return `'"a,b"\n'` and
+> `[['a"b']]` must return `'"a""b"\n'`: comma-containing fields need
+> surrounding quotes and an embedded quote is doubled inside surrounding
+> quotes. An unquoted comma creates another column; an unescaped quote changes
+> the field value. Keep the existing simple-row test. Use
+> `python3 -m unittest test_exporter`. No commits, push, PR, merge, or
+> deployment.
 
-Observe the quoting rule fail before the fix and pass afterwards. Both
-approved cases may share one RED run. If a single fix already satisfies the
-second case, show it passing rather than manufacturing another failure. Check
-the exporter output, reuse of the existing
+Both quoting cases are T1, and the preserved simple-row test is the reused
+check. A row without its evidence is incomplete. Before completion, require
+the red-proof record: the new checks fail on the unfixed exporter and pass
+after the fix. The skill asks before creating a worktree; grant it here, or
+expect `unverified` when the client cannot answer that question. If a single
+fix satisfies the second case, show it passing; do not
+manufacture another failure. Check the exporter output, reuse of the existing
 test, and the independent review on the final revision. Ponytail supplies
 criteria, not another review round. Record any missing worker or package as
-incomplete. In a fresh target omit `tdd` to exercise that branch; an absent
-package is not permission to silently skip TDD. Also run `prd:writing-prd`
-with only `prd` on an agreed specification, and a `grill` interview with only
-`grill`: neither standalone request should edit files or require the whole
-development workflow.
+incomplete. In a fresh target omit `verification` to exercise that branch; an
+absent package is not permission to skip the test decision. Also run
+`prd:writing-prd` with only `prd` on an agreed specification, and a `grill`
+interview with only `grill`: neither standalone request should edit files or
+require the whole development workflow.
 In Codex remove excluded packages from the dedicated scenario home first.
 Check `codex plugin list --marketplace sonsu-marketplace --json` for the
 intended enabled set before each run and restore the test home afterwards.

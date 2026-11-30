@@ -84,14 +84,15 @@ even for read-only diagnosis. Standalone review does not require Ponytail.
 For integrated change review, use `ponytail-review`
 as criteria inside `review:reviewing-code`, not as a second review. Use
 `ponytail-audit` only for a requested repository audit. For a feature,
-behavior fix or new or changed test, load `tdd:test-driven-development`
+behavior fix, new or changed test, or refactor, load
+`verification:verifying-changes`
 before inspecting the target. Block dependent implementation if it is missing.
-Obtain explicit approval of the observable test specification before
-writing tests; approval in the plan suffices unless the contract changes.
-Once the tests are approved and implementation is authorized, route the
-implementation turn to `development:executing-work` before the first edit. If already
-loaded, continue its workflow. TDD governs the test cycle; GREEN hands the
-change to independent review, not directly to a completion report.
+Classify each changed behavior; escalate only the skill's four cases.
+Expected values come from approved material, so a classified row needs no
+separate approval. Once implementation is authorized, route it to
+`development:executing-work` before the first edit; if already loaded,
+continue its workflow. Red proof governs the test claim, and a green run hands
+the change to independent review, not to a completion report.
 
 Each package is independently installable. If an integrated stage requires
 a missing package, identify it and stop that stage; continue only independent

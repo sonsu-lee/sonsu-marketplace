@@ -126,6 +126,7 @@ Refresh your Git-backed catalog before installing replacements; see the
 | `git-workflow` | `git` |
 | `design-workflow` | `design` |
 | `review-workflow` | `review` |
+| `tdd` | `verification` |
 | `writing-workflow` | `writing` |
 
 In omp, the [migration script](scripts/migrate-omp-plugins.sh) installs all
@@ -142,8 +143,9 @@ For Claude Code, use the old package's listed scope (`user`, `project`, or
 `local`) for installation and removal. `development` keeps its ID; update it
 and install `grill` to keep its former interview skills. For an integrated
 code workflow, see the package list below. Update saved invocations too:
-`$product:writing-prd` becomes `$prd:writing-prd`, for example, and
-`/development:grill-me` becomes `/grill:grill-me`.
+`$product:writing-prd` becomes `$prd:writing-prd`, for example,
+`/development:grill-me` becomes `/grill:grill-me`, and
+`$tdd:test-driven-development` becomes `$verification:verifying-changes`.
 
 ## Usage
 
@@ -253,8 +255,11 @@ unexpectedly.
 - [grill][grill]: `grill-me` interviews you about a plan or draft; `grilling`
   works through dependent decisions one question at a time; `grill-with-docs`
   checks terminology and decisions against project documents.
-- [tdd][tdd]: `test-driven-development` takes an explicitly approved test
-  specification through red, green, and refactor, one behavior at a time.
+- [verification][verification]: `verifying-changes` classifies each changed
+  behavior, records exemptions with evidence, and proves new tests fail
+  without the change.
+- [tdd][tdd]: Deprecated; `test-driven-development` only redirects to
+  `verification`. A later release removes the package.
 - [review][review]: Dispatch independent reviewers and report evidence locally.
 - [prd][prd]: Turn agreed requirements into a PRD without another interview.
 - [decisions][decisions]: Assess and record consequential architecture decisions.
@@ -268,8 +273,9 @@ unexpectedly.
 - [git][git]: Manage worktrees, branches, commits, and pull requests.
 
 Install `development`, `ponytail`, and `review` for integrated code work;
-add `tdd` for features, behavior fixes, or test changes. Approval of the test
-specification in the plan suffices until the contract changes. Use Ponytail's
+add `verification` for features, behavior fixes, refactors, or test changes.
+Classified
+rows take their expected values from the approved plan. Use Ponytail's
 criteria in the existing review pass. Each package also works independently:
 a standalone PRD, for example, needs only `prd`. Planning from a PRD also
 needs `prd`. A missing required package
@@ -301,6 +307,7 @@ or workflow.
 [review]: plugins/review/README.md
 [ponytail]: plugins/ponytail/README.md
 [grill]: plugins/grill/README.md
+[verification]: plugins/verification/README.md
 [tdd]: plugins/tdd/README.md
 [prd]: plugins/prd/README.md
 [decisions]: plugins/decisions/README.md

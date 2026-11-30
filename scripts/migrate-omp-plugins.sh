@@ -35,6 +35,7 @@ migrate skill-workflow development
 migrate planning-workflow development
 migrate ticket-workflow tickets
 migrate decision-workflow decisions
+migrate tdd verification
 for name in git design review writing; do
   migrate "$name-workflow" "$name"
 done

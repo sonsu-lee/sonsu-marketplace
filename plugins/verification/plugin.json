@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "verification",
+  "version": "0.1.0",
+  "description": "Classify which changed behaviors need tests, prove the tests bite, and record both."
+}
