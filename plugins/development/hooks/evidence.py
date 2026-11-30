@@ -350,6 +350,10 @@ def git_option_directories(cwd: str, command: str) -> list[str] | None:
 def enforcement_scope(cwd: str, command: str) -> dict | None:
     # 宣言の無いリポジトリではシェルを解析せず、証拠も要求しない。
     # cd 先・git のディレクトリ指定・HEAD の宣言も調べ、宣言のあるリポジトリでは従来の経路を残す。
+    for token in command.split():
+        decoded = token.replace("'", "").replace('"', "").replace("\\", "")
+        if decoded in {"cd", "-C", "--git-dir", "--work-tree"} and decoded != token:
+            return None
     try:
         options = git_option_directories(cwd, command)
         if options is None:
