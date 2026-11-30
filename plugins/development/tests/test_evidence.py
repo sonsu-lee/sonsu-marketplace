@@ -115,6 +115,20 @@ class EvidenceGateTests(unittest.TestCase):
         ]}), encoding="utf-8")
         self.assertEqual(self.gate("cd sub && git push")["state"], "blocked")
 
+    def test_git_directory_option_keeps_declaration_enforced(self):
+        self.drop_declaration()
+        sub = self.root / "sub"
+        sub.mkdir()
+        self.git("init", "-q", "sub")
+        (sub / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate("git -C sub push")["state"], "blocked")
+
+    def test_command_without_evidence_tool_is_not_applicable(self):
+        self.drop_declaration()
+        self.assertEqual(self.gate("rm -rf build")["state"], "not_applicable")
+
     def test_staged_declaration_removal_is_still_blocked(self):
         self.git("rm", "-q", ".workflow-checks.json")
         self.assertEqual(self.gate("git commit -m drop")["state"], "blocked")
