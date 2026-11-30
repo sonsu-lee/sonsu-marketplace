@@ -33,6 +33,14 @@ explicit publication need an authenticated GitHub integration. The plugin
 does not supply credentials or verify model access at installation.
 Runtime checks use the target project's own tools.
 
+Optional companion packages change what a review can report. With
+[development](../development/README.md) installed, the controller reads its
+[completion gate](../development/skills/executing-work/references/completion-gate.md)
+and can dispatch its `skill-workflow-reviewer` agent; without it, report
+verification limits and say that skill-criteria coverage is missing. With
+[Ponytail](../ponytail/README.md) installed, the criteria include its
+lint-warning judgment; without it, use the criteria in this package.
+
 ```sh
 omp plugin marketplace add sonsu-lee/sonsu-marketplace
 omp plugin install review@sonsu-marketplace
