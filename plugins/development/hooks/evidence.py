@@ -317,6 +317,81 @@ def remote_publication(data: dict) -> bool:
     return False
 
 
+def declares_checks(root: Path) -> bool:
+    if declaration(root) is not None:
+        return True
+    prior = subprocess.run(["git", "-C", str(root), "show", f"HEAD:{DECLARATION}"], capture_output=True)
+    return prior.returncode == 0
+
+
+def git_option_directories(cwd: str, command: str) -> list[str] | None:
+    # git -C・--git-dir・--work-tree の対象も宣言の有無を調べる。
+    pattern = re.compile(r"(?:^|\s)-C(?:=|\s+)?(\S+)|(?:^|\s)(--git-dir|--work-tree)(?:=|\s+)(\S+)")
+    directories = []
+    for match in pattern.finditer(command):
+        if match.group(1):
+            option, raw = "-C", match.group(1)
+        else:
+            option, raw = match.group(2), match.group(3)
+        tail = command[match.end():match.end() + 1]
+        # 引用・エスケープ・展開を含む対象は、シェルと同じに解けないので厳しい経路に回す。
+        if (not raw or any(char in raw for char in "$`~\\'\"")
+                or tail not in {"", " ", "\t", ";", "&", "|", "\n"}):
+            return None
+        path = Path(cwd) / raw
+        if option == "--git-dir":
+            path = path.parent
+        if not path.exists():
+            return None
+        directories.append(str(path.resolve()))
+    return directories
+
+
+def enforcement_scope(cwd: str, command: str) -> dict | None:
+    # 宣言の無いリポジトリではシェルを解析せず、証拠も要求しない。
+    # cd 先・git のディレクトリ指定・HEAD の宣言も調べ、宣言のあるリポジトリでは従来の経路を残す。
+    position = 0
+    for token in command.split():
+        start = command.find(token, position)
+        position = start + len(token)
+        decoded = token.replace("'", "").replace('"', "").replace("\\", "")
+        if decoded == token:
+            continue
+        # 等号形式のオプション名も、引用に隠れたディレクトリ指定として扱う。
+        if decoded.split("=", 1)[0] in {"-C", "--git-dir", "--work-tree"}:
+            return None
+        # 引用された cd は命令位置にあるときだけディレクトリ移動として扱う。
+        if decoded == "cd":
+            before = command[:start].rstrip(" \t")
+            if not before or before[-1] in ";&|(\n":
+                return None
+    try:
+        options = git_option_directories(cwd, command)
+        if options is None:
+            return None
+        cd_directories = []
+        for match in re.finditer(r"(?:^|[;&|\n])\s*cd\s+(?:(['\"])(.+?)\1|([^\s;&|]+))", command):
+            target = match.group(2) or match.group(3)
+            # シェルと同じに解けない cd は、解決先を推測せず厳しい経路に回す。
+            tail = command[match.end():match.end() + 1]
+            if (not target or any(char in target for char in "$`~\\")
+                    or tail not in {"", " ", "\t", ";", "&", "|", "\n"}):
+                return None
+            path = Path(cwd) / target
+            if not path.is_dir():
+                return None
+            cd_directories.append(str(path.resolve()))
+        # 連結した -C・cd や cd と -C の組み合わせは、後の指定を前の移動先から解けない。
+        if len(options) > 1 or len(cd_directories) > 1 or (options and cd_directories):
+            return None
+        for directory in [cwd, *options, *cd_directories]:
+            if declares_checks(repository(directory)):
+                return None
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return None
+    return {"state": "unverified", "reason": f"No {DECLARATION}; evidence gate is not enforced."}
+
+
 def gate_event(event: dict) -> dict:
     name = str(event.get("tool_name", ""))
     data = event.get("tool_input")
@@ -325,6 +400,9 @@ def gate_event(event: dict) -> dict:
     cwd = str(event.get("cwd") or os.getcwd())
     actions = []
     if name.lower() in {"bash", "shell", "exec_command"}:
+        scope = enforcement_scope(cwd, command)
+        if scope is not None:
+            return scope
         if "$'" in command:
             return {"state": "blocked", "reason": "Evidence gate cannot parse ANSI-C shell quoting."}
         try:

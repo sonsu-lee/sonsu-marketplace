@@ -82,6 +82,136 @@ class EvidenceGateTests(unittest.TestCase):
             with self.subTest(command=command):
                 self.assertEqual(self.gate(command)["state"], "blocked")
 
+    def drop_declaration(self):
+        self.git("rm", "-q", ".workflow-checks.json")
+        self.git("-c", "user.name=Scenario", "-c", "user.email=scenario@example.invalid",
+                 "commit", "-qm", "drop declaration")
+
+    def test_unenforced_repository_does_not_parse_shell(self):
+        self.drop_declaration()
+        commands = (
+            "cat > /tmp/message.txt <<'EOF'\ndocs: Oxlint's rules\nEOF\ngit commit -F /tmp/message.txt",
+            "for branch in a b; do git push -u origin $branch 2>&1 | "
+            "rg -v '^remote: *$' | tail -2; done",
+            "bash <<'EOF'\ngit push\nEOF",
+            "cat <<'EOF' | sh\ngit push\nEOF",
+        )
+        for command in commands:
+            with self.subTest(command=command):
+                self.assertEqual(self.gate(command)["state"], "unverified")
+
+    def test_enforced_repository_still_binds_only_direct_commands(self):
+        self.assertEqual(self.runner("run", "check").returncode, 0)
+        self.assertEqual(self.gate("bash <<'EOF'\ngit push\nEOF")["state"], "blocked")
+        self.assertEqual(self.gate("git commit -m $'a'")["state"], "blocked")
+
+    def test_chained_directory_with_declaration_stays_enforced(self):
+        self.drop_declaration()
+        sub = self.root / "sub"
+        sub.mkdir()
+        self.git("init", "-q", "sub")
+        (sub / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate("cd sub && git push")["state"], "blocked")
+
+    def test_git_directory_option_keeps_declaration_enforced(self):
+        self.drop_declaration()
+        sub = self.root / "sub"
+        sub.mkdir()
+        self.git("init", "-q", "sub")
+        (sub / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate("git -C sub push")["state"], "blocked")
+
+    def test_escaped_directory_cannot_hide_a_declaration(self):
+        self.drop_declaration()
+        spaced = self.root / "sub dir"
+        spaced.mkdir()
+        self.git("init", "-q", "sub dir")
+        (spaced / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate("cd sub\\ dir && git push")["state"], "blocked")
+
+    def test_quoted_tool_name_does_not_skip_enforcement(self):
+        self.assertEqual(self.gate('gi"t" push')["state"], "blocked")
+        self.assertEqual(self.gate("g\\it push")["state"], "blocked")
+
+    def test_quoted_directory_command_takes_the_strict_path(self):
+        self.drop_declaration()
+        sub = self.root / "sub"
+        sub.mkdir()
+        self.git("init", "-q", "sub")
+        (sub / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        for command in ('"cd" sub && git push', "c'd' sub && git push",
+                        "\\cd sub && git push", 'git "-C" sub push',
+                        '# note\n"cd" sub && git push'):
+            with self.subTest(command=command):
+                self.assertEqual(self.gate(command)["state"], "blocked")
+
+    def test_quoted_cd_in_a_message_does_not_force_strict(self):
+        self.drop_declaration()
+        message = ("cat > /tmp/message.txt <<'EOF'\n"
+                   "fix: don't treat \"cd\" as a directory change\n"
+                   "EOF\n"
+                   "git commit -F /tmp/message.txt")
+        self.assertEqual(self.gate(message)["state"], "unverified")
+
+    def test_quoted_directory_operand_takes_the_strict_path(self):
+        self.drop_declaration()
+        plain = self.root / "app"
+        plain.mkdir()
+        self.git("init", "-q", "app")
+        spaced = self.root / "app v2"
+        spaced.mkdir()
+        self.git("init", "-q", "app v2")
+        (spaced / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate('git -C "app v2" push')["state"], "blocked")
+
+    def test_stacked_directory_options_take_the_strict_path(self):
+        self.drop_declaration()
+        plain = self.root / "b"
+        plain.mkdir()
+        self.git("init", "-q", "b")
+        nested = self.root / "a" / "b"
+        nested.mkdir(parents=True)
+        self.git("init", "-q", "a/b")
+        (nested / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["push"]}
+        ]}), encoding="utf-8")
+        self.assertEqual(self.gate("git -C a -C b push")["state"], "blocked")
+        self.assertEqual(self.gate("cd a && git -C b push")["state"], "blocked")
+
+    def test_quoted_equals_option_takes_the_strict_path(self):
+        self.drop_declaration()
+        sub = self.root / "sub"
+        sub.mkdir()
+        self.git("init", "-q", "sub")
+        (sub / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["commit", "push"]}
+        ]}), encoding="utf-8")
+        for command in ('git "--work-tree=sub" commit -m x',
+                        'git "--git-dir=sub/.git" "--work-tree=sub" commit -m x',
+                        "git '--git-dir=sub/.git' '--work-tree=sub' commit -m x"):
+            with self.subTest(command=command):
+                self.assertEqual(self.gate(command)["state"], "blocked")
+
+    def test_chained_directory_change_takes_the_strict_path(self):
+        self.drop_declaration()
+        (self.root / "a" / "b").mkdir(parents=True)
+        (self.root / "b").mkdir()
+        self.assertEqual(self.gate("cd a && cd b && git commit -m $'x'")["state"], "blocked")
+
+    def test_staged_declaration_removal_is_still_blocked(self):
+        self.git("rm", "-q", ".workflow-checks.json")
+        self.assertEqual(self.gate("git commit -m drop")["state"], "blocked")
+
     def test_shell_comments_do_not_change_command_boundaries(self):
         self.assertEqual(self.runner("run", "check").returncode, 0)
         self.assertEqual(self.gate("git commit -m msg # don't amend")["state"], "pass")

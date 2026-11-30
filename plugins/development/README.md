@@ -208,9 +208,11 @@ expansion may also be blocked.
 
 Without a declaration, matching checks, or a Git repository, the evidence gate
 is **unverified**, not passed. A recognized command that cannot be parsed is
-blocked even without a declaration. The registered Codex user hook denies
-recognized actions before evidence inspection; an unregistered hook enforces
-nothing.
+blocked when a declaration applies or outside a Git repository; inside a
+repository without a declaration it stays unverified unless its directory
+cannot be resolved, in which case the strict path applies. The registered Codex
+user hook denies recognized actions before evidence inspection; an
+unregistered hook enforces nothing.
 The omp extension checks the target when it receives `tool_call`. It does not
 prompt or recheck if the target changes before execution. Claude Code's hook
 cannot recheck after its permission dialog. Receipts capture
