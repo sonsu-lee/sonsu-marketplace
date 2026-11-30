@@ -15,6 +15,7 @@ mkdirSync(external);
 writeFileSync(join(external, 'file'), 'content');
 symlinkSync(join(external, 'file'), join(workspace, 'file-link'));
 symlinkSync(external, join(workspace, 'external-link'));
+writeFileSync(join(workspace, 'plain.txt'), 'content');
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 test('injects router policy without accumulating transcript messages or affecting subagents', async () => {
@@ -73,6 +74,19 @@ describe('recognized actions requiring evidence inspection', () => {
     const patch = `*** Begin Patch\n[inside.txt#ABCD]\nMV ${join(external, 'file')}\n*** End Patch\n`;
     expect(needsEvidenceGate('edit', { input: patch }, workspace)).toBe(true);
     expect(needsEvidenceGate('edit', { input: `[inside.txt#ABCD]\n  MV\t'${join(external, 'file')}'\n` }, workspace)).toBe(true);
+  });
+
+  test('blocks a call whose paths cannot be evaluated', async () => {
+    const handlers: Record<string, unknown> = {};
+    development({ on: (name: string, handler: unknown) => { handlers[name] = handler; } } as unknown as ExtensionAPI);
+    const handler = handlers.tool_call;
+    if (typeof handler !== 'function') throw new Error('tool_call handler was not registered');
+    const result = await handler(
+      { toolName: 'edit', input: { paths: [join(workspace, 'plain.txt', 'child'), join(external, 'file')] } },
+      { cwd: workspace },
+    );
+    expect(result.block).toBe(true);
+    expect(result.reason).toContain('could not evaluate');
   });
 
   test('checks the shell working directory rather than the parent workspace', async () => {

@@ -497,6 +497,14 @@ version of every plugin whose content changed since the last release tag, and
 may not raise a version without such a change; a `plugin.json` diff that only
 changes `"version"` is not a content change.
 
+The same check also keeps the names a client can load. When a skill, agent, or
+command present at the base revision is absent at HEAD, the check fails. Keep
+the old name for one release as a stub that points to the replacement: a valid
+`SKILL.md` with its routing row, or an agent or command file, with a line
+starting `Deprecated:` and naming the replacement. The check allows removing
+that marked stub in a later release. A removed package needs the same line in
+its base `README.md`.
+
 The tag step verifies the merged commit against the last release tag: every
 changed plugin must carry a higher version, and the tag message lists each bump
 and each new plugin. If a release merged without a tag, the next `prepare`
@@ -539,6 +547,9 @@ prints one line per check:
 - `catalogs`: all three catalogs list the same packages in the same order,
   each source exists, and the root manifest, omp catalog, and Claude Code entry
   or manifest declare one version.
+- `extension`: every package's declared `omp.extensions` entrypoint loads from
+  a copy without installed dependencies, so a new import fails here instead of
+  in a client.
 - `format`: each skill passes the pinned [reference validator][skills-ref],
   which checks frontmatter and naming, not task quality.
 - `size`: each `SKILL.md` fits Codex's 8,000-byte plugin-skill limit.
@@ -572,6 +583,14 @@ is a failure, not a skip;
 `--root` checks another marketplace copy. The Claude Code check installs from
 a local path, which loads packages in place; to inspect the cached copies a
 Git-backed marketplace installs, add a committed clone over Git instead.
+
+Release pull requests also run
+`python3 scripts/check_upgrade.py --from <previous release tag>`. It installs
+that revision into fresh homes, replaces the marketplace files with the current
+tree, runs each client's update path, and verifies the installed state, skill
+discovery, and Codex hooks. Codex has no catalog version, so its step reinstalls
+the packages. It uses a local-path marketplace, so it verifies this repository's
+side of an update; a client's Git snapshot refresh is not simulated.
 
 For `design` runtime changes, also follow its
 [runtime verification procedure](plugins/design/README.md#verification):

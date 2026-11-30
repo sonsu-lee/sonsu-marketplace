@@ -323,6 +323,49 @@ def check_routing(root: Path, skills: list[Skill]) -> Result:
     return Result("-", "routing", not detail, detail)
 
 
+def extension_entries(package: Path) -> list[str]:
+    manifest = package / "package.json"
+    if not manifest.is_file():
+        return []
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    entries = data.get("omp", {}).get("extensions")
+    return [entry for entry in entries if isinstance(entry, str)] if isinstance(entries, list) else []
+
+
+def check_extensions(root: Path, plugins: list[str]) -> Result:
+    """Load every declared omp extension from a copy without installed dependencies."""
+    if not shutil.which("bun"):
+        return Result("-", "extension", False, "bun not found on PATH")
+    problems: list[str] = []
+    checked = 0
+    for name in plugins:
+        package = root / "plugins" / name
+        try:
+            entries = extension_entries(package)
+        except (OSError, ValueError) as exc:
+            problems.append(f"{name}: package.json: {exc}")
+            continue
+        for entry in entries:
+            checked += 1
+            with tempfile.TemporaryDirectory(prefix=f"check-extension-{name}-") as tmp:
+                copied = Path(tmp) / name
+                shutil.copytree(package, copied, ignore=shutil.ignore_patterns(
+                    "node_modules", "tests", "__pycache__", ".git"))
+                target = (copied / entry).resolve()
+                if not target.is_file():
+                    problems.append(f"{name}: {entry} not found")
+                    continue
+                home = Path(tmp) / "home"
+                home.mkdir()
+                proc = run(["bun", "--no-install", "-e",
+                            f"await import({json.dumps(str(target))})"],
+                           base_env(home), copied, timeout=120)
+                if proc.returncode != 0:
+                    problems.append(f"{name}: {entry}: {tail(proc)}")
+    return Result("-", "extension", not problems,
+                  "; ".join(problems) if problems else f"{checked} entrypoints")
+
+
 def expect_once(found: list[str], wanted: list[str]) -> str:
     problems = []
     for name in wanted:
@@ -693,6 +736,7 @@ def main() -> int:
     market, plugins, skills, results = load_marketplace(root)
     results += check_format(skills)
     results.append(check_routing(root, skills))
+    results.append(check_extensions(root, plugins))
     if "codex" in clients:
         results.append(check_codex_size(skills))
 

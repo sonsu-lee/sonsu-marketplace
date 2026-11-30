@@ -526,6 +526,65 @@ class ReleaseTest(unittest.TestCase):
         self.commit("add charlie")
         self.assertEqual(self.run_script(CHECK, "--release", BASE_TAG).returncode, 0)
 
+    def test_normal_mode_accepts_added_skill(self):
+        base = self.head()
+        self.write("plugins/alpha/skills/extra/SKILL.md", "extra\n")
+        self.commit("add alpha skill")
+        self.assertEqual(self.run_script(CHECK, base).returncode, 0)
+
+    def test_normal_mode_rejects_removed_skill(self):
+        base = self.head()
+        (self.root / "plugins/alpha/skills/a/SKILL.md").unlink()
+        self.commit("remove alpha skill")
+        result = self.run_script(CHECK, base)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("removed skill a", result.stdout)
+
+    def test_normal_mode_rejects_removed_agent(self):
+        self.write("plugins/alpha/agents/reviewer.md", "agent\n")
+        base = self.commit("add alpha agent")
+        (self.root / "plugins/alpha/agents/reviewer.md").unlink()
+        self.commit("remove alpha agent")
+        result = self.run_script(CHECK, base)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("removed agent reviewer", result.stdout)
+
+    def test_normal_mode_allows_removing_a_marked_stub(self):
+        self.write("plugins/alpha/skills/a/SKILL.md", "Deprecated: use b.\n")
+        base = self.commit("mark alpha stub")
+        (self.root / "plugins/alpha/skills/a/SKILL.md").unlink()
+        self.commit("remove alpha stub")
+        result = self.run_script(CHECK, base)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("removed deprecated skill a", result.stdout)
+
+    def test_normal_mode_rejects_removed_package(self):
+        base = self.head()
+        self.write_catalogs(["alpha", "delta"])
+        self.commit("remove beta package")
+        result = self.run_script(CHECK, base)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("beta: removed package", result.stdout)
+
+    def test_normal_mode_allows_removing_a_marked_package(self):
+        self.write("plugins/beta/README.md", "Deprecated: use alpha.\n")
+        base = self.commit("mark beta deprecated")
+        self.write_catalogs(["alpha", "delta"])
+        self.commit("remove beta package")
+        result = self.run_script(CHECK, base)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("beta: removed deprecated package", result.stdout)
+
+    def test_release_mode_rejects_removed_skill(self):
+        self.tag()
+        (self.root / "plugins/alpha/skills/a/SKILL.md").unlink()
+        self.commit("remove alpha skill")
+        self.bump("alpha", "0.1.0", "0.1.1")
+        self.commit(f"chore(release): {TODAY}")
+        result = self.run_script(CHECK, "--release", BASE_TAG)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("removed skill a", result.stdout)
+
     def test_release_mode_accepts_manifest_change_with_bump(self):
         self.tag()
         path = "plugins/delta/.claude-plugin/plugin.json"

@@ -98,6 +98,25 @@ jobs:
             python3 scripts/check_no_version_changes.py "$(git merge-base origin/main HEAD)"
           fi
 
+  # Release pull requests exercise the installed-to-current path that ordinary
+  # checks cannot: install the last release, replace it with this tree, and run
+  # each client's update before tagging.
+  upgrade:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-clients
+      - run: |
+          if ! base="$(git describe --tags --abbrev=0 --match 'release-*')"; then
+            echo "no release tag yet; run scripts/release.py --init on main first"
+            exit 1
+          fi
+          python3 scripts/check_upgrade.py --from "$base"
+
   writing-tests:
     needs: changes
     if: needs.changes.outputs.writing == 'true'
@@ -126,6 +145,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-clients
       - run: python3 -B -m unittest discover -s scripts/tests -v
 
   development-tests:

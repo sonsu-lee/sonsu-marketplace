@@ -92,13 +92,13 @@ The omp extension does not ask its own confirmation. Before recognized commit,
 publication, deployment, destructive, remote mutation, and outside-workspace
 file actions it runs the evidence gate and blocks the call when the gate reports
 a block; otherwise the call continues under omp's own permission settings. If
-the omp evidence gate cannot run or returns unreadable output, recognized
-actions are blocked. Claude Code's PreToolUse hook asks for confirmation; its
-non-interactive host may deny the call. The Claude guard hook is registered
-with `onFailure: block`, so Claude Code blocks the call if the hook cannot run
-or fails; its log hooks stay non-blocking. The separately registered Codex user
-hook denies recognized actions because Codex does not support the PreToolUse
-`ask` decision.
+the gate cannot run or cannot evaluate a call, that call is blocked with the
+failure in the reason. Claude Code's PreToolUse hook asks for confirmation; its
+non-interactive host may deny the call. The Claude guard hook asks for
+confirmation when it cannot evaluate an action, and makes no decision when it
+cannot load at all; its log hooks stay non-blocking. The separately registered
+Codex user hook denies recognized actions because Codex does not support the
+PreToolUse `ask` decision.
 
 Shell and MCP name patterns are in `hooks/policy.json`; file-tool path rules
 are in the extension and hooks. Shell indirection, unrecognized commands,
@@ -236,7 +236,7 @@ leaves a lock, an operator must inspect and remove the stale lock before retryin
 Run the deterministic guard checks from the repository root:
 
 ```sh
-bun test plugins/development/tests/guard.test.ts
+bun test plugins/development/tests/guard.test.ts plugins/development/tests/load.test.ts
 python3 -B -m unittest discover -s plugins/development/tests -p 'test_*.py'
 ```
 
