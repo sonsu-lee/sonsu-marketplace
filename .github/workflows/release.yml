@@ -1,0 +1,30 @@
+name: release
+
+# `python3 scripts/release.py` prepares a release pull request; merging it
+# moves versions on main, and this job verifies and tags that commit. Ordinary
+# merges move no version, so the script prints "nothing to release" and exits
+# 0. The script is idempotent: a retry reuses an existing tag, and
+# `scripts/release.py --tag <rev> --push` is the manual fallback.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# One tag operation per pushed commit; the script re-reads the latest tag.
+concurrency:
+  group: release-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - env:
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
+        run: python3 scripts/release.py --auto "$GITHUB_SHA" --push

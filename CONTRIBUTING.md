@@ -26,6 +26,7 @@ install hooks or change repository settings.
   - [Translations](#translations)
 - [Decision records](#decision-records)
 - [Adding a plugin](#adding-a-plugin)
+- [Release](#release)
 - [Testing a plugin](#testing-a-plugin)
   - [Manual scenario checks](#manual-scenario-checks)
   - [Running checks in CI](#running-checks-in-ci)
@@ -44,6 +45,7 @@ install hooks or change repository settings.
   ci-clients/                 # omp, Codex, Claude Code versions and bun.lock
   workflows/checks.yml        # model-free checks on every pull request
   workflows/pr-title.yml      # PR title against the commit rules
+  workflows/release.yml       # tags a merged release commit
 plugins/
   <name>/
     plugin.json               # shared identity, version, standard metadata
@@ -57,8 +59,9 @@ plugins/
     .claude-plugin/plugin.json  # Claude Code: only to exclude omp agents
 scripts/
   check_plugins.py            # model-free checks for omp, Codex, Claude Code
-  check_version_bumps.py      # changed plugins raised their version
-  tests/                      # model-free tests for plugin loading
+  check_no_version_changes.py # pull requests leave plugin versions alone
+  release.py                  # maintainer release: bump versions, tag, push
+  tests/                      # model-free tests for the scripts and plugins
 ```
 
 Each plugin is an [Agent Plugins](https://agent-plugins.org/) 1.0.0 package.
@@ -441,13 +444,14 @@ explains the choice.
    policy follows its catalog format; these skill-only packages add neither
    authentication dependencies nor automatic installation.
 
-   Raise `version` in the root manifest, the omp catalog, and the Claude Code
-   catalog entry or manifest together on every plugin change, except a change
-   limited to the plugin's own `README.md`: clients do not load it, so a
-   reinstall changes no behavior.
+   Pull requests do not change a plugin's `version`; the
+   [release procedure](#release) raises it on `main`. Keep the version equal
+   across the root manifest, the omp catalog, and the Claude Code entry or
+   manifest: the `catalogs` check enforces that.
    `omp plugin upgrade` and `claude plugin update` only reinstall changed
-   versions. Codex uses package metadata; do not duplicate versions, omp
-   `owner`, or marketplace `metadata` in its catalog.
+   versions, so only a release reaches an installed client. Codex uses package
+   metadata; do not duplicate versions, omp `owner`, or marketplace `metadata`
+   in its catalog.
 
 Use the same name in `plugin.json`, every catalog entry, any Claude Code
 manifest, and the directory. It must be lowercase ASCII letters, digits, `-`,
@@ -458,6 +462,56 @@ If a future plugin needs a capability the standard cannot express, document
 the client limitation before changing packaging or claiming shared support.
 An unsupported client release is a prerequisite failure, not permission to
 silently switch these shared packages to a legacy format.
+
+## Release
+
+Pull requests never change a plugin's version. A release is prepared on `main`
+and merged as a pull request, because `main` requires one:
+
+1. `python3 scripts/release.py --init --push` once: tag and publish the
+   current `main` as the first release.
+2. `python3 scripts/release.py` creates `release/vYYYY.MM.DD`, raises the
+   versions of the plugins changed since the last release tag, and commits
+   `chore(release): YYYY.MM.DD`. `--bump <name>=<level>` supplies `patch`,
+   `minor`, or `major` without prompting (default `minor`); `--dry-run` prints
+   the plan; `--push` pushes the branch and prints the `gh pr create` command.
+3. Open the pull request with the title the script prints and merge it. The
+   [`release` workflow](.github/workflows/release.yml) verifies the merged
+   commit and pushes the annotated `release-YYYY.MM.DD` tag; a merge that
+   moved no version does nothing. If the workflow fails, run
+   `python3 scripts/release.py --tag <sha> --push` (or `--auto <sha> --push`
+   when the merge title differs) on `main`.
+
+A plugin absent from the last release tag is new: it ships at its initial
+version and needs no bump. Adding only a plugin does not create a release; the
+next release records it. A change limited to a plugin's own `README.md` is not
+a release. When nothing changed, the script prints `nothing to release`. A
+second release on the same day adds `-2` to the branch and tag. A retry numbers
+its tag from the existing tags, so when that day's branch was left behind it
+takes the next free branch suffix instead.
+
+`check_no_version_changes.py` enforces both halves in CI. A normal pull request
+may not change an existing version. A `release/*` pull request must raise the
+version of every plugin whose content changed since the last release tag, and
+may not raise a version without such a change; a `plugin.json` diff that only
+changes `"version"` is not a content change.
+
+The tag step verifies the merged commit against the last release tag: every
+changed plugin must carry a higher version, and the tag message lists each bump
+and each new plugin. If a release merged without a tag, the next `prepare`
+points to `--tag` when the pending release is complete, or prepares the
+versions a stale release pull request missed. If another change merges after
+the release pull request, the workflow refuses to tag: run `--tag <sha> --push`
+on the release commit, and the later change stays unreleased.
+
+`omp plugin upgrade` and `claude plugin update` reinstall a plugin only when
+its declared version is higher, so changes merged between releases reach an
+installed client at the next release, once the plugin has a release tag. Codex
+has no catalog version and refreshes from the repository directly.
+
+If preparing a release fails after switching branches, the script switches
+back to `main`, deletes the branch it created, and resets `main` to the
+starting commit. If that cleanup fails, it prints the manual commands.
 
 ## Testing a plugin
 
@@ -739,14 +793,15 @@ secrets, and enforces the agreed rules a machine can check:
   `.github/actions/setup-clients` and commit the new lockfile.
 - `markdown`: the pinned Markdown lint command above on added or modified
   Markdown files.
-- `versions`: `scripts/check_version_bumps.py <base>` fails when files under a
-  plugin, other than its own `README.md`, changed but its
-  `plugin.json` version did not; the `catalogs` check keeps the catalogs equal
-  to that version.
+- `versions`: `scripts/check_no_version_changes.py` keeps versions out of
+  normal pull requests and checks a `release/*` pull request against the last
+  release tag: every plugin whose content changed must carry a higher version,
+  and a version may not move without a content change. The `catalogs` check
+  keeps the catalogs equal to that version.
 - `writing-tests` and `git-tests`: the behavior tests below,
   when files under those plugins change.
-- `script-tests`: the model-free plugin-loading tests in `scripts/tests`, when
-  files under `plugins/` or `scripts/` change:
+- `script-tests`: the model-free tests in `scripts/tests`, when files under
+  `plugins/` or `scripts/` change:
   `python3 -B -m unittest discover -s scripts/tests -v`.
 - `development-tests`: the plugin's Python hook tests and Bun guard tests when
   its package changes.
