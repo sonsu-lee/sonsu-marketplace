@@ -188,6 +188,26 @@ class EvidenceGateTests(unittest.TestCase):
         self.assertEqual(self.gate("git -C a -C b push")["state"], "blocked")
         self.assertEqual(self.gate("cd a && git -C b push")["state"], "blocked")
 
+    def test_quoted_equals_option_takes_the_strict_path(self):
+        self.drop_declaration()
+        sub = self.root / "sub"
+        sub.mkdir()
+        self.git("init", "-q", "sub")
+        (sub / ".workflow-checks.json").write_text(json.dumps({"checks": [
+            {"id": "check", "argv": ["python3", "-c", "import sys; sys.exit(0)"], "actions": ["commit", "push"]}
+        ]}), encoding="utf-8")
+        for command in ('git "--work-tree=sub" commit -m x',
+                        'git "--git-dir=sub/.git" "--work-tree=sub" commit -m x',
+                        "git '--git-dir=sub/.git' '--work-tree=sub' commit -m x"):
+            with self.subTest(command=command):
+                self.assertEqual(self.gate(command)["state"], "blocked")
+
+    def test_chained_directory_change_takes_the_strict_path(self):
+        self.drop_declaration()
+        (self.root / "a" / "b").mkdir(parents=True)
+        (self.root / "b").mkdir()
+        self.assertEqual(self.gate("cd a && cd b && git commit -m $'x'")["state"], "blocked")
+
     def test_staged_declaration_removal_is_still_blocked(self):
         self.git("rm", "-q", ".workflow-checks.json")
         self.assertEqual(self.gate("git commit -m drop")["state"], "blocked")

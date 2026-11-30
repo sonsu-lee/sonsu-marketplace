@@ -3,7 +3,7 @@
   "owner": {"name": "sonsu-lee"},
   "metadata": {"description": "Personal plugin marketplace for omp and Codex."},
   "plugins": [
-    {"name": "development", "source": "./plugins/development", "description": "Development planning, execution, debugging, and skill authoring.", "version": "0.9.1"},
+    {"name": "development", "source": "./plugins/development", "description": "Development planning, execution, debugging, and skill authoring.", "version": "0.9.2"},
     {"name": "review", "source": "./plugins/review", "description": "Independent evidence-driven code review.", "version": "0.3.1"},
     {"name": "prd", "source": "./plugins/prd", "description": "Product requirements.", "version": "0.2.1"},
     {"name": "decisions", "source": "./plugins/decisions", "description": "Architecture decision records.", "version": "0.2.0"},

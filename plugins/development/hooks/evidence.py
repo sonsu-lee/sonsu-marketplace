@@ -357,7 +357,8 @@ def enforcement_scope(cwd: str, command: str) -> dict | None:
         decoded = token.replace("'", "").replace('"', "").replace("\\", "")
         if decoded == token:
             continue
-        if decoded in {"-C", "--git-dir", "--work-tree"}:
+        # 等号形式のオプション名も、引用に隠れたディレクトリ指定として扱う。
+        if decoded.split("=", 1)[0] in {"-C", "--git-dir", "--work-tree"}:
             return None
         # 引用された cd は命令位置にあるときだけディレクトリ移動として扱う。
         if decoded == "cd":
@@ -380,8 +381,8 @@ def enforcement_scope(cwd: str, command: str) -> dict | None:
             if not path.is_dir():
                 return None
             cd_directories.append(str(path.resolve()))
-        # 連結した -C や cd と -C の組み合わせは、実際の解決先を安全に決められない。
-        if len(options) > 1 or (options and cd_directories):
+        # 連結した -C・cd や cd と -C の組み合わせは、後の指定を前の移動先から解けない。
+        if len(options) > 1 or len(cd_directories) > 1 or (options and cd_directories):
             return None
         for directory in [cwd, *options, *cd_directories]:
             if declares_checks(repository(directory)):
