@@ -309,6 +309,58 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(f"release-{TODAY}", self.tags())
 
+    def test_prepare_retries_with_a_free_branch(self):
+        self.tag()
+        self.write("plugins/alpha/skills/a/SKILL.md", "changed\n")
+        self.commit("change alpha")
+        self.assertEqual(self.run_release("--bump", "alpha=minor").returncode, 0)
+
+        # The release pull request is squash merged; its branch stays behind.
+        self.git("merge", "-q", "--squash", BRANCH)
+        self.commit(f"chore(release): {TODAY}")
+        self.assertIn(BRANCH, self.branches())
+
+        self.write("plugins/beta/skills/b/SKILL.md", "changed\n")
+        self.commit("change beta")
+        start = self.head()
+
+        result = self.run_release("--bump", "beta=patch")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        retry = f"{BRANCH}-2"
+        self.assertIn(retry, self.branches())
+        self.assertIn('"version": "0.2.0"', self.show(retry, "plugins/alpha/plugin.json"))
+        self.assertIn('"version": "0.1.1"', self.show(retry, "plugins/beta/plugin.json"))
+        self.assertEqual(self.head(), start)
+
+        self.git("merge", "-q", "--squash", retry)
+        self.commit(f"chore(release): {TODAY}")
+        result = self.run_release("--auto", "HEAD")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"release-{TODAY}", self.tags())
+
+    def test_retry_branch_numbers_follow_the_day(self):
+        self.tag()
+        self.write("plugins/alpha/skills/a/SKILL.md", "changed\n")
+        self.commit("change alpha")
+        self.assertEqual(self.run_release("--bump", "alpha=minor").returncode, 0)
+        self.git("merge", "-q", "--squash", BRANCH)
+        self.commit(f"chore(release): {TODAY}")
+        self.assertEqual(self.run_release("--tag", "HEAD").returncode, 0)
+
+        # A second release prepared but not tagged yet keeps release/vTODAY-2.
+        self.write("plugins/beta/skills/b/SKILL.md", "changed\n")
+        self.commit("change beta")
+        self.assertEqual(self.run_release("--bump", "beta=patch").returncode, 0)
+        self.assertIn(f"{BRANCH}-2", self.branches())
+
+        self.write("plugins/delta/skills/d/SKILL.md", "changed\n")
+        self.commit("change delta")
+        result = self.run_release("--dry-run", "--bump", "beta=patch",
+                                  "--bump", "delta=patch")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"{BRANCH}-3", result.stdout)
+        self.assertNotIn(f"{BRANCH}-2-2", result.stdout)
+
     def test_prepare_rejects_pending_bump(self):
         self.tag()
         self.write("plugins/alpha/skills/a/SKILL.md", "changed\n")

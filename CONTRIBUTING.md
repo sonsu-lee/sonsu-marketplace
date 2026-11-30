@@ -486,7 +486,9 @@ A plugin absent from the last release tag is new: it ships at its initial
 version and needs no bump. Adding only a plugin does not create a release; the
 next release records it. A change limited to a plugin's own `README.md` is not
 a release. When nothing changed, the script prints `nothing to release`. A
-second release on the same day adds `-2` to the branch and tag.
+second release on the same day adds `-2` to the branch and tag. A retry numbers
+its tag from the existing tags, so when that day's branch was left behind it
+takes the next free branch suffix instead.
 
 `check_no_version_changes.py` enforces both halves in CI. A normal pull request
 may not change an existing version. A `release/*` pull request must raise the

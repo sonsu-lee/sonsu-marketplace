@@ -98,6 +98,23 @@ def next_tag(root: Path, day: str) -> str:
     return tag
 
 
+def branch_exists(root: Path, name: str) -> bool:
+    return git(root, "rev-parse", "-q", "--verify", f"refs/heads/{name}").returncode == 0
+
+
+def release_branch(root: Path, day: str, tag: str) -> str:
+    """Return the first free `release/v<day>[-N]`, numbered from the tag's number.
+
+    A failed release keeps its branch behind, so a retry takes the next free number.
+    """
+    number = int(tag.removeprefix(f"release-{day}").lstrip("-") or 1)
+    while True:
+        name = f"release/v{day}" if number == 1 else f"release/v{day}-{number}"
+        if not branch_exists(root, name):
+            return name
+        number += 1
+
+
 def has_origin(root: Path) -> bool:
     return "origin" in git(root, "remote").stdout.split()
 
@@ -338,7 +355,7 @@ def prepare(args, root: Path) -> int:
 
     day = datetime.date.today().strftime("%Y.%m.%d")
     tag = next_tag(root, day)
-    branch = "release/v" + tag.removeprefix("release-")
+    branch = release_branch(root, day, tag)
     notes = [f"- {name}: {old} -> {new_version} ({level})"
              for name, old, new_version, level in plans]
     notes += [f"- {name}: {before} -> {after} (pending)"
@@ -395,7 +412,7 @@ def prepare(args, root: Path) -> int:
                   f"git push origin {branch}", file=sys.stderr)
             return 1
         print("next: gh pr create --base main --head "
-              f"{branch} --title 'chore(release): {day}' --body 'Release {tag}.'")
+              f"{branch} --title 'chore(release): {day}' --body 'Release {tag}.' --draft")
     return 0
 
 
