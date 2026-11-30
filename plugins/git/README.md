@@ -71,8 +71,11 @@ Claude Code. Listing a plugin does not prove that its skills run.
   ticket, and the author support: a Summary of the changed behavior, then only
   what helps review, such as design choices the diff does not explain, code to
   examine, constraints, and evidence a claim needs. It links ticket motivation
-  instead of repeating it. Dependent PRs use GitHub stacks where available; new
-  PRs are Draft by default. See the
+  instead of repeating it. When the repository requires a release note or
+  changelog entry with the PR, it follows the
+  [release-note rules](skills/writing-pull-requests/references/release-notes.md);
+  version-wide notes are outside it. Dependent PRs use GitHub stacks where
+  available; new PRs are Draft by default. See the
   [PR writing procedure](skills/writing-pull-requests/SKILL.md).
 
 Ask to draft, create, or update a pull request to use `writing-pull-requests`.

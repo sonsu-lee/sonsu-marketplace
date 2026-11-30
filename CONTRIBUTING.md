@@ -201,8 +201,9 @@ from decision history:
 - **Skills:** Task instructions and their precedence rules, which travel with
   each plugin.
 - **Configuration files:** Executable rules and values.
-- **`docs/`:** Supporting records, currently the ADRs in `docs/decisions/`:
-  rationale, alternatives, tradeoffs, and links to current instructions.
+- **`docs/`:** Supporting records: the ADRs in `docs/decisions/` and research
+  notes in `docs/research/`; rationale, alternatives, tradeoffs, evidence, and
+  links to current instructions.
 - **`AGENTS.md`:** Agent obligations and links to the procedures above.
 
 When adding or changing a requirement, update its operational source and ensure

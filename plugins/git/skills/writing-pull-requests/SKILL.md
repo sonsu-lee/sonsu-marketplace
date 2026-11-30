@@ -22,7 +22,10 @@ Do only the requested part: title, description, or publishing.
 1. **Read the change.** Base is the user's or project's target, otherwise the
    default branch. Read the full diff and the related ticket. Commit messages
    and an existing title or body may be stale; check them against the diff
-   before reusing them.
+   before reusing them. Find the repository's release-note mechanism — a PR
+   template block, a changeset, a news fragment, a `CHANGELOG.md` entry, labels,
+   or a bot check — and follow [release notes](references/release-notes.md)
+   when one exists or the user asks for release-note content.
 2. **Check the scope.** One purpose per PR, with its tests, callers, and docs;
    split independent changes. The target branch must still work after it
    lands. If it depends on an unmerged PR, read
@@ -48,6 +51,8 @@ when needed.
 Include only what helps review:
 
 - **Changed behavior,** including preserved behavior when it matters.
+- **Release note or changelog entry** that belongs in the PR description,
+  following [release notes](references/release-notes.md).
 - **Design choices the diff does not explain:** why this approach over the
   obvious alternative.
 - **Code to examine:** a few key points, such as a condition or processing
