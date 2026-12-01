@@ -11,7 +11,7 @@
     {"name": "ponytail", "source": "./plugins/ponytail", "description": "Minimal code changes, review, and audit.", "version": "0.2.0"},
     {"name": "grill", "source": "./plugins/grill", "description": "Design and document interviews.", "version": "0.1.0"},
     {"name": "verification", "source": "./plugins/verification", "description": "Test classification, evidence-bound exemptions, and red proof.", "version": "0.1.0"},
-    {"name": "tdd", "source": "./plugins/tdd", "description": "Deprecated: use the verification package.", "version": "0.2.0"},
+    {"name": "tdd", "source": "./plugins/tdd", "description": "Deprecated: use the verification package.", "version": "0.2.1"},
     {"name": "design", "source": "./plugins/design", "description": "Interface and graphic design with scoped verification.", "version": "0.1.7"},
     {"name": "writing", "source": "./plugins/writing", "description": "Natural Korean, English, and Japanese prose.", "version": "0.2.1"},
     {"name": "authoring", "source": "./plugins/authoring", "description": "Read-only logic and structure review for documents.", "version": "0.1.1"},
